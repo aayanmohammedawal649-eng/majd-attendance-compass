@@ -1,0 +1,74 @@
+import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useMe } from "@/hooks/use-me";
+import { Button } from "@/components/ui/button";
+import logo from "@/assets/majd-logo.png.asset.json";
+
+export const Route = createFileRoute("/_authenticated")({
+  ssr: false,
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getUser();
+    if (!data.user) throw redirect({ to: "/auth" });
+  },
+  component: Layout,
+});
+
+function Layout() {
+  const { data: me } = useMe();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const role = me?.role;
+
+  const links = [
+    { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard, show: true },
+    { to: "/attendance" as const, label: "Take attendance", icon: ClipboardCheck, show: role === "admin" || role === "teacher" },
+    { to: "/reports" as const, label: "Reports", icon: BarChart3, show: true },
+    { to: "/manage" as const, label: "Manage school", icon: Settings2, show: role === "admin" },
+  ];
+
+  async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
+  return (
+    <div className="min-h-screen md:flex">
+      <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-col">
+        <div className="m-4 rounded-xl bg-card p-3">
+          <img src={logo.url} alt="Majd International School" className="h-10 w-auto" />
+        </div>
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
+          {links.filter((l) => l.show).map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium opacity-85 hover:bg-sidebar-accent hover:opacity-100"
+              activeProps={{ className: "bg-sidebar-accent opacity-100" }}
+            >
+              <l.icon className="h-4 w-4" /> {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto hidden border-t border-sidebar-border p-4 md:block">
+          <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
+          <p className="text-xs capitalize opacity-70">{role}</p>
+          <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
+            <LogOut className="h-4 w-4" /> Sign out
+          </Button>
+        </div>
+      </aside>
+      <main className="flex-1 p-5 md:p-10">
+        <div className="mb-4 flex justify-end md:hidden">
+          <Button variant="outline" size="sm" onClick={signOut}>
+            <LogOut className="h-4 w-4" /> Sign out
+          </Button>
+        </div>
+        <Outlet />
+      </main>
+    </div>
+  );
+}
