@@ -49,6 +49,44 @@ export type Database = {
           },
         ]
       }
+      behaviour_marks: {
+        Row: {
+          date: string
+          id: string
+          marked_by: string | null
+          points: number
+          session: number
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          date: string
+          id?: string
+          marked_by?: string | null
+          points: number
+          session: number
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          date?: string
+          id?: string
+          marked_by?: string | null
+          points?: number
+          session?: number
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "behaviour_marks_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       classes: {
         Row: {
           created_at: string
@@ -146,6 +184,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      class_leaderboard: {
+        Args: { _class_id: string; _from: string; _to: string }
+        Returns: {
+          full_name: string
+          sessions: number
+          student_id: string
+          total: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
