@@ -1,0 +1,60 @@
+/** Behaviour marks rules: shared by mark entry and leaderboards. */
+export const MAX_POINTS = 20;
+export const SESSIONS_PER_DAY = 6;
+export const SCHOOL_DAYS = 5; // Monday to Friday
+export const MAX_WEEKLY = MAX_POINTS * SESSIONS_PER_DAY * SCHOOL_DAYS;
+
+/** Parses a typed mark. Empty -> null (no mark). Invalid -> undefined. */
+export function parsePoints(raw: string): number | null | undefined {
+  const t = raw.trim();
+  if (t === "") return null;
+  if (!/^\d+$/.test(t)) return undefined;
+  const n = Number(t);
+  return n >= 0 && n <= MAX_POINTS ? n : undefined;
+}
+
+function toDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+function toISO(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+export function addDays(iso: string, n: number) {
+  const d = toDate(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return toISO(d);
+}
+
+/** School week (Monday–Friday) containing the date. Weekends belong to the week just finished. */
+export function weekRange(iso: string) {
+  const d = toDate(iso);
+  const offset = (d.getUTCDay() + 6) % 7; // Monday = 0
+  const start = addDays(iso, -offset);
+  return { start, end: addDays(start, SCHOOL_DAYS - 1) };
+}
+
+export function weekDays(start: string) {
+  return Array.from({ length: SCHOOL_DAYS }, (_, i) => addDays(start, i));
+}
+
+export function formatDay(iso: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" }) {
+  return toDate(iso).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+}
+
+export type Ranked<T> = T & { rank: number };
+
+/** Highest total first; equal totals share a rank (1, 1, 3). */
+export function rankLeaderboard<T extends { total: number; full_name: string }>(rows: T[]): Ranked<T>[] {
+  const sorted = [...rows].sort((a, b) => b.total - a.total || a.full_name.localeCompare(b.full_name));
+  let rank = 0;
+  return sorted.map((r, i) => {
+    if (i === 0 || r.total !== sorted[i - 1].total) rank = i + 1;
+    return { ...r, rank };
+  });
+}
+
+/** Student(s) of the week: everyone tied for first, only if they earned points. */
+export function studentsOfWeek<T extends { total: number; rank: number }>(ranked: T[]) {
+  return ranked.filter((r) => r.rank === 1 && r.total > 0);
+}
