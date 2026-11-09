@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Roles live in `user_roles` (admin/teacher/parent); the first signup becomes admin, later signups default to parent. Data access is enforced by RLS helper functions, so pages query the browser client directly.
+- Attendance-rate math lives in `src/lib/attendance.ts` (tested) so reports and dashboards stay consistent.
