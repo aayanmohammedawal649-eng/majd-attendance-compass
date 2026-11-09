@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/attendance")({
-  validateSearch: (s: Record<string, unknown>) => ({ classId: typeof s.classId === "string" ? s.classId : undefined }),
+  validateSearch: (s: Record<string, unknown>) => ({ classId: typeof s["classId"] === "string" ? s["classId"] : undefined }),
   head: () => ({ meta: [{ title: "Take attendance — Majd Attendance" }] }),
   component: AttendancePage,
 });
@@ -55,13 +55,13 @@ function AttendancePage() {
   async function save() {
     const { data: u } = await supabase.auth.getUser();
     const rows = Object.entries(marks).map(([student_id, status]) => ({
-      student_id, status, date, marked_by: u.user?.id, updated_at: new Date().toISOString(),
+      student_id, status, date, marked_by: u.user?.id ?? null, updated_at: new Date().toISOString(),
     }));
-    if (!rows.length) return toast.error("Mark at least one student.");
+    if (!rows.length) { toast.error("Mark at least one student."); return; }
     setSaving(true);
     const { error } = await supabase.from("attendance").upsert(rows, { onConflict: "student_id,date" });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Attendance saved");
     qc.invalidateQueries();
   }
@@ -73,7 +73,7 @@ function AttendancePage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Take attendance</h1>
       <div className="flex flex-wrap gap-3">
-        <Select value={selected} onValueChange={(v) => navigate({ search: { classId: v } })}>
+        <Select value={selected ?? ""} onValueChange={(v) => navigate({ search: { classId: v } })}>
           <SelectTrigger className="w-56 bg-card"><SelectValue placeholder="Choose class" /></SelectTrigger>
           <SelectContent>
             {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}

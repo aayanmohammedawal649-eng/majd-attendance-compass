@@ -67,7 +67,7 @@ function ClassesTab() {
   async function add(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("classes").insert({ name });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setName("");
     refresh();
   }
@@ -125,10 +125,10 @@ function StudentsTab() {
 
   async function add(e: React.FormEvent) {
     e.preventDefault();
-    if (!classId) return toast.error("Choose a class");
+    if (!classId) { toast.error("Choose a class"); return; }
     const names = name.split("\n").map((n) => n.trim()).filter(Boolean);
     const { error } = await supabase.from("students").insert(names.map((full_name) => ({ full_name, class_id: classId })));
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Added ${names.length} student(s)`);
     setName("");
     refresh();
@@ -204,9 +204,9 @@ function UsersTab() {
 
   async function setRole(userId: string, role: Role) {
     const del = await supabase.from("user_roles").delete().eq("user_id", userId);
-    if (del.error) return toast.error(del.error.message);
+    if (del.error) { toast.error(del.error.message); return; }
     const { error } = await supabase.from("user_roles").insert({ user_id: userId, role });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Role updated");
     qc.invalidateQueries();
   }
