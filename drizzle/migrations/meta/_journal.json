@@ -15,6 +15,13 @@
       "when": 1794241530362,
       "tag": "0001_behaviour_marks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794241546046,
+      "tag": "0002_school_leaderboard",
+      "breakpoints": true
     }
   ]
 }
