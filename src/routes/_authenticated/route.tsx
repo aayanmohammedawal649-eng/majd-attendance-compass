@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut } from "lucide-react";
+import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut, Star, Trophy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,8 @@ function Layout() {
   const links = [
     { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard, show: true },
     { to: "/attendance" as const, label: "Take attendance", icon: ClipboardCheck, show: role === "admin" || role === "teacher" },
+    { to: "/behaviour" as const, label: "Behaviour marks", icon: Star, show: role === "admin" || role === "teacher" },
+    { to: "/leaderboard" as const, label: "Student of the week", icon: Trophy, show: true },
     { to: "/reports" as const, label: "Reports", icon: BarChart3, show: true },
     { to: "/manage" as const, label: "Manage school", icon: Settings2, show: role === "admin" },
   ];

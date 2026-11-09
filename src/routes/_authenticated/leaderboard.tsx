@@ -1,0 +1,204 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, Trophy } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useMe } from "@/hooks/use-me";
+import { todayISO } from "@/lib/attendance";
+import { MAX_WEEKLY, SESSIONS_PER_DAY, addDays, formatDay, rankLeaderboard, studentsOfWeek, weekDays, weekRange } from "@/lib/behaviour";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+export const Route = createFileRoute("/_authenticated/leaderboard")({
+  head: () => ({ meta: [{ title: "Student of the week — Majd Attendance" }] }),
+  component: LeaderboardPage,
+});
+
+type Row = { student_id: string; full_name: string; total: number; sessions: number; class_name?: string };
+
+function LeaderboardPage() {
+  const { data: me } = useMe();
+  const [anchor, setAnchor] = useState(todayISO());
+  const { start, end } = weekRange(anchor);
+  const isCurrent = weekRange(todayISO()).start === start;
+  const [classId, setClassId] = useState<string>();
+
+  const { data: classes = [] } = useQuery({
+    queryKey: ["classes"],
+    queryFn: async () => (await supabase.from("classes").select("id,name").order("name")).data ?? [],
+  });
+  const selected = classId ?? classes[0]?.id;
+
+  // Students the user can see directly: a parent's own children.
+  const { data: myKids = [] } = useQuery({
+    queryKey: ["my-children"],
+    enabled: me?.role === "parent",
+    queryFn: async () => (await supabase.from("students").select("id,full_name,class_id").order("full_name")).data ?? [],
+  });
+  const mine = new Set(myKids.map((k) => k.id));
+
+  const classBoard = useQuery({
+    queryKey: ["class-leaderboard", selected, start],
+    enabled: !!selected,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("class_leaderboard", { _class_id: selected!, _from: start, _to: end });
+      if (error) throw error;
+      return rankLeaderboard((data ?? []) as Row[]);
+    },
+  });
+
+  const schoolBoard = useQuery({
+    queryKey: ["school-leaderboard", start],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("school_leaderboard", { _from: start, _to: end });
+      if (error) throw error;
+      return rankLeaderboard((data ?? []) as Row[]);
+    },
+  });
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">Student of the week</h1>
+        <p className="text-muted-foreground">Behaviour points added up from Monday to Friday. Maximum {MAX_WEEKLY} a week.</p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="icon" aria-label="Previous week" onClick={() => setAnchor(addDays(start, -7))}>
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
+        <p className="min-w-52 text-center font-semibold">
+          {formatDay(start, { day: "numeric", month: "short" })} – {formatDay(end, { day: "numeric", month: "short", year: "numeric" })}
+        </p>
+        <Button variant="outline" size="icon" aria-label="Next week" disabled={isCurrent} onClick={() => setAnchor(addDays(start, 7))}>
+          <ChevronRight className="h-4 w-4" />
+        </Button>
+        {!isCurrent && <Button variant="ghost" size="sm" onClick={() => setAnchor(todayISO())}>This week</Button>}
+      </div>
+
+      <Tabs defaultValue="class">
+        <TabsList>
+          <TabsTrigger value="class">By class</TabsTrigger>
+          <TabsTrigger value="school">Whole school</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="class" className="space-y-4">
+          {classes.length === 0 ? (
+            <p className="text-muted-foreground">No classes available to you yet.</p>
+          ) : (
+            <>
+              <Select value={selected ?? ""} onValueChange={setClassId}>
+                <SelectTrigger className="w-56 bg-card"><SelectValue placeholder="Choose class" /></SelectTrigger>
+                <SelectContent>
+                  {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+                </SelectContent>
+              </Select>
+              <Board rows={classBoard.data} error={classBoard.error} mine={mine} />
+            </>
+          )}
+        </TabsContent>
+
+        <TabsContent value="school" className="space-y-4">
+          <Board rows={schoolBoard.data} error={schoolBoard.error} mine={mine} showClass />
+        </TabsContent>
+      </Tabs>
+
+      {me?.role === "parent" && myKids.length > 0 && <ChildMarks kids={myKids} start={start} />}
+    </div>
+  );
+}
+
+function Board({ rows, error, mine, showClass }: { rows?: (Row & { rank: number })[]; error: Error | null; mine: Set<string>; showClass?: boolean }) {
+  if (error) return <p className="text-sm text-muted-foreground">You don't have access to this leaderboard.</p>;
+  if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
+  if (rows.length === 0) return <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
+  const winners = studentsOfWeek(rows);
+
+  return (
+    <div className="space-y-4">
+      {winners.length > 0 ? (
+        <div className="flex items-center gap-4 rounded-2xl bg-brand-gradient p-6 text-primary-foreground">
+          <Trophy className="h-12 w-12 shrink-0" />
+          <div>
+            <p className="text-sm opacity-80">{winners.length > 1 ? "Students of the week" : "Student of the week"}</p>
+            <p className="text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>
+            <p className="text-sm opacity-80">
+              {winners[0].total} points{showClass ? ` · ${winners.map((w) => w.class_name).join(", ")}` : ""}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">No behaviour marks entered for this week yet.</p>
+      )}
+
+      <div className="overflow-hidden rounded-2xl border bg-card">
+        {rows.map((r) => (
+          <div key={r.student_id} className={`flex items-center gap-4 border-b px-5 py-3 last:border-b-0 ${mine.has(r.student_id) ? "bg-accent/40" : ""}`}>
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${r.rank <= 3 && r.total > 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+              {r.rank}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-medium">
+                {r.full_name}
+                {mine.has(r.student_id) && <span className="ml-2 text-xs font-semibold text-primary">Your child</span>}
+              </p>
+              {showClass && <p className="text-xs text-muted-foreground">{r.class_name}</p>}
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (r.total / MAX_WEEKLY) * 100)}%` }} />
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-lg font-bold">{r.total}</p>
+              <p className="text-xs text-muted-foreground">{r.sessions} sessions</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ChildMarks({ kids, start }: { kids: { id: string; full_name: string }[]; start: string }) {
+  const days = weekDays(start);
+  const { data: marks = [] } = useQuery({
+    queryKey: ["child-marks", start, kids.map((k) => k.id).join(",")],
+    queryFn: async () =>
+      (await supabase.from("behaviour_marks").select("student_id,date,session,points").in("student_id", kids.map((k) => k.id)).gte("date", days[0]).lte("date", days[days.length - 1])).data ?? [],
+  });
+  const sessions = Array.from({ length: SESSIONS_PER_DAY }, (_, i) => i + 1);
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-xl font-semibold">My children's marks this week</h2>
+      {kids.map((k) => (
+        <div key={k.id} className="overflow-x-auto rounded-2xl border bg-card">
+          <p className="px-5 pt-4 font-semibold">{k.full_name}</p>
+          <table className="mt-2 w-full min-w-[560px] text-sm">
+            <thead>
+              <tr className="border-b text-muted-foreground">
+                <th className="px-5 py-2 text-left font-medium">Day</th>
+                {sessions.map((s) => <th key={s} className="px-2 py-2 text-center font-medium">S{s}</th>)}
+                <th className="px-5 py-2 text-right font-medium">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {days.map((d) => {
+                const dayMarks = marks.filter((m) => m.student_id === k.id && m.date === d);
+                return (
+                  <tr key={d} className="border-b last:border-b-0">
+                    <td className="px-5 py-2">{formatDay(d)}</td>
+                    {sessions.map((s) => (
+                      <td key={s} className="px-2 py-2 text-center">{dayMarks.find((m) => m.session === s)?.points ?? "–"}</td>
+                    ))}
+                    <td className="px-5 py-2 text-right font-bold">{dayMarks.reduce((t, m) => t + m.points, 0)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
