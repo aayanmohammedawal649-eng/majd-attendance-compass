@@ -150,7 +150,7 @@ function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number }
             </div>
             <div className="text-right">
               <p className="text-lg font-bold">{r.total}</p>
-              <p className="text-xs text-muted-foreground">{r.sessions} sessions</p>
+              <p className="text-xs text-muted-foreground">{r.sessions} {r.sessions === 1 ? "session" : "sessions"}</p>
             </div>
           </div>
         ))}
