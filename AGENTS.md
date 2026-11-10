@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Roles live in `user_roles` (admin/teacher/parent); the first signup becomes admin, later signups default to parent. Data access is enforced by RLS helper functions, so pages query the browser client directly.
 - Attendance-rate math lives in `src/lib/attendance.ts` (tested) so reports and dashboards stay consistent.
+- Behaviour limits, week range and ranking live in `src/lib/behaviour.ts` (tested); leaderboards come from security-definer RPCs (`class_leaderboard`, `school_leaderboard`) so parents see other students' names/totals without broad table read access.
