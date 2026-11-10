@@ -129,6 +129,27 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_access: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          email: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          email: string
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          email?: string
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: []
+      }
       students: {
         Row: {
           class_id: string
@@ -184,6 +205,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_staff_access: {
+        Args: { _email: string; _user_id: string }
+        Returns: undefined
+      }
       class_leaderboard: {
         Args: { _class_id: string; _from: string; _to: string }
         Returns: {
