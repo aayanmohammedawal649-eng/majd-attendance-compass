@@ -7,9 +7,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Majd Attendance — Majd International School" },
-      { name: "description", content: "Daily attendance, class lists and reports for teachers, admins and parents of Majd International School." },
+      { name: "description", content: "Attendance, behaviour marks and student of the week for staff of Majd International School." },
       { property: "og:title", content: "Majd Attendance — Majd International School" },
-      { property: "og:description", content: "Daily attendance, class lists and reports for Majd International School." },
+      { property: "og:description", content: "Attendance, behaviour marks and student of the week for Majd International School staff." },
     ],
   }),
   component: Index,
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 
 const features = [
   { icon: CheckCircle2, title: "Mark in seconds", text: "Present, absent or late — one tap per student." },
-  { icon: Users, title: "Classes & students", text: "Admins organise classes, teachers and parents." },
+  { icon: Users, title: "Student of the week", text: "Behaviour points every session, with class and school leaderboards." },
   { icon: BarChart3, title: "Clear reports", text: "Attendance percentages for every student." },
   { icon: FileSpreadsheet, title: "Export", text: "Download any report as a spreadsheet." },
 ];
@@ -36,7 +36,7 @@ function Index() {
           <span className="absolute right-12 top-10 text-6xl text-gold">✦</span>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] opacity-80">Majd International School</p>
           <h1 className="mt-4 max-w-2xl text-5xl font-extrabold leading-tight md:text-6xl">Every student, every day, accounted for.</h1>
-          <p className="mt-5 max-w-xl text-lg opacity-90">One simple place for teachers to take attendance, admins to oversee the school, and parents to follow their children.</p>
+          <p className="mt-5 max-w-xl text-lg opacity-90">One simple place for teachers to take attendance and give behaviour marks, and for admins to oversee the school. Staff only.</p>
           <Button asChild size="lg" variant="secondary" className="mt-8">
             <Link to="/auth">Get started</Link>
           </Button>

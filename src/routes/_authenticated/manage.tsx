@@ -29,8 +29,9 @@ function useSchool() {
       ]);
       const roles = r.data ?? [];
       const users = (p.data ?? []).map((u) => {
-        const list = roles.filter((x) => x.user_id === u.id).map((x) => x.role as Role);
-        return { ...u, role: (list.includes("admin") ? "admin" : list.includes("teacher") ? "teacher" : "parent") as Role };
+        const list = roles.filter((x) => x.user_id === u.id).map((x) => x.role);
+        const role: Role | null = list.includes("admin") || list.includes("super_admin") ? "admin" : list.includes("teacher") ? "teacher" : null;
+        return { ...u, role };
       });
       return { classes: c.data ?? [], students: s.data ?? [], users };
     },
@@ -47,7 +48,7 @@ function Manage() {
         <TabsList>
           <TabsTrigger value="classes">Classes</TabsTrigger>
           <TabsTrigger value="students">Students</TabsTrigger>
-          <TabsTrigger value="users">People & roles</TabsTrigger>
+          <TabsTrigger value="users">Staff access</TabsTrigger>
         </TabsList>
         <TabsContent value="classes"><ClassesTab /></TabsContent>
         <TabsContent value="students"><StudentsTab /></TabsContent>
@@ -109,7 +110,7 @@ function ClassesTab() {
           </div>
         ))}
       </div>
-      {teachers.length <= 1 && <p className="text-sm text-muted-foreground">Tip: make someone a teacher in “People & roles” to assign them here.</p>}
+      {teachers.length <= 1 && <p className="text-sm text-muted-foreground">Tip: add teachers' emails under “Staff access”. Once they sign up, you can assign them here.</p>}
     </div>
   );
 }
@@ -120,7 +121,6 @@ function StudentsTab() {
   const [name, setName] = useState("");
   const [classId, setClassId] = useState("");
   const [filter, setFilter] = useState("all");
-  const parents = (data?.users ?? []).filter((u) => u.role === "parent");
   const refresh = () => qc.invalidateQueries();
 
   async function add(e: React.FormEvent) {
@@ -171,19 +171,6 @@ function StudentsTab() {
               <p className="text-xs text-muted-foreground">{data?.classes.find((c) => c.id === s.class_id)?.name}</p>
             </div>
             <div className="flex items-center gap-2">
-              <Select
-                value={s.parent_id ?? NONE}
-                onValueChange={async (v) => {
-                  const { error } = await supabase.from("students").update({ parent_id: v === NONE ? null : v }).eq("id", s.id);
-                  if (error) toast.error(error.message); else refresh();
-                }}
-              >
-                <SelectTrigger className="w-52"><SelectValue placeholder="Link parent" /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NONE}>No parent linked</SelectItem>
-                  {parents.map((p) => <SelectItem key={p.id} value={p.id}>{p.full_name || p.email}</SelectItem>)}
-                </SelectContent>
-              </Select>
               <Button variant="ghost" size="icon" aria-label="Remove student" onClick={async () => {
                 if (!confirm(`Remove ${s.full_name}?`)) return;
                 await supabase.from("students").delete().eq("id", s.id);
@@ -201,36 +188,86 @@ function UsersTab() {
   const { data } = useSchool();
   const { data: me } = useMe();
   const qc = useQueryClient();
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<"teacher" | "admin">("teacher");
+  const canEdit = !!me?.isSuperAdmin;
+  const myEmail = me?.user.email?.toLowerCase();
 
-  async function setRole(userId: string, role: Role) {
-    const del = await supabase.from("user_roles").delete().eq("user_id", userId);
-    if (del.error) { toast.error(del.error.message); return; }
-    const { error } = await supabase.from("user_roles").insert({ user_id: userId, role });
-    if (error) { toast.error(error.message); return; }
-    toast.success("Role updated");
+  const { data: list = [] } = useQuery({
+    queryKey: ["staff-access"],
+    queryFn: async () => (await supabase.from("staff_access").select("*").order("email")).data ?? [],
+  });
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
+    const clean = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { toast.error("Enter a valid email address."); return; }
+    const { error } = await supabase.from("staff_access").insert({ email: clean, role, added_by: me?.user.id ?? null });
+    if (error) { toast.error(error.code === "23505" ? "That email is already on the list." : error.message); return; }
+    toast.success(`${clean} can now sign in`);
+    setEmail("");
     qc.invalidateQueries();
   }
 
+  async function change(addr: string, next: "teacher" | "admin") {
+    const { error } = await supabase.from("staff_access").update({ role: next }).eq("email", addr);
+    if (error) toast.error(error.message); else { toast.success("Role updated"); qc.invalidateQueries(); }
+  }
+
+  async function remove(addr: string) {
+    if (!confirm(`Remove ${addr}? They will lose access straight away.`)) return;
+    const { error } = await supabase.from("staff_access").delete().eq("email", addr);
+    if (error) toast.error(error.message); else { toast.success("Access removed"); qc.invalidateQueries(); }
+  }
+
+  const signedUp = new Set((data?.users ?? []).map((u) => u.email.toLowerCase()));
+
   return (
-    <div className="mt-4 space-y-3">
-      <p className="text-sm text-muted-foreground">Everyone who signs up starts as a parent. Change their role here.</p>
+    <div className="mt-4 space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Only emails on this list can use the website. Staff sign up with the same email; email sign-ups get access once they confirm their address.
+        {!canEdit && " Only the super admin can change this list."}
+      </p>
+      {canEdit && (
+        <form onSubmit={add} className="flex flex-wrap gap-2 rounded-2xl border bg-card p-4">
+          <Input type="email" placeholder="teacher@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="max-w-xs" />
+          <Select value={role} onValueChange={(v) => setRole(v as "teacher" | "admin")}>
+            <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="teacher">Teacher</SelectItem>
+              <SelectItem value="admin">Admin</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button type="submit">Approve email</Button>
+        </form>
+      )}
       <div className="rounded-2xl border bg-card">
-        {data?.users.map((u) => (
-          <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
-            <div>
-              <p className="font-medium">{u.full_name || "—"}</p>
-              <p className="text-xs text-muted-foreground">{u.email}</p>
+        {list.length === 0 && <p className="p-5 text-sm text-muted-foreground">No approved emails yet.</p>}
+        {list.map((a) => {
+          const isMe = a.email === myEmail;
+          return (
+            <div key={a.email} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
+              <div>
+                <p className="font-medium">{a.email}{isMe && <span className="ml-2 text-xs font-semibold text-primary">You · Super admin</span>}</p>
+                <p className="text-xs text-muted-foreground">{signedUp.has(a.email) ? "Signed up" : "Not signed up yet"}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Select value={a.role} disabled={!canEdit || isMe} onValueChange={(v) => change(a.email, v as "teacher" | "admin")}>
+                  <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="teacher">Teacher</SelectItem>
+                    <SelectItem value="admin">Admin</SelectItem>
+                  </SelectContent>
+                </Select>
+                {canEdit && !isMe && (
+                  <Button variant="ghost" size="icon" aria-label={`Remove ${a.email}`} onClick={() => remove(a.email)}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
-            <Select value={u.role} disabled={u.id === me?.user.id} onValueChange={(v) => setRole(u.id, v as Role)}>
-              <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="teacher">Teacher</SelectItem>
-                <SelectItem value="parent">Parent</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
