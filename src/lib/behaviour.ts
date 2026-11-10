@@ -14,7 +14,7 @@ export function parsePoints(raw: string): number | null | undefined {
 }
 
 function toDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [y = 1970, m = 1, d = 1] = iso.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d));
 }
 function toISO(d: Date) {
@@ -49,7 +49,7 @@ export function rankLeaderboard<T extends { total: number; full_name: string }>(
   const sorted = [...rows].sort((a, b) => b.total - a.total || a.full_name.localeCompare(b.full_name));
   let rank = 0;
   return sorted.map((r, i) => {
-    if (i === 0 || r.total !== sorted[i - 1].total) rank = i + 1;
+    if (i === 0 || r.total !== sorted[i - 1]?.total) rank = i + 1;
     return { ...r, rank };
   });
 }

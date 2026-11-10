@@ -109,7 +109,7 @@ function LeaderboardPage() {
   );
 }
 
-function Board({ rows, error, mine, showClass }: { rows?: (Row & { rank: number })[]; error: Error | null; mine: Set<string>; showClass?: boolean }) {
+function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; showClass?: boolean }) {
   if (error) return <p className="text-sm text-muted-foreground">You don't have access to this leaderboard.</p>;
   if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (rows.length === 0) return <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
@@ -124,7 +124,7 @@ function Board({ rows, error, mine, showClass }: { rows?: (Row & { rank: number 
             <p className="text-sm opacity-80">{winners.length > 1 ? "Students of the week" : "Student of the week"}</p>
             <p className="text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>
             <p className="text-sm opacity-80">
-              {winners[0].total} points{showClass ? ` · ${winners.map((w) => w.class_name).join(", ")}` : ""}
+              {winners[0]?.total} points{showClass ? ` · ${winners.map((w) => w.class_name).join(", ")}` : ""}
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@ function Board({ rows, error, mine, showClass }: { rows?: (Row & { rank: number 
             </div>
             <div className="text-right">
               <p className="text-lg font-bold">{r.total}</p>
-              <p className="text-xs text-muted-foreground">{r.sessions} sessions</p>
+              <p className="text-xs text-muted-foreground">{r.sessions} {r.sessions === 1 ? "session" : "sessions"}</p>
             </div>
           </div>
         ))}
