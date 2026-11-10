@@ -37,6 +37,22 @@ function Layout() {
     navigate({ to: "/auth", replace: true });
   }
 
+  if (me && !me.role) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-6">
+        <div className="max-w-md space-y-4 rounded-2xl border bg-card p-8 text-center">
+          <img src={logo.url} alt="Majd International School" className="mx-auto h-12 w-auto" />
+          <h1 className="text-2xl font-bold">Waiting for access</h1>
+          <p className="text-muted-foreground">
+            <span className="font-medium text-foreground">{me.user.email}</span> is not on the school's approved staff list yet.
+            Please ask the school's super admin to add your email, then sign in again.
+          </p>
+          <Button variant="outline" onClick={signOut}><LogOut className="h-4 w-4" /> Sign out</Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen md:flex">
       <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-col">
@@ -57,7 +73,7 @@ function Layout() {
         </nav>
         <div className="mt-auto hidden border-t border-sidebar-border p-4 md:block">
           <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
-          <p className="text-xs capitalize opacity-70">{role}</p>
+          <p className="text-xs capitalize opacity-70">{me?.isSuperAdmin ? "Super admin" : role}</p>
           <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
             <LogOut className="h-4 w-4" /> Sign out
           </Button>
