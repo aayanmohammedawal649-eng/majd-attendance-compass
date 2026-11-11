@@ -43,6 +43,13 @@
       "when": 1794376428386,
       "tag": "0005_behaviour_deductions_parent_email",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794377275319,
+      "tag": "0006_parent_communication",
+      "breakpoints": true
     }
   ]
 }
