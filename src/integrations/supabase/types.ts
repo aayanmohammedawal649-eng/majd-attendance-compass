@@ -49,6 +49,50 @@ export type Database = {
           },
         ]
       }
+      behaviour_deductions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          date: string
+          id: string
+          parent_notified_at: string | null
+          points: number
+          reason: string
+          session: number | null
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          date: string
+          id?: string
+          parent_notified_at?: string | null
+          points: number
+          reason: string
+          session?: number | null
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          id?: string
+          parent_notified_at?: string | null
+          points?: number
+          reason?: string
+          session?: number | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "behaviour_deductions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       behaviour_marks: {
         Row: {
           date: string
@@ -156,6 +200,7 @@ export type Database = {
           created_at: string
           full_name: string
           id: string
+          parent_email: string | null
           parent_id: string | null
         }
         Insert: {
@@ -163,6 +208,7 @@ export type Database = {
           created_at?: string
           full_name: string
           id?: string
+          parent_email?: string | null
           parent_id?: string | null
         }
         Update: {
@@ -170,6 +216,7 @@ export type Database = {
           created_at?: string
           full_name?: string
           id?: string
+          parent_email?: string | null
           parent_id?: string | null
         }
         Relationships: [
@@ -212,6 +259,7 @@ export type Database = {
       class_leaderboard: {
         Args: { _class_id: string; _from: string; _to: string }
         Returns: {
+          deducted: number
           full_name: string
           sessions: number
           student_id: string
@@ -238,6 +286,7 @@ export type Database = {
         Returns: {
           class_id: string
           class_name: string
+          deducted: number
           full_name: string
           sessions: number
           student_id: string
