@@ -171,6 +171,7 @@ function StudentsTab() {
               <p className="text-xs text-muted-foreground">{data?.classes.find((c) => c.id === s.class_id)?.name}</p>
             </div>
             <div className="flex items-center gap-2">
+              <ParentEmail studentId={s.id} name={s.full_name} value={s.parent_email} onSaved={refresh} />
               <Button variant="ghost" size="icon" aria-label="Remove student" onClick={async () => {
                 if (!confirm(`Remove ${s.full_name}?`)) return;
                 await supabase.from("students").delete().eq("id", s.id);
@@ -181,6 +182,25 @@ function StudentsTab() {
         ))}
       </div>
     </div>
+  );
+}
+
+function ParentEmail({ studentId, name, value, onSaved }: { studentId: string; name: string; value: string | null; onSaved: () => void }) {
+  const [v, setV] = useState(value ?? "");
+  const dirty = v.trim().toLowerCase() !== (value ?? "");
+  async function save() {
+    const clean = v.trim().toLowerCase();
+    if (clean && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) { toast.error("Enter a valid parent email address."); return; }
+    const { error } = await supabase.from("students").update({ parent_email: clean || null }).eq("id", studentId);
+    if (error) { toast.error(error.message); return; }
+    toast.success(clean ? `Parent email saved for ${name}` : `Parent email removed for ${name}`);
+    onSaved();
+  }
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); save(); }} className="flex items-center gap-2">
+      <Input type="email" aria-label={`Parent email for ${name}`} placeholder="Parent email" value={v} onChange={(e) => setV(e.target.value)} className="h-9 w-56" />
+      {dirty && <Button type="submit" size="sm">Save</Button>}
+    </form>
   );
 }
 

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/leaderboard")({
   component: LeaderboardPage,
 });
 
-type Row = { student_id: string; full_name: string; total: number; sessions: number; class_name?: string };
+type Row = { student_id: string; full_name: string; total: number; sessions: number; deducted: number; class_name?: string };
 
 function LeaderboardPage() {
   const { data: me } = useMe();
@@ -61,7 +61,7 @@ function LeaderboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Student of the week</h1>
-        <p className="text-muted-foreground">Behaviour points added up from Monday to Friday. Maximum {MAX_WEEKLY} a week.</p>
+        <p className="text-muted-foreground">Behaviour points added up from Monday to Friday, minus any deductions for misbehaviour. Maximum {MAX_WEEKLY} a week.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -145,12 +145,13 @@ function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number }
               </p>
               {showClass && <p className="text-xs text-muted-foreground">{r.class_name}</p>}
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (r.total / MAX_WEEKLY) * 100)}%` }} />
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, (r.total / MAX_WEEKLY) * 100))}%` }} />
               </div>
             </div>
             <div className="text-right">
               <p className="text-lg font-bold">{r.total}</p>
               <p className="text-xs text-muted-foreground">{r.sessions} {r.sessions === 1 ? "session" : "sessions"}</p>
+              {r.deducted > 0 && <p className="text-xs font-semibold text-destructive">−{r.deducted} deducted</p>}
             </div>
           </div>
         ))}
