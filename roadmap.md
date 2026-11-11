@@ -7,3 +7,17 @@
 - [x] Deduct marks for misbehaviour (with reason) — lowers the weekly total
 - [x] Parent email per student (staff-entered, parents still have no login)
 - [ ] Email the parent when marks are deducted — waiting on majdschool.net email setup
+
+## From uploaded specs (Super Admin security + Parent communication + full platform)
+- [ ] Parent contacts per student: several guardians, name, relationship, WhatsApp, email, alt phone, preferred method, consent
+- [ ] Ghana phone numbers: accept 024…/+233…, store as +233 format; allow foreign numbers
+- [ ] Behaviour incident reports (category, description, date/time, teacher comment) → teacher reviews message → send
+- [ ] Absence alerts: prepare when marked absent, staff confirm before sending, no duplicates
+- [ ] Parent Communication page: contacts, sent/pending/failed counts, history, retry failed
+- [ ] Email sending to parents — waiting on majdschool.net email setup
+- [ ] WhatsApp sending (Meta WhatsApp Business) — waiting on the school's Meta account details
+- [ ] User Access Management page: invite teachers by email, suspend/restore, pending invites, search, login history, audit log
+- [ ] Onboarding slides before sign-in (3–4 slides, skip, remember done)
+- [ ] Settings and Profile pages
+- [ ] Reports: PDF and CSV downloads, individual student + behaviour reports
+- [ ] Ghana defaults: DD/MM/YYYY dates, Africa/Accra time
