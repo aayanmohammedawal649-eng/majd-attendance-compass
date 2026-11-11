@@ -256,7 +256,7 @@ function DeductDialog({ student, date, onClose, onSaved }: {
             <DialogTitle>Deduct marks — {student?.full_name}</DialogTitle>
             <DialogDescription>
               {student?.parent_email
-                ? `Their parent (${student.parent_email}) will be told about this.`
+                ? `Parent email on file: ${student.parent_email}`
                 : "No parent email saved for this student. An admin can add one under Manage school → Students."}
             </DialogDescription>
           </DialogHeader>
