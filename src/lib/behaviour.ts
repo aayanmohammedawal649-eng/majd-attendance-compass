@@ -58,3 +58,17 @@ export function rankLeaderboard<T extends { total: number; full_name: string }>(
 export function studentsOfWeek<T extends { total: number; rank: number }>(ranked: T[]) {
   return ranked.filter((r) => r.rank === 1 && r.total > 0);
 }
+
+/** Misbehaviour deductions: whole points, 1 to MAX_POINTS each, always with a reason. */
+export const MAX_DEDUCTION = MAX_POINTS;
+export function parseDeduction(raw: string): number | undefined {
+  const t = raw.trim();
+  if (!/^\d+$/.test(t)) return undefined;
+  const n = Number(t);
+  return n >= 1 && n <= MAX_DEDUCTION ? n : undefined;
+}
+
+/** Day/week total after deductions. */
+export function netTotal(points: number, deducted: number) {
+  return points - deducted;
+}

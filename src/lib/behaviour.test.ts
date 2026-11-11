@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { MAX_WEEKLY, parsePoints, rankLeaderboard, studentsOfWeek, weekRange } from "./behaviour";
+import { MAX_WEEKLY, netTotal, parseDeduction, parsePoints, rankLeaderboard, studentsOfWeek, weekRange } from "./behaviour";
 
 describe("behaviour rules", () => {
   it("allows a maximum of 20 points per session", () => {
@@ -26,5 +26,15 @@ describe("behaviour rules", () => {
   });
   it("has no student of the week when nobody has points", () => {
     expect(studentsOfWeek(rankLeaderboard([{ full_name: "A", total: 0 }]))).toEqual([]);
+  });
+  it("deducts between 1 and 20 points for misbehaviour", () => {
+    expect(parseDeduction("5")).toBe(5);
+    expect(parseDeduction("20")).toBe(20);
+    expect(parseDeduction("0")).toBeUndefined();
+    expect(parseDeduction("21")).toBeUndefined();
+    expect(parseDeduction("")).toBeUndefined();
+  });
+  it("subtracts deductions from the total", () => {
+    expect(netTotal(100, 15)).toBe(85);
   });
 });
