@@ -51,10 +51,13 @@ export type Database = {
       }
       behaviour_deductions: {
         Row: {
+          category: string
+          comment: string | null
           created_at: string
           created_by: string | null
           date: string
           id: string
+          incident_time: string | null
           parent_notified_at: string | null
           points: number
           reason: string
@@ -62,10 +65,13 @@ export type Database = {
           student_id: string
         }
         Insert: {
+          category?: string
+          comment?: string | null
           created_at?: string
           created_by?: string | null
           date: string
           id?: string
+          incident_time?: string | null
           parent_notified_at?: string | null
           points: number
           reason: string
@@ -73,10 +79,13 @@ export type Database = {
           student_id: string
         }
         Update: {
+          category?: string
+          comment?: string | null
           created_at?: string
           created_by?: string | null
           date?: string
           id?: string
+          incident_time?: string | null
           parent_notified_at?: string | null
           points?: number
           reason?: string
@@ -151,6 +160,125 @@ export type Database = {
           teacher_id?: string | null
         }
         Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string
+          channel: Database["public"]["Enums"]["notification_channel"]
+          contact_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          provider_message_id: string | null
+          recipient: string
+          sent_at: string | null
+          source_key: string
+          status: Database["public"]["Enums"]["notification_status"]
+          status_note: string | null
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          channel: Database["public"]["Enums"]["notification_channel"]
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          provider_message_id?: string | null
+          recipient: string
+          sent_at?: string | null
+          source_key: string
+          status?: Database["public"]["Enums"]["notification_status"]
+          status_note?: string | null
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          channel?: Database["public"]["Enums"]["notification_channel"]
+          contact_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["notification_kind"]
+          provider_message_id?: string | null
+          recipient?: string
+          sent_at?: string | null
+          source_key?: string
+          status?: Database["public"]["Enums"]["notification_status"]
+          status_note?: string | null
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "parent_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      parent_contacts: {
+        Row: {
+          alt_phone: string | null
+          consent: boolean
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          preferred_method: Database["public"]["Enums"]["contact_method"]
+          relationship: string
+          student_id: string
+          updated_at: string
+          whatsapp: string | null
+        }
+        Insert: {
+          alt_phone?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          preferred_method?: Database["public"]["Enums"]["contact_method"]
+          relationship?: string
+          student_id: string
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          alt_phone?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          preferred_method?: Database["public"]["Enums"]["contact_method"]
+          relationship?: string
+          student_id?: string
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "parent_contacts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -301,6 +429,16 @@ export type Database = {
     Enums: {
       app_role: "admin" | "teacher" | "parent" | "super_admin"
       attendance_status: "present" | "absent" | "late"
+      contact_method: "whatsapp" | "email" | "both"
+      notification_channel: "whatsapp" | "email"
+      notification_kind: "behaviour" | "absence"
+      notification_status:
+        | "pending"
+        | "accepted"
+        | "sent"
+        | "delivered"
+        | "read"
+        | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -430,6 +568,17 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "teacher", "parent", "super_admin"],
       attendance_status: ["present", "absent", "late"],
+      contact_method: ["whatsapp", "email", "both"],
+      notification_channel: ["whatsapp", "email"],
+      notification_kind: ["behaviour", "absence"],
+      notification_status: [
+        "pending",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "failed",
+      ],
     },
   },
 } as const
