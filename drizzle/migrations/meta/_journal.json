@@ -50,6 +50,13 @@
       "when": 1794377275319,
       "tag": "0006_parent_communication",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794549736472,
+      "tag": "0007_lessons_guardians_lesson_attendance",
+      "breakpoints": true
     }
   ]
 }

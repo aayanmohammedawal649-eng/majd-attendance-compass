@@ -19,6 +19,7 @@ export type Database = {
           date: string
           id: string
           marked_by: string | null
+          session: number
           status: Database["public"]["Enums"]["attendance_status"]
           student_id: string
           updated_at: string
@@ -27,6 +28,7 @@ export type Database = {
           date: string
           id?: string
           marked_by?: string | null
+          session?: number
           status: Database["public"]["Enums"]["attendance_status"]
           student_id: string
           updated_at?: string
@@ -35,6 +37,7 @@ export type Database = {
           date?: string
           id?: string
           marked_by?: string | null
+          session?: number
           status?: Database["public"]["Enums"]["attendance_status"]
           student_id?: string
           updated_at?: string
@@ -161,6 +164,116 @@ export type Database = {
         }
         Relationships: []
       }
+      guardian_students: {
+        Row: {
+          created_at: string
+          guardian_id: string
+          relationship: string
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          guardian_id: string
+          relationship?: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          guardian_id?: string
+          relationship?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guardian_students_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guardian_students_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guardians: {
+        Row: {
+          alt_phone: string | null
+          consent: boolean
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          preferred_method: Database["public"]["Enums"]["contact_method"]
+          updated_at: string
+          whatsapp: string | null
+        }
+        Insert: {
+          alt_phone?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          preferred_method?: Database["public"]["Enums"]["contact_method"]
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          alt_phone?: string | null
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          preferred_method?: Database["public"]["Enums"]["contact_method"]
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      lessons: {
+        Row: {
+          class_id: string
+          end_time: string | null
+          id: string
+          name: string
+          session: number
+          start_time: string | null
+          updated_at: string
+        }
+        Insert: {
+          class_id: string
+          end_time?: string | null
+          id?: string
+          name: string
+          session: number
+          start_time?: string | null
+          updated_at?: string
+        }
+        Update: {
+          class_id?: string
+          end_time?: string | null
+          id?: string
+          name?: string
+          session?: number
+          start_time?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lessons_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
@@ -168,6 +281,7 @@ export type Database = {
           contact_id: string | null
           created_at: string
           created_by: string | null
+          guardian_id: string | null
           id: string
           kind: Database["public"]["Enums"]["notification_kind"]
           provider_message_id: string | null
@@ -185,6 +299,7 @@ export type Database = {
           contact_id?: string | null
           created_at?: string
           created_by?: string | null
+          guardian_id?: string | null
           id?: string
           kind: Database["public"]["Enums"]["notification_kind"]
           provider_message_id?: string | null
@@ -202,6 +317,7 @@ export type Database = {
           contact_id?: string | null
           created_at?: string
           created_by?: string | null
+          guardian_id?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["notification_kind"]
           provider_message_id?: string | null
@@ -219,6 +335,13 @@ export type Database = {
             columns: ["contact_id"]
             isOneToOne: false
             referencedRelation: "parent_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_guardian_id_fkey"
+            columns: ["guardian_id"]
+            isOneToOne: false
+            referencedRelation: "guardians"
             referencedColumns: ["id"]
           },
           {
@@ -431,7 +554,7 @@ export type Database = {
       attendance_status: "present" | "absent" | "late"
       contact_method: "whatsapp" | "email" | "both"
       notification_channel: "whatsapp" | "email"
-      notification_kind: "behaviour" | "absence"
+      notification_kind: "behaviour" | "absence" | "message"
       notification_status:
         | "pending"
         | "accepted"
@@ -439,6 +562,7 @@ export type Database = {
         | "delivered"
         | "read"
         | "failed"
+        | "opened"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -570,7 +694,7 @@ export const Constants = {
       attendance_status: ["present", "absent", "late"],
       contact_method: ["whatsapp", "email", "both"],
       notification_channel: ["whatsapp", "email"],
-      notification_kind: ["behaviour", "absence"],
+      notification_kind: ["behaviour", "absence", "message"],
       notification_status: [
         "pending",
         "accepted",
@@ -578,6 +702,7 @@ export const Constants = {
         "delivered",
         "read",
         "failed",
+        "opened",
       ],
     },
   },
