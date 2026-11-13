@@ -8,6 +8,12 @@
 - [x] Parent email per student (staff-entered, parents still have no login)
 - [ ] Email the parent when marks are deducted — waiting on majdschool.net email setup
 
+## Requested 13 Nov
+- [ ] Lesson names + times for the 6 daily sessions (same every day, per class)
+- [ ] Attendance taken per lesson
+- [ ] Attach students to parents (one parent can have several children)
+- [ ] WhatsApp connect + message parents from the app
+
 ## From uploaded specs (Super Admin security + Parent communication + full platform)
 - [ ] Parent contacts per student: several guardians, name, relationship, WhatsApp, email, alt phone, preferred method, consent
 - [ ] Ghana phone numbers: accept 024…/+233…, store as +233 format; allow foreign numbers
