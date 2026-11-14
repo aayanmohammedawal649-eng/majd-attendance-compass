@@ -11,9 +11,9 @@ import logo from "@/assets/majd-logo.png.asset.json";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Majd Attendance" },
+      { title: "Sign in — Majd Attendance Compass" },
       { name: "description", content: "Sign in to the Majd International School attendance system." },
-      { property: "og:title", content: "Sign in — Majd Attendance" },
+      { property: "og:title", content: "Sign in — Majd Attendance Compass" },
       { property: "og:description", content: "Sign in to the Majd International School attendance system." },
     ],
   }),

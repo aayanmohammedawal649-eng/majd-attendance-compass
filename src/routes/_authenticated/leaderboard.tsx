@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
-  head: () => ({ meta: [{ title: "Student of the week — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Student of the week — Majd Attendance Compass" }] }),
   component: LeaderboardPage,
 });
 

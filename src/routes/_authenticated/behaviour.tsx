@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export const Route = createFileRoute("/_authenticated/behaviour")({
   validateSearch: (s: Record<string, unknown>) => ({ classId: typeof s["classId"] === "string" ? s["classId"] : undefined }),
-  head: () => ({ meta: [{ title: "Behaviour marks — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Behaviour marks — Majd Attendance Compass" }] }),
   component: BehaviourPage,
 });
 

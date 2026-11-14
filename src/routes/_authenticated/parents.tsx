@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/parents")({
-  head: () => ({ meta: [{ title: "Parents — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Parents — Majd Attendance Compass" }] }),
   component: ParentsPage,
 });
 
