@@ -1,10 +1,11 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut, Star, Trophy } from "lucide-react";
+import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut, Star, Trophy, Users, Megaphone, Globe } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/majd-logo.png.asset.json";
+import { useBranding } from "@/hooks/use-site";
+import { BrandLoader } from "@/components/brand-loader";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/_authenticated")({
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw redirect({ to: "/auth" });
   },
+  pendingComponent: () => <BrandLoader />,
   component: Layout,
 });
 
@@ -20,14 +22,18 @@ function Layout() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const role = me?.role;
+  const { logoUrl, schoolName } = useBranding();
 
   const links = [
     { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard, show: true },
     { to: "/attendance" as const, label: "Take attendance", icon: ClipboardCheck, show: role === "admin" || role === "teacher" },
     { to: "/behaviour" as const, label: "Behaviour marks", icon: Star, show: role === "admin" || role === "teacher" },
     { to: "/leaderboard" as const, label: "Student of the week", icon: Trophy, show: true },
+    { to: "/parents" as const, label: "Parent communication", icon: Users, show: role === "admin" || role === "teacher" },
+    { to: "/announcements" as const, label: "Announcements", icon: Megaphone, show: true },
     { to: "/reports" as const, label: "Reports", icon: BarChart3, show: true },
     { to: "/manage" as const, label: "Manage school", icon: Settings2, show: role === "admin" },
+    { to: "/site" as const, label: "Website & branding", icon: Globe, show: !!me?.isSuperAdmin },
   ];
 
   async function signOut() {
@@ -37,11 +43,13 @@ function Layout() {
     navigate({ to: "/auth", replace: true });
   }
 
-  if (me && !me.role) {
+  if (!me) return <BrandLoader />;
+
+  if (!me.role) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-6">
         <div className="max-w-md space-y-4 rounded-2xl border bg-card p-8 text-center">
-          <img src={logo.url} alt="Majd International School" className="mx-auto h-12 w-auto" />
+          <img src={logoUrl} alt={schoolName} className="mx-auto h-12 w-auto" />
           <h1 className="text-2xl font-bold">Waiting for access</h1>
           <p className="text-muted-foreground">
             <span className="font-medium text-foreground">{me.user.email}</span> is not on the school's approved staff list yet.
@@ -57,8 +65,9 @@ function Layout() {
     <div className="min-h-screen md:flex">
       <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-col">
         <div className="m-4 rounded-xl bg-card p-3">
-          <img src={logo.url} alt="Majd International School" className="h-10 w-auto" />
+          <img src={logoUrl} alt={schoolName} className="h-10 w-auto" />
         </div>
+        <p className="-mt-2 mb-3 hidden px-5 text-xs font-medium uppercase tracking-[0.16em] opacity-60 md:block">Attendance Compass</p>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
           {links.filter((l) => l.show).map((l) => (
             <Link
