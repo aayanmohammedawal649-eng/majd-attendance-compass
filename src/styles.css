@@ -115,3 +115,13 @@
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
+@utility bg-hero-scrim {
+  background-image: linear-gradient(to top, oklch(0.2 0.06 270 / 0.88), oklch(0.2 0.06 270 / 0.35) 55%, oklch(0.2 0.06 270 / 0.1));
+}
+@utility animate-loader-bar {
+  animation: loader-bar 1.2s ease-in-out infinite;
+}
+@keyframes loader-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
