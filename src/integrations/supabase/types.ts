@@ -14,6 +14,50 @@ export type Database = {
   }
   public: {
     Tables: {
+      announcements: {
+        Row: {
+          body: string
+          class_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          is_published: boolean
+          published_at: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          class_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          class_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcements_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       attendance: {
         Row: {
           date: string
@@ -421,6 +465,90 @@ export type Database = {
           email?: string
           full_name?: string
           id?: string
+        }
+        Relationships: []
+      }
+      school_settings: {
+        Row: {
+          contact_email: string | null
+          contact_phone: string | null
+          id: boolean
+          logo_path: string | null
+          school_name: string
+          tagline: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_phone?: string | null
+          id?: boolean
+          logo_path?: string | null
+          school_name?: string
+          tagline?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          contact_email?: string | null
+          contact_phone?: string | null
+          id?: boolean
+          logo_path?: string | null
+          school_name?: string
+          tagline?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      site_slides: {
+        Row: {
+          created_at: string
+          description: string
+          draft_description: string
+          draft_image_path: string | null
+          draft_title: string
+          has_changes: boolean
+          id: string
+          image_path: string | null
+          is_published: boolean
+          position: number
+          published_at: string | null
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          draft_description?: string
+          draft_image_path?: string | null
+          draft_title: string
+          has_changes?: boolean
+          id?: string
+          image_path?: string | null
+          is_published?: boolean
+          position?: number
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          draft_description?: string
+          draft_image_path?: string | null
+          draft_title?: string
+          has_changes?: boolean
+          id?: string
+          image_path?: string | null
+          is_published?: boolean
+          position?: number
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
