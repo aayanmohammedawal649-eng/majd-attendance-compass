@@ -6,14 +6,15 @@ import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import logo from "@/assets/majd-logo.png.asset.json";
+import { Onboarding, ONBOARDING_KEY } from "@/components/onboarding";
+import { useBranding } from "@/hooks/use-site";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Majd Attendance" },
+      { title: "Sign in — Majd Attendance Compass" },
       { name: "description", content: "Sign in to the Majd International School attendance system." },
-      { property: "og:title", content: "Sign in — Majd Attendance" },
+      { property: "og:title", content: "Sign in — Majd Attendance Compass" },
       { property: "og:description", content: "Sign in to the Majd International School attendance system." },
     ],
   }),
@@ -27,6 +28,16 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [tour, setTour] = useState(false);
+  const { logoUrl, schoolName } = useBranding();
+
+  useEffect(() => {
+    if (!localStorage.getItem(ONBOARDING_KEY)) setTour(true);
+  }, []);
+  function finishTour() {
+    localStorage.setItem(ONBOARDING_KEY, "1");
+    setTour(false);
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -74,10 +85,11 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
+      {tour && <Onboarding onDone={finishTour} />}
       <div className="w-full max-w-md rounded-3xl border bg-card p-8 shadow-soft">
-        <img src={logo.url} alt="Majd International School" className="mx-auto h-14 w-auto" />
+        <img src={logoUrl} alt={schoolName} className="mx-auto h-14 w-auto" />
         <h1 className="mt-6 text-center text-2xl font-bold">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
-        <p className="mt-1 text-center text-sm text-muted-foreground">Attendance portal</p>
+        <p className="mt-1 text-center text-sm text-muted-foreground">Majd Attendance Compass · staff only</p>
 
         <button
           type="button"
@@ -116,6 +128,9 @@ function AuthPage() {
           <button className="font-semibold text-primary underline-offset-4 hover:underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
             {mode === "in" ? "Create an account" : "Sign in"}
           </button>
+        </p>
+        <p className="mt-3 text-center">
+          <button type="button" onClick={() => setTour(true)} className="text-xs text-muted-foreground underline-offset-4 hover:underline">Take the welcome tour</button>
         </p>
       </div>
     </div>

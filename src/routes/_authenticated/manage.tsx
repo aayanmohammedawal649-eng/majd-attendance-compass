@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/manage")({
-  head: () => ({ meta: [{ title: "Manage school — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Manage school — Majd Attendance Compass" }] }),
   component: Manage,
 });
 

@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/reports")({
-  head: () => ({ meta: [{ title: "Reports — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Reports — Majd Attendance Compass" }] }),
   component: Reports,
 });
 

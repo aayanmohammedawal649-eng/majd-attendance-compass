@@ -6,7 +6,7 @@ import { summarize, todayISO, type Status } from "@/lib/attendance";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Majd Attendance" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Majd Attendance Compass" }] }),
   component: Dashboard,
 });
 

@@ -27,3 +27,18 @@
 - [ ] Settings and Profile pages
 - [ ] Reports: PDF and CSV downloads, individual student + behaviour reports
 - [ ] Ghana defaults: DD/MM/YYYY dates, Africa/Accra time
+
+## From "Complete website build" spec (14 Nov)
+- [ ] Rename to Majd Attendance Compass
+- [ ] Finish: Parents page in sidebar, lesson names/times editor
+- [ ] Branding editor: school name + logo, changed by super admin without code
+- [ ] Homepage teacher photo slideshow (auto + arrows + dots)
+- [ ] Super admin slideshow editor: upload/replace photo, title, description, reorder, delete, draft/publish/unpublish, preview
+- [ ] Onboarding: 3 animated slides (Next/Back/Skip/Get started)
+- [ ] Announcements: create/edit/publish/delete, target class or all, history
+- [ ] Teacher management: suspend/restore, assign classes
+- [ ] Student profiles: student ID, attendance + behaviour history
+- [ ] Attendance notes, history filters
+- [ ] Behaviour reports review status for super admin
+- [ ] Dashboard: totals, today present/absent/late, weekly chart, recent activity
+- [ ] Python/FastAPI backend — not possible on this platform (explained); the app's own server + database rules do this job
