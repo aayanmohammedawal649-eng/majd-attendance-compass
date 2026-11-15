@@ -64,6 +64,13 @@
       "when": 1794656546347,
       "tag": "0008_branding_slides_announcements",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794763867315,
+      "tag": "0009_lock_school_settings_and_site_media",
+      "breakpoints": true
     }
   ]
 }
