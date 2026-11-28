@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { Camera, ShieldCheck, Bell, ClipboardList, LockKeyhole, CircleAlert } from "lucide-react";
 import { useMe } from "@/hooks/use-me";
 
@@ -57,6 +58,6 @@ function CctvPage() {
   );
 }
 
-function Info({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+function Info({ icon, title, body }: { icon: ReactNode; title: string; body: string }) {
   return <div className="rounded-xl border bg-card p-5"><div className="flex items-center gap-3"><div className="rounded-lg bg-muted p-2">{icon}</div><h2 className="font-semibold">{title}</h2></div><p className="mt-3 text-sm leading-6 text-muted-foreground">{body}</p></div>;
 }
