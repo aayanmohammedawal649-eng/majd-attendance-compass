@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
@@ -23,11 +23,14 @@ function Layout() {
   const navigate = useNavigate();
   const role = me?.role;
   const { logoUrl, schoolName } = useBranding();
+  const [showSessionWarning, setShowSessionWarning] = useState(false);
 
   // Automatically end an unattended staff session after 15 minutes.
   useEffect(() => {
+    const WARNING_AFTER_MS = 14 * 60 * 1000;
     const IDLE_LIMIT_MS = 15 * 60 * 1000;
-    let timeout: ReturnType<typeof setTimeout>;
+    let warningTimeout: ReturnType<typeof setTimeout>;
+    let logoutTimeout: ReturnType<typeof setTimeout>;
 
     const endIdleSession = async () => {
       await qc.cancelQueries();
@@ -37,8 +40,11 @@ function Layout() {
     };
 
     const resetIdleTimer = () => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => {
+      clearTimeout(warningTimeout);
+      clearTimeout(logoutTimeout);
+      setShowSessionWarning(false);
+      warningTimeout = setTimeout(() => setShowSessionWarning(true), WARNING_AFTER_MS);
+      logoutTimeout = setTimeout(() => {
         void endIdleSession();
       }, IDLE_LIMIT_MS);
     };
@@ -48,7 +54,8 @@ function Layout() {
     resetIdleTimer();
 
     return () => {
-      clearTimeout(timeout);
+      clearTimeout(warningTimeout);
+      clearTimeout(logoutTimeout);
       activityEvents.forEach((event) => window.removeEventListener(event, resetIdleTimer));
     };
   }, [qc, navigate]);
@@ -63,6 +70,15 @@ function Layout() {
     { to: "/manage" as const, label: "Manage school", show: role === "admin" },
     { to: "/site" as const, label: "Website & branding", show: !!me?.isSuperAdmin },
   ];
+
+  async function continueSession() {
+    const { error } = await supabase.auth.refreshSession();
+    if (error) {
+      await signOut();
+      return;
+    }
+    setShowSessionWarning(false);
+  }
 
   async function signOut() {
     await qc.cancelQueries();
@@ -116,6 +132,26 @@ function Layout() {
           </Button>
         </div>
       </aside>
+      {showSessionWarning && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation">
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="session-warning-title"
+            aria-describedby="session-warning-description"
+            className="w-full max-w-md rounded-xl border bg-card p-6 shadow-xl"
+          >
+            <h2 id="session-warning-title" className="text-lg font-semibold">Are you still there?</h2>
+            <p id="session-warning-description" className="mt-2 text-sm text-muted-foreground">
+              You have been inactive for 14 minutes. For security, you will be signed out in 1 minute unless you continue your session.
+            </p>
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <Button variant="outline" onClick={signOut}>Sign out now</Button>
+              <Button onClick={() => void continueSession()}>Continue session</Button>
+            </div>
+          </section>
+        </div>
+      )}
       <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="mb-4 flex justify-end md:hidden">
