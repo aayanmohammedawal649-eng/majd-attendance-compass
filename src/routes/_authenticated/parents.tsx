@@ -92,7 +92,7 @@ function ParentsPage() {
         {isAdmin && <Button onClick={() => setEditing("new")}><Plus className="h-4 w-4" /> Add parent</Button>}
       </div>
 
-      <div className="rounded-2xl border border-success/40 bg-success/10 p-4 text-sm">
+      <div className="rounded-xl border border-success/40 bg-success/10 p-4 text-sm">
         <p className="flex items-center gap-2 font-semibold"><MessageCircle className="h-4 w-4 text-success" /> WhatsApp</p>
         <p className="mt-1 text-muted-foreground">
           “Open WhatsApp” opens WhatsApp on this phone or computer with the message ready. Check it, then press send in WhatsApp.
@@ -104,12 +104,12 @@ function ParentsPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {list.length === 0 && (
-          <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground lg:col-span-2">
+          <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground lg:col-span-2">
             {data?.guardians.length ? "No parents match your search." : isAdmin ? "No parents yet. Click “Add parent” to start." : "No parents are attached to your students yet."}
           </p>
         )}
         {list.map((g) => (
-          <div key={g.id} className="space-y-3 rounded-2xl border bg-card p-5">
+          <div key={g.id} className="space-y-3 rounded-xl border bg-card p-5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-lg font-semibold">{g.full_name}</p>
@@ -286,7 +286,7 @@ function History({ studentName, guardianName }: { studentName: (id: string) => s
   return (
     <div className="space-y-3">
       <h2 className="text-xl font-semibold">Message history</h2>
-      <div className="rounded-2xl border bg-card">
+      <div className="rounded-xl border bg-card">
         {rows.length === 0 && <p className="p-5 text-sm text-muted-foreground">No messages yet.</p>}
         {rows.map((r) => (
           <details key={r.id} className="border-b px-5 py-3 last:border-b-0">

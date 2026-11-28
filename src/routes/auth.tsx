@@ -86,7 +86,7 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
       {tour && <Onboarding onDone={finishTour} />}
-      <div className="w-full max-w-md rounded-3xl border bg-card p-8 shadow-soft">
+      <div className="w-full max-w-md rounded-xl border bg-card p-6 sm:p-8">
         <img src={logoUrl} alt={schoolName} className="mx-auto h-14 w-auto" />
         <h1 className="mt-6 text-center text-2xl font-bold">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-1 text-center text-sm text-muted-foreground">Majd Attendance Compass · staff only</p>

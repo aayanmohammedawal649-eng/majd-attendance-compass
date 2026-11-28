@@ -132,7 +132,7 @@ function BrandingEditor() {
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
-      <div className="rounded-2xl border bg-card p-6">
+      <div className="rounded-xl border bg-card p-6">
         <h2 className="font-semibold">School logo</h2>
         <div className="mt-4 grid h-36 place-items-center rounded-xl border bg-background p-4">
           <img src={logoUrl} alt="Current logo" className="max-h-full max-w-full object-contain" />
@@ -146,7 +146,7 @@ function BrandingEditor() {
         <p className="mt-3 text-xs text-muted-foreground">PNG with a transparent background works best. Shown in the menu, sign-in page and homepage.</p>
       </div>
 
-      <form onSubmit={save} className="space-y-4 rounded-2xl border bg-card p-6">
+      <form onSubmit={save} className="space-y-4 rounded-xl border bg-card p-6">
         <h2 className="font-semibold">School details</h2>
         <div className="space-y-1.5">
           <Label htmlFor="school_name">School name</Label>
@@ -217,7 +217,7 @@ function SlidesEditor() {
 
   return (
     <div className="mt-6 space-y-8">
-      <div className="rounded-2xl border bg-card p-4">
+      <div className="rounded-xl border bg-card p-4">
         <Tabs defaultValue="live">
           <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-3">
             <h2 className="font-semibold">Preview</h2>
@@ -284,7 +284,7 @@ function NewSlide({ nextPosition, onAdded }: { nextPosition: number; onAdded: ()
   }
 
   return (
-    <form onSubmit={add} className="grid gap-5 rounded-2xl border bg-card p-5 md:grid-cols-[240px_1fr]">
+    <form onSubmit={add} className="grid gap-5 rounded-xl border bg-card p-5 md:grid-cols-[240px_1fr]">
       <button type="button" onClick={() => fileRef.current?.click()} className="grid aspect-video place-items-center overflow-hidden rounded-xl border border-dashed bg-background text-sm text-muted-foreground transition hover:border-primary">
         {previewUrl ? <img src={previewUrl} alt="New slide preview" className="h-full w-full object-cover" /> : <span className="flex flex-col items-center gap-2"><ImagePlus className="h-6 w-6" /> Choose photo</span>}
       </button>
@@ -369,7 +369,7 @@ function SlideCard({ row, urls, first, last, onMove, onChanged }: { row: SlideRo
   const liveImg = row.image_path && row.image_path !== row.draft_image_path ? urls[row.image_path] : null;
 
   return (
-    <div className="grid gap-5 rounded-2xl border bg-card p-5 md:grid-cols-[240px_1fr]">
+    <div className="grid gap-5 rounded-xl border bg-card p-5 md:grid-cols-[240px_1fr]">
       <div className="space-y-2">
         <div className="aspect-video overflow-hidden rounded-xl bg-muted">
           {img ? <img src={img} alt={row.draft_title} className="h-full w-full object-cover" loading="lazy" /> : <div className="grid h-full place-items-center text-xs text-muted-foreground">No photo</div>}

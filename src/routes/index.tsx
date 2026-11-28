@@ -34,16 +34,18 @@ function Index() {
 
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
-        <div className="flex items-center gap-3">
-          <img src={logoUrl} alt={site.schoolName} className="h-11 w-auto" />
-          <span className="hidden border-l pl-3 text-sm font-medium text-muted-foreground sm:block">Attendance Compass</span>
+      <header className="border-b bg-card">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+          <div className="flex items-center gap-3">
+            <img src={logoUrl} alt={site.schoolName} className="h-11 w-auto" />
+            <span className="hidden border-l pl-3 text-sm font-medium text-muted-foreground sm:block">Attendance Compass</span>
+          </div>
+          <Button asChild variant="outline"><Link to="/auth">Staff sign in</Link></Button>
         </div>
-        <Button asChild variant="outline"><Link to="/auth">Staff sign in</Link></Button>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 pb-20">
-        <HeroSlideshow slides={site.slides} className="h-[520px] rounded-3xl shadow-soft md:h-[600px]">
+      <main className="mx-auto max-w-6xl px-6 pb-20 pt-6">
+        <HeroSlideshow slides={site.slides} className="h-[520px] rounded-xl border md:h-[580px]">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-80">{site.schoolName}</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] md:text-6xl">{site.tagline || "Every student, every day, accounted for."}</h1>
           <div className="mt-6">

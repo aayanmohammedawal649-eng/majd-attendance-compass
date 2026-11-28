@@ -112,27 +112,29 @@ function LeaderboardPage() {
 function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; showClass?: boolean }) {
   if (error) return <p className="text-sm text-muted-foreground">You don't have access to this leaderboard.</p>;
   if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
-  if (rows.length === 0) return <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
+  if (rows.length === 0) return <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
   const winners = studentsOfWeek(rows);
 
   return (
     <div className="space-y-4">
       {winners.length > 0 ? (
-        <div className="flex items-center gap-4 rounded-2xl bg-brand-gradient p-6 text-primary-foreground">
-          <Trophy className="h-12 w-12 shrink-0" />
+        <div className="flex items-center gap-4 rounded-xl border border-primary bg-primary p-5 text-primary-foreground">
+          <div className="rounded-lg bg-primary-foreground/10 p-3">
+            <Trophy className="h-7 w-7 shrink-0" />
+          </div>
           <div>
             <p className="text-sm opacity-80">{winners.length > 1 ? "Students of the week" : "Student of the week"}</p>
-            <p className="text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>
-            <p className="text-sm opacity-80">
+            <p className="mt-0.5 text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>
+            <p className="mt-0.5 text-sm opacity-80">
               {winners[0]?.total} points{showClass ? ` · ${winners.map((w) => w.class_name).join(", ")}` : ""}
             </p>
           </div>
         </div>
       ) : (
-        <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">No behaviour marks entered for this week yet.</p>
+        <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No behaviour marks entered for this week yet.</p>
       )}
 
-      <div className="overflow-hidden rounded-2xl border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card">
         {rows.map((r) => (
           <div key={r.student_id} className={`flex items-center gap-4 border-b px-5 py-3 last:border-b-0 ${mine.has(r.student_id) ? "bg-accent/40" : ""}`}>
             <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${r.rank <= 3 && r.total > 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
@@ -173,7 +175,7 @@ function ChildMarks({ kids, start }: { kids: { id: string; full_name: string }[]
     <div className="space-y-4">
       <h2 className="text-xl font-semibold">My children's marks this week</h2>
       {kids.map((k) => (
-        <div key={k.id} className="overflow-x-auto rounded-2xl border bg-card">
+        <div key={k.id} className="overflow-x-auto rounded-xl border bg-card">
           <p className="px-5 pt-4 font-semibold">{k.full_name}</p>
           <table className="mt-2 w-full min-w-[560px] text-sm">
             <thead>

@@ -145,7 +145,7 @@ function AttendancePage() {
             {s > 1 && <Button variant="outline" onClick={copyPrevious}>Same as {lessonName(s - 1, lessons)}</Button>}
           </div>
 
-          <div className="overflow-hidden rounded-2xl border bg-card">
+          <div className="overflow-hidden rounded-xl border bg-card">
             {students.length === 0 && <p className="p-6 text-sm text-muted-foreground">This class has no students yet.</p>}
             {students.map((st, i) => (
               <div key={st.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
@@ -171,7 +171,7 @@ function AttendancePage() {
           </div>
 
           {students.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
               <p className="text-sm text-muted-foreground">
                 {lessonName(s, lessons)}: {count("present")} present · {count("late")} late · {count("absent")} absent · {students.length - Object.keys(marks).length} unmarked
               </p>

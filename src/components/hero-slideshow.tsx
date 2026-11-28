@@ -35,12 +35,12 @@ export function HeroSlideshow({ slides, interval = 6000, className, children }: 
               width={1600}
               height={912}
               loading={k === 0 ? "eager" : "lazy"}
-              className={cn("h-full w-full object-cover transition-transform duration-[7000ms] ease-out", k === at ? "scale-105" : "scale-100")}
+              className="h-full w-full object-cover"
             />
           )}
         </div>
       ))}
-      <div className="absolute inset-0 bg-hero-scrim" />
+      <div className="absolute inset-0 bg-hero-overlay" />
       <div className="relative flex h-full flex-col justify-end p-6 text-primary-foreground md:p-12">
         {children}
         {n > 0 && (

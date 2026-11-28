@@ -64,7 +64,7 @@ function Reports() {
         <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-44 bg-card" />
         <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-44 bg-card" />
       </div>
-      <div className="overflow-x-auto rounded-2xl border bg-card">
+      <div className="overflow-x-auto rounded-xl border bg-card">
         <table className="w-full text-sm">
           <thead className="bg-muted text-left text-muted-foreground">
             <tr>

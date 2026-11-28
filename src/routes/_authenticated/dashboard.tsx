@@ -50,7 +50,7 @@ function Dashboard() {
       </div>
 
       {me?.role !== "parent" && (
-        <div className="rounded-2xl border bg-card p-6">
+        <div className="rounded-xl border bg-card p-6">
           <h2 className="text-lg font-semibold">Your classes</h2>
           {data?.classes.length === 0 && (
             <p className="mt-2 text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ function Dashboard() {
       )}
 
       {me?.role === "parent" && (
-        <div className="rounded-2xl border bg-card p-6">
+        <div className="rounded-xl border bg-card p-6">
           <h2 className="text-lg font-semibold">My children</h2>
           {data?.students.length === 0 && (
             <p className="mt-2 text-sm text-muted-foreground">No children linked to your account yet. Please ask the school office to link them.</p>
@@ -109,9 +109,9 @@ function Dashboard() {
 
 function Stat({ label, value, accent }: { label: string; value: string | number; accent?: boolean }) {
   return (
-    <div className={`rounded-2xl border p-5 ${accent ? "bg-brand-gradient text-primary-foreground" : "bg-card"}`}>
-      <p className="text-sm opacity-75">{label}</p>
-      <p className="mt-1 text-3xl font-bold">{value}</p>
+    <div className={`rounded-xl border bg-card p-5 ${accent ? "border-primary/30" : ""}`}>
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className={`mt-2 text-3xl font-bold tracking-tight ${accent ? "text-primary" : ""}`}>{value}</p>
     </div>
   );
 }

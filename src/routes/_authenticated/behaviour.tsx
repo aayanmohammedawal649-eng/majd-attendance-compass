@@ -121,10 +121,10 @@ function BehaviourPage() {
       {classes.length === 0 ? (
         <p className="text-muted-foreground">No classes available to you yet.</p>
       ) : students.length === 0 ? (
-        <p className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground">This class has no students yet.</p>
+        <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">This class has no students yet.</p>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-2xl border bg-card">
+          <div className="overflow-x-auto rounded-xl border bg-card">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="border-b bg-muted/50 text-left">
@@ -182,9 +182,9 @@ function BehaviourPage() {
           <div className="space-y-3">
             <h2 className="text-xl font-semibold">Deductions for misbehaviour</h2>
             {deductions.length === 0 ? (
-              <p className="rounded-2xl border bg-card p-5 text-sm text-muted-foreground">No deductions on this day. Use “Deduct” next to a student when they misbehave.</p>
+              <p className="rounded-xl border bg-card p-5 text-sm text-muted-foreground">No deductions on this day. Use “Deduct” next to a student when they misbehave.</p>
             ) : (
-              <div className="rounded-2xl border bg-card">
+              <div className="rounded-xl border bg-card">
                 {deductions.map((d) => (
                   <div key={d.id} className="flex items-start justify-between gap-3 border-b px-5 py-3 last:border-b-0">
                     <div className="min-w-0">

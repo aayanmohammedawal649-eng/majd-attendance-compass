@@ -79,7 +79,7 @@ function ClassesTab() {
         <Input placeholder="e.g. Grade 5A" value={name} onChange={(e) => setName(e.target.value)} required className="max-w-xs bg-card" />
         <Button type="submit">Add class</Button>
       </form>
-      <div className="rounded-2xl border bg-card">
+      <div className="rounded-xl border bg-card">
         {data?.classes.length === 0 && <p className="p-5 text-sm text-muted-foreground">No classes yet.</p>}
         {data?.classes.map((c) => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
@@ -138,7 +138,7 @@ function StudentsTab() {
 
   return (
     <div className="mt-4 space-y-4">
-      <form onSubmit={add} className="grid gap-2 rounded-2xl border bg-card p-4 md:grid-cols-[1fr_auto_auto] md:items-start">
+      <form onSubmit={add} className="grid gap-2 rounded-xl border bg-card p-4 md:grid-cols-[1fr_auto_auto] md:items-start">
         <textarea
           placeholder={"Student names — one per line"}
           value={name}
@@ -162,7 +162,7 @@ function StudentsTab() {
         </SelectContent>
       </Select>
 
-      <div className="rounded-2xl border bg-card">
+      <div className="rounded-xl border bg-card">
         {list.length === 0 && <p className="p-5 text-sm text-muted-foreground">No students yet.</p>}
         {list.map((s) => (
           <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
@@ -249,7 +249,7 @@ function UsersTab() {
         {!canEdit && " Only the super admin can change this list."}
       </p>
       {canEdit && (
-        <form onSubmit={add} className="flex flex-wrap gap-2 rounded-2xl border bg-card p-4">
+        <form onSubmit={add} className="flex flex-wrap gap-2 rounded-xl border bg-card p-4">
           <Input type="email" placeholder="teacher@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="max-w-xs" />
           <Select value={role} onValueChange={(v) => setRole(v as "teacher" | "admin")}>
             <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
@@ -261,7 +261,7 @@ function UsersTab() {
           <Button type="submit">Approve email</Button>
         </form>
       )}
-      <div className="rounded-2xl border bg-card">
+      <div className="rounded-xl border bg-card">
         {list.length === 0 && <p className="p-5 text-sm text-muted-foreground">No approved emails yet.</p>}
         {list.map((a) => {
           const isMe = a.email === myEmail;

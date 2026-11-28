@@ -22,9 +22,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background p-4" role="dialog" aria-modal="true" aria-label="Welcome tour">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border bg-card shadow-soft md:grid-cols-2">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-xl border bg-card md:grid-cols-2">
         <div className="relative h-56 overflow-hidden md:h-auto">
-          <img key={step.image} src={step.image} alt="" className="h-full w-full object-cover animate-in fade-in zoom-in-95 duration-700" />
+          <img key={step.image} src={step.image} alt="" className="h-full w-full object-cover animate-in fade-in duration-500" />
         </div>
         <div className="flex flex-col p-8 md:p-10">
           <div className="flex items-center justify-between">

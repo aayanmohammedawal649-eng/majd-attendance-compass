@@ -52,7 +52,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: oklch(0.985 0.006 150);
   --foreground: oklch(0.27 0.08 270);
   --card: oklch(1 0 0);
@@ -61,10 +61,10 @@
   --popover-foreground: oklch(0.27 0.08 270);
   --primary: oklch(0.36 0.11 270);
   --primary-foreground: oklch(0.98 0.01 150);
-  --secondary: oklch(0.94 0.04 145);
+  --secondary: oklch(0.94 0.025 145);
   --secondary-foreground: oklch(0.32 0.09 155);
   --muted: oklch(0.955 0.01 150);
-  --muted-foreground: oklch(0.5 0.04 265);
+  --muted-foreground: oklch(0.48 0.035 265);
   --accent: oklch(0.68 0.16 140);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.6 0.21 25);
@@ -74,8 +74,8 @@
   --warning: oklch(0.8 0.15 75);
   --warning-foreground: oklch(0.3 0.06 60);
   --gold: oklch(0.8 0.16 75);
-  --border: oklch(0.91 0.015 160);
-  --input: oklch(0.9 0.015 160);
+  --border: oklch(0.9 0.012 160);
+  --input: oklch(0.88 0.012 160);
   --ring: oklch(0.55 0.13 150);
   --chart-1: oklch(0.62 0.15 150);
   --chart-2: oklch(0.8 0.15 75);
@@ -90,8 +90,6 @@
   --sidebar-accent-foreground: oklch(0.99 0 0);
   --sidebar-border: oklch(0.45 0.09 270);
   --sidebar-ring: oklch(0.68 0.16 140);
-  --gradient-brand: linear-gradient(135deg, oklch(0.36 0.11 270), oklch(0.45 0.12 210) 55%, oklch(0.62 0.15 150));
-  --shadow-soft: 0 12px 32px -14px oklch(0.36 0.11 270 / 0.25);
 }
 
 @layer base {
@@ -102,6 +100,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -109,14 +108,8 @@
   }
 }
 
-@utility bg-brand-gradient {
-  background-image: var(--gradient-brand);
-}
-@utility shadow-soft {
-  box-shadow: var(--shadow-soft);
-}
-@utility bg-hero-scrim {
-  background-image: linear-gradient(to top, oklch(0.2 0.06 270 / 0.88), oklch(0.2 0.06 270 / 0.35) 55%, oklch(0.2 0.06 270 / 0.1));
+@utility bg-hero-overlay {
+  background-color: oklch(0.2 0.06 270 / 0.62);
 }
 @utility animate-loader-bar {
   animation: loader-bar 1.2s ease-in-out infinite;

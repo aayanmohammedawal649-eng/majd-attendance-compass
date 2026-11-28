@@ -47,7 +47,7 @@ function Layout() {
   if (!me.role) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-6">
-        <div className="max-w-md space-y-4 rounded-2xl border bg-card p-8 text-center">
+        <div className="max-w-md space-y-4 rounded-xl border bg-card p-8 text-center">
           <img src={logoUrl} alt={schoolName} className="mx-auto h-12 w-auto" />
           <h1 className="text-2xl font-bold">Waiting for access</h1>
           <p className="text-muted-foreground">
@@ -62,18 +62,18 @@ function Layout() {
 
   return (
     <div className="min-h-screen md:flex">
-      <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-col">
-        <div className="m-4 rounded-xl bg-card p-3">
+      <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col">
+        <div className="m-4 rounded-lg bg-card p-3">
           <img src={logoUrl} alt={schoolName} className="h-10 w-auto" />
         </div>
         <p className="-mt-2 mb-3 hidden px-5 text-xs font-medium uppercase tracking-[0.16em] opacity-60 md:block">Attendance Compass</p>
-        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
+        <nav aria-label="Main navigation" className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
           {links.filter((l) => l.show).map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium opacity-85 hover:bg-sidebar-accent hover:opacity-100"
-              activeProps={{ className: "bg-sidebar-accent opacity-100" }}
+              className="flex items-center gap-3 whitespace-nowrap rounded-md border border-transparent px-3 py-2.5 text-sm font-medium opacity-85 transition-colors hover:bg-sidebar-accent hover:opacity-100"
+              activeProps={{ className: "border-sidebar-border bg-sidebar-accent opacity-100" }}
             >
               <l.icon className="h-4 w-4" /> {l.label}
             </Link>
@@ -87,13 +87,15 @@ function Layout() {
           </Button>
         </div>
       </aside>
-      <main className="flex-1 p-5 md:p-10">
-        <div className="mb-4 flex justify-end md:hidden">
-          <Button variant="outline" size="sm" onClick={signOut}>
-            <LogOut className="h-4 w-4" /> Sign out
-          </Button>
+      <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="mb-4 flex justify-end md:hidden">
+            <Button variant="outline" size="sm" onClick={signOut}>
+              <LogOut className="h-4 w-4" /> Sign out
+            </Button>
+          </div>
+          <Outlet />
         </div>
-        <Outlet />
       </main>
     </div>
   );
