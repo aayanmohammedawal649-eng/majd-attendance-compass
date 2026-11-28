@@ -12,6 +12,10 @@ export const Route = createFileRoute("/_authenticated/cctv")({
 function CctvPage() {
   const { data: me } = useMe();
   const [showConnectSetup, setShowConnectSetup] = useState(false);
+  const [gatewayUrl, setGatewayUrl] = useState("");
+  const [recorderModel, setRecorderModel] = useState("");
+  const [protocol, setProtocol] = useState("ISAPI");
+  const [setupMessage, setSetupMessage] = useState("");
 
   if (!me?.isSuperAdmin && me?.role !== "admin") {
     return <div className="mx-auto max-w-xl rounded-xl border bg-card p-6"><h1 className="text-xl font-semibold">Restricted area</h1><p className="mt-2 text-sm text-muted-foreground">Only authorised school administrators can access CCTV integration settings.</p></div>;
@@ -54,6 +58,34 @@ function CctvPage() {
             <button type="button" onClick={() => setShowConnectSetup(false)} aria-label="Close setup" className="rounded-md p-2 text-muted-foreground hover:bg-muted"><X className="h-4 w-4" /></button>
           </div>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">A remote connection should go through a school-managed gateway, not directly from a student’s browser to the recorder. The CCTV administrator must identify the recorder model and configure a supported Hikvision integration method (such as ISAPI or ONVIF, if supported) behind the school’s approved network security. The gateway can send limited event notifications to the app over an authenticated HTTPS connection.</p>
+          <form className="mt-5 space-y-4 rounded-xl border p-4" onSubmit={(event) => { event.preventDefault(); setSetupMessage("Details checked in this page only. They have not been saved or sent, and no connection has been made. A secure backend connector must be configured before activation."); }}>
+            <div>
+              <p className="font-semibold">Remote connection details</p>
+              <p className="mt-1 text-xs text-muted-foreground">Enter only non-secret setup information supplied by the authorised CCTV administrator. These fields stay in this page and are not transmitted or saved.</p>
+            </div>
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">Secure gateway HTTPS address</span>
+              <input type="url" value={gatewayUrl} onChange={(event) => { setGatewayUrl(event.target.value); setSetupMessage(""); }} placeholder="https://gateway.school.example" className="w-full rounded-lg border bg-background px-3 py-2" />
+              <span className="text-xs text-muted-foreground">Use the school-managed gateway address, not the camera/NVR address.</span>
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">Hikvision recorder model</span>
+              <input type="text" value={recorderModel} onChange={(event) => { setRecorderModel(event.target.value); setSetupMessage(""); }} placeholder="Model supplied by CCTV administrator" className="w-full rounded-lg border bg-background px-3 py-2" />
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">Supported event interface</span>
+              <select value={protocol} onChange={(event) => { setProtocol(event.target.value); setSetupMessage(""); }} className="w-full rounded-lg border bg-background px-3 py-2">
+                <option value="ISAPI">Hikvision ISAPI</option>
+                <option value="ONVIF">ONVIF</option>
+                <option value="Unknown">Not confirmed yet</option>
+              </select>
+            </label>
+            <div className="rounded-lg bg-amber-500/10 p-3 text-xs text-muted-foreground">
+              Never enter a recorder password, VPN password, API secret, camera IP/port or live video URL here. Those secrets must be configured by the school administrator directly in the protected server environment.
+            </div>
+            <button type="submit" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Check setup details</button>
+            {setupMessage && <p role="status" className="text-sm text-amber-700 dark:text-amber-400">{setupMessage}</p>}
+          </form>
           <div className="mt-4 rounded-lg border bg-muted/40 p-4 text-sm">
             <p className="font-semibold">Remote connection details for the authorised administrator</p>
             <ol className="mt-2 list-decimal space-y-2 pl-5 text-muted-foreground">
