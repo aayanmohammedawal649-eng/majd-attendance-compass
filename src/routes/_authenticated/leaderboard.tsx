@@ -161,7 +161,7 @@ function printStudentCertificate(
   <p class="intro">This certificate is proudly awarded to</p>
   <div class="student">${student}</div>
   <p class="statement">In recognition of outstanding effort, positive behaviour and a valuable contribution to the school community.</p>
-  <div class="points">${winner.total} POINTS EARNED</div>
+  <p class="statement">This student has been recognised for demonstrating commitment to learning, positive behaviour, respect for others and a thoughtful contribution to our school community throughout the week.</p>
   <p class="meta">Recognition period: ${week}${className ? ` &nbsp; • &nbsp; Class: ${className}` : ""}</p>
   <div class="footer">
     <div class="sign">Class Teacher</div>
