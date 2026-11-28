@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
@@ -22,6 +23,35 @@ function Layout() {
   const navigate = useNavigate();
   const role = me?.role;
   const { logoUrl, schoolName } = useBranding();
+
+  // Automatically end an unattended staff session after 15 minutes.
+  useEffect(() => {
+    const IDLE_LIMIT_MS = 15 * 60 * 1000;
+    let timeout: ReturnType<typeof setTimeout>;
+
+    const endIdleSession = async () => {
+      await qc.cancelQueries();
+      qc.clear();
+      await supabase.auth.signOut();
+      navigate({ to: "/auth", replace: true });
+    };
+
+    const resetIdleTimer = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        void endIdleSession();
+      }, IDLE_LIMIT_MS);
+    };
+
+    const activityEvents = ["pointerdown", "keydown", "touchstart"];
+    activityEvents.forEach((event) => window.addEventListener(event, resetIdleTimer, { passive: true }));
+    resetIdleTimer();
+
+    return () => {
+      clearTimeout(timeout);
+      activityEvents.forEach((event) => window.removeEventListener(event, resetIdleTimer));
+    };
+  }, [qc, navigate]);
 
   const links = [
     { to: "/dashboard" as const, label: "Dashboard", show: true },
