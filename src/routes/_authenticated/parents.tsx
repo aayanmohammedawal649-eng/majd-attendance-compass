@@ -44,6 +44,7 @@ type Guardian = NonNullable<ReturnType<typeof useParents>["data"]>["guardians"][
 function ParentsPage() {
   const { data: me } = useMe();
   const isAdmin = me?.role === "admin";
+  const isSuperAdmin = me?.isSuperAdmin === true;
   const { data } = useParents();
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
@@ -149,7 +150,7 @@ function ParentsPage() {
         ))}
       </div>
 
-      <History studentName={studentName} guardianName={(id) => data?.guardians.find((g) => g.id === id)?.full_name ?? "Parent"} />
+      <History studentName={studentName} guardianName={(id) => data?.guardians.find((g) => g.id === id)?.full_name ?? "Parent"} isSuperAdmin={isSuperAdmin} />
       <GuardianDialog editing={editing} students={data?.students ?? []} onClose={() => setEditing(null)} />
       <MessageParentDialog request={msg} onClose={() => setMsg(null)} />
     </div>
@@ -277,7 +278,15 @@ function GuardianDialog({ editing, students, onClose }: { editing: Guardian | "n
   );
 }
 
-function History({ studentName, guardianName }: { studentName: (id: string) => string; guardianName: (id: string) => string }) {
+function History({ studentName, guardianName, isSuperAdmin }: { studentName: (id: string) => string; guardianName: (id: string) => string; isSuperAdmin: boolean }) {
+  const qc = useQueryClient();
+  async function deleteMessage(id: string) {
+    if (!isSuperAdmin || !confirm("Permanently delete this message from history?")) return;
+    const { error } = await supabase.from("notifications").delete().eq("id", id);
+    if (error) { toast.error(`Could not delete message: ${error.message}`); return; }
+    toast.success("Message deleted from history.");
+    qc.invalidateQueries({ queryKey: ["notifications"] });
+  }
   const { data: rows = [] } = useQuery({
     queryKey: ["notifications"],
     queryFn: async () => (await supabase.from("notifications").select("*").order("created_at", { ascending: false }).limit(50)).data ?? [],
@@ -297,6 +306,7 @@ function History({ studentName, guardianName }: { studentName: (id: string) => s
               <span className="text-xs text-muted-foreground">{formatDate(r.created_at)} · {statusLabel[r.status] ?? r.status}</span>
             </summary>
             <p className="mt-2 whitespace-pre-wrap rounded-lg bg-muted p-3 text-sm">{r.body}</p>
+            {isSuperAdmin && <div className="mt-2 flex justify-end"><Button size="sm" variant="destructive" onClick={() => deleteMessage(r.id)}>Delete message</Button></div>}
           </details>
         ))}
       </div>
