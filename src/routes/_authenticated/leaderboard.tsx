@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
+import { useBranding } from "@/hooks/use-site";
 import { todayISO } from "@/lib/attendance";
 import { MAX_WEEKLY, SESSIONS_PER_DAY, addDays, formatDay, rankLeaderboard, studentsOfWeek, weekDays, weekRange } from "@/lib/behaviour";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ type Row = { student_id: string; full_name: string; total: number; sessions: num
 
 function LeaderboardPage() {
   const { data: me } = useMe();
+  const { schoolName, logoUrl } = useBranding();
   const [anchor, setAnchor] = useState(todayISO());
   const { start, end } = weekRange(anchor);
   const isCurrent = weekRange(todayISO()).start === start;
@@ -93,13 +95,13 @@ function LeaderboardPage() {
                   {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
                 </SelectContent>
               </Select>
-              <Board rows={classBoard.data} error={classBoard.error} mine={mine} />
+              <Board rows={classBoard.data} error={classBoard.error} mine={mine} start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
             </>
           )}
         </TabsContent>
 
         <TabsContent value="school" className="space-y-4">
-          <Board rows={schoolBoard.data} error={schoolBoard.error} mine={mine} showClass />
+          <Board rows={schoolBoard.data} error={schoolBoard.error} mine={mine} showClass start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
         </TabsContent>
       </Tabs>
 
@@ -108,7 +110,75 @@ function LeaderboardPage() {
   );
 }
 
-function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; showClass?: boolean }) {
+
+function escapeCertificateText(value: string) {
+  return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
+}
+
+function printStudentCertificate(
+  winner: Row,
+  details: { start: string; end: string; schoolName: string; logoUrl: string; className?: string },
+) {
+  const printWindow = window.open("", "_blank", "width=1000,height=760");
+  if (!printWindow) return;
+  const school = escapeCertificateText(details.schoolName);
+  const student = escapeCertificateText(winner.full_name);
+  const className = details.className ? escapeCertificateText(details.className) : "";
+  const logo = escapeCertificateText(details.logoUrl);
+  const week = `${formatDay(details.start, { day: "numeric", month: "long", year: "numeric" })} – ${formatDay(details.end, { day: "numeric", month: "long", year: "numeric" })}`;
+  printWindow.document.write(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Achievement Certificate — ${student}</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f1e9; color: #182b38; font-family: Georgia, "Times New Roman", serif; }
+  .sheet { min-height: 186mm; border: 8px double #b08a45; outline: 1px solid #b08a45; outline-offset: -17px; background: #fffefa; padding: 17mm 22mm; text-align: center; position: relative; }
+  .topline { color: #9a763b; font: 600 10px Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
+  img { width: 86px; height: 72px; object-fit: contain; margin: 0 auto 8px; }
+  h1 { margin: 8px 0 4px; color: #17384a; font-size: 34px; letter-spacing: .08em; text-transform: uppercase; }
+  .subtitle { color: #9a763b; font: 600 12px Arial, sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+  .intro { margin: 19px 0 8px; font-size: 17px; }
+  .student { margin: 8px auto; color: #17384a; font-size: 38px; font-weight: bold; border-bottom: 1px solid #c8ad78; padding: 0 12px 8px; max-width: 80%; }
+  .statement { margin: 12px auto; max-width: 680px; font-size: 17px; line-height: 1.6; }
+  .points { display: inline-block; margin: 4px auto 0; padding: 8px 22px; border: 1px solid #d7c39b; color: #725626; font: 700 13px Arial, sans-serif; letter-spacing: .08em; }
+  .meta { margin-top: 9px; color: #5c6970; font: 12px Arial, sans-serif; }
+  .footer { display: flex; justify-content: space-between; gap: 50px; margin: 27px 24px 0; font: 12px Arial, sans-serif; }
+  .sign { width: 220px; border-top: 1px solid #8c969a; padding-top: 8px; }
+  @media print { body { background: white; } .sheet { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="topline">Proudly presented by</div>
+  <img src="${logo}" alt="${school} logo" />
+  <div class="subtitle">${school}</div>
+  <h1>Certificate of Achievement</h1>
+  <div class="subtitle">Student of the Week</div>
+  <p class="intro">This certificate is proudly awarded to</p>
+  <div class="student">${student}</div>
+  <p class="statement">In recognition of outstanding effort, positive behaviour and a valuable contribution to the school community.</p>
+  <div class="points">${winner.total} POINTS EARNED</div>
+  <p class="meta">Recognition period: ${week}${className ? ` &nbsp; • &nbsp; Class: ${className}` : ""}</p>
+  <div class="footer">
+    <div class="sign">Class Teacher</div>
+    <div class="sign">Head of School</div>
+  </div>
+</main>
+<script>
+  const logoImage = document.querySelector("img");
+  const startPrint = () => setTimeout(() => { window.focus(); window.print(); }, 250);
+  if (logoImage.complete) startPrint(); else { logoImage.onload = startPrint; logoImage.onerror = startPrint; }
+</script>
+</body>
+</html>`);
+  printWindow.document.close();
+}
+
+function Board({ rows, error, mine, showClass, start, end, schoolName, logoUrl }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; showClass?: boolean; start: string; end: string; schoolName: string; logoUrl: string }) {
   if (error) return <p className="text-sm text-muted-foreground">You don't have access to this leaderboard.</p>;
   if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (rows.length === 0) return <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
