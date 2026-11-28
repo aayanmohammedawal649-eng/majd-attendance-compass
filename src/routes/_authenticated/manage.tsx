@@ -101,8 +101,16 @@ function ClassesTab() {
                 </SelectContent>
               </Select>
               <Button variant="ghost" size="sm" onClick={async () => {
-                if (!confirm(`Delete ${c.name} and all its students?`)) return;
-                await supabase.from("classes").delete().eq("id", c.id);
+                const confirmation = window.prompt(
+                  `This will permanently delete the class "${c.name}" and may remove its linked student records. Type the class name to confirm:`
+                );
+                if (confirmation !== c.name) {
+                  if (confirmation !== null) toast.error("Confirmation did not match. Nothing was deleted.");
+                  return;
+                }
+                const { error } = await supabase.from("classes").delete().eq("id", c.id);
+                if (error) { toast.error(`Could not delete class: ${error.message}`); return; }
+                toast.success(`Class "${c.name}" deleted`);
                 refresh();
               }}>Delete</Button>
             </div>
@@ -172,8 +180,16 @@ function StudentsTab() {
             <div className="flex items-center gap-2">
               <ParentEmail studentId={s.id} name={s.full_name} value={s.parent_email} onSaved={refresh} />
               <Button variant="ghost" size="sm" onClick={async () => {
-                if (!confirm(`Remove ${s.full_name}?`)) return;
-                await supabase.from("students").delete().eq("id", s.id);
+                const confirmation = window.prompt(
+                  `This will permanently remove the student record for "${s.full_name}". Type the student's full name to confirm:`
+                );
+                if (confirmation !== s.full_name) {
+                  if (confirmation !== null) toast.error("Confirmation did not match. Nothing was removed.");
+                  return;
+                }
+                const { error } = await supabase.from("students").delete().eq("id", s.id);
+                if (error) { toast.error(`Could not remove student: ${error.message}`); return; }
+                toast.success(`Student "${s.full_name}" removed`);
                 refresh();
               }}>Remove</Button>
             </div>
@@ -234,9 +250,16 @@ function UsersTab() {
   }
 
   async function remove(addr: string) {
-    if (!confirm(`Remove ${addr}? They will lose access straight away.`)) return;
+    const confirmation = window.prompt(
+      `This will revoke staff approval for ${addr}. Type the email address to confirm:`
+    );
+    if (confirmation !== addr) {
+      if (confirmation !== null) toast.error("Confirmation did not match. Access was not changed.");
+      return;
+    }
     const { error } = await supabase.from("staff_access").delete().eq("email", addr);
-    if (error) toast.error(error.message); else { toast.success("Access removed"); qc.invalidateQueries(); }
+    if (error) toast.error(`Could not revoke access: ${error.message}`);
+    else { toast.success("Staff approval removed"); qc.invalidateQueries(); }
   }
 
   const signedUp = new Set((data?.users ?? []).map((u) => u.email.toLowerCase()));
