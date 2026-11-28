@@ -12,6 +12,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
   const [photo, setPhoto] = useState("");
   const [layout, setLayout] = useState<Layout>(() => {
     const fallback: Layout = { x: 50, y: 50, size: 120, shape: "circle", reason: defaultReason };
+    if (typeof window === "undefined") return fallback;
     try { return { ...fallback, ...JSON.parse(localStorage.getItem("majd-cert-layout:" + winner.student_id) || "{}") }; } catch { return fallback; }
   });
   const [drag, setDrag] = useState(false);
@@ -67,7 +68,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
             <p className="mx-auto mt-3 max-w-[75%] whitespace-pre-wrap text-xs">{layout.reason}</p>
             <div className="mt-2 text-[9px]">{start} – {end}{className ? " • " + className : ""}</div>
             <div className="absolute bottom-5 left-8 right-8 flex justify-between text-[9px]"><span className="border-t px-5 pt-1">Class Teacher</span><span className="border-t px-5 pt-1">Head of School</span></div>
-            {photo && <img src={photo} alt="Student photo; drag to move" onPointerDown={e => { e.preventDefault(); setDrag(true); e.currentTarget.parentElement?.setPointerCapture(e.pointerId); }} style={{ left: layout.x + "%", top: layout.y + "%", width: layout.size/3.2 + "%", height: layout.size/3.2 + "%", borderRadius: layout.shape === "circle" ? "50%" : "10px" }} className="absolute z-10 cursor-move touch-none border-2 border-amber-700 object-cover" />}
+            {photo && <img src={photo} alt="Student photo; drag to move" onPointerDown={e => { e.preventDefault(); setDrag(true); e.currentTarget.parentElement?.setPointerCapture(e.pointerId); }} style={{ left: layout.x + "%", top: layout.y + "%", width: layout.size/6.5 + "%", height: layout.size/6.5 + "%", borderRadius: layout.shape === "circle" ? "50%" : "10px" }} className="absolute z-10 cursor-move touch-none border-2 border-amber-700 object-cover" />}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Drag the photo to any position.</p>
         </div>
