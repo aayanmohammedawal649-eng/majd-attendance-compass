@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, Eye, EyeOff, ImagePlus, Loader2, Trash2, Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { useBranding } from "@/hooks/use-site";
@@ -140,7 +139,7 @@ function BrandingEditor() {
         <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label="Upload logo"
           onChange={(e) => { const f = e.target.files?.[0]; if (f) changeLogo(f); }} />
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => fileRef.current?.click()} disabled={busy}><Upload className="h-4 w-4" /> Upload new logo</Button>
+          <Button onClick={() => fileRef.current?.click()} disabled={busy}>Upload new logo</Button>
           {settings?.logo_path && <Button variant="ghost" onClick={resetLogo} disabled={busy}>Use original</Button>}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">PNG with a transparent background works best. Shown in the menu, sign-in page and homepage.</p>
@@ -286,14 +285,14 @@ function NewSlide({ nextPosition, onAdded }: { nextPosition: number; onAdded: ()
   return (
     <form onSubmit={add} className="grid gap-5 rounded-xl border bg-card p-5 md:grid-cols-[240px_1fr]">
       <button type="button" onClick={() => fileRef.current?.click()} className="grid aspect-video place-items-center overflow-hidden rounded-xl border border-dashed bg-background text-sm text-muted-foreground transition hover:border-primary">
-        {previewUrl ? <img src={previewUrl} alt="New slide preview" className="h-full w-full object-cover" /> : <span className="flex flex-col items-center gap-2"><ImagePlus className="h-6 w-6" /> Choose photo</span>}
+        {previewUrl ? <img src={previewUrl} alt="New slide preview" className="h-full w-full object-cover" /> : <span>Choose photo</span>}
       </button>
       <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label="New slide photo" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       <div className="space-y-3">
         <h2 className="font-semibold">Add a slide</h2>
         <Input placeholder="Slide title" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} aria-label="Slide title" />
         <Textarea placeholder="Short description (optional)" value={description} maxLength={400} rows={2} onChange={(e) => setDescription(e.target.value)} aria-label="Slide description" />
-        <Button type="submit" disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" />} Save as draft</Button>
+        <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Save as draft"}</Button>
       </div>
     </form>
   );
@@ -376,23 +375,23 @@ function SlideCard({ row, urls, first, last, onMove, onChanged }: { row: SlideRo
         </div>
         {liveImg && <p className="flex items-center gap-2 text-xs text-muted-foreground"><img src={liveImg} alt="" className="h-6 w-10 rounded object-cover" /> Homepage still shows the old photo</p>}
         <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label={`Replace photo for ${row.draft_title}`} onChange={(e) => { const f = e.target.files?.[0]; if (f) replace(f); }} />
-        <Button type="button" variant="outline" size="sm" className="w-full" disabled={busy} onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4" /> Replace photo</Button>
+        <Button type="button" variant="outline" size="sm" className="w-full" disabled={busy} onClick={() => fileRef.current?.click()}>Replace photo</Button>
       </div>
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge className={status.cls}>{status.label}</Badge>
           <div className="flex gap-1">
-            <Button type="button" variant="ghost" size="icon" aria-label="Move up" disabled={first || busy} onClick={() => onMove(-1)}><ArrowUp className="h-4 w-4" /></Button>
-            <Button type="button" variant="ghost" size="icon" aria-label="Move down" disabled={last || busy} onClick={() => onMove(1)}><ArrowDown className="h-4 w-4" /></Button>
-            <Button type="button" variant="ghost" size="icon" aria-label="Delete slide" disabled={busy} onClick={remove}><Trash2 className="h-4 w-4" /></Button>
+            <Button type="button" variant="ghost" size="sm" disabled={first || busy} onClick={() => onMove(-1)}>Up</Button>
+            <Button type="button" variant="ghost" size="sm" disabled={last || busy} onClick={() => onMove(1)}>Down</Button>
+            <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={remove}>Delete</Button>
           </div>
         </div>
         <Input value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} aria-label="Slide title" />
         <Textarea value={description} maxLength={400} rows={2} onChange={(e) => setDescription(e.target.value)} aria-label="Slide description" />
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" disabled={busy || !dirty} onClick={saveDraft}>Save draft</Button>
-          <Button type="button" disabled={busy || (row.is_published && !pending)} onClick={publish}><Eye className="h-4 w-4" /> {row.is_published ? "Publish changes" : "Publish"}</Button>
-          {row.is_published && <Button type="button" variant="ghost" disabled={busy} onClick={unpublish}><EyeOff className="h-4 w-4" /> Unpublish</Button>}
+          <Button type="button" disabled={busy || (row.is_published && !pending)} onClick={publish}>{row.is_published ? "Publish changes" : "Publish"}</Button>
+          {row.is_published && <Button type="button" variant="ghost" disabled={busy} onClick={unpublish}>Unpublish</Button>}
         </div>
       </div>
     </div>

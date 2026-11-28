@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BUILTIN_IMAGES } from "@/lib/site-images";
 import { cn } from "@/lib/utils";
@@ -39,10 +38,10 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             {steps.map((_, k) => <span key={k} className={cn("h-1.5 rounded-full transition-all", k === i ? "w-8 bg-primary" : "w-3 bg-muted")} />)}
           </div>
           <div className="mt-6 flex items-center justify-between gap-3">
-            <Button variant="ghost" onClick={() => move(-1)} disabled={i === 0}><ArrowLeft className="h-4 w-4" /> Back</Button>
+            <Button variant="ghost" onClick={() => move(-1)} disabled={i === 0}>Back</Button>
             {last
-              ? <Button onClick={onDone}>Get started <ArrowRight className="h-4 w-4" /></Button>
-              : <Button onClick={() => move(1)}>Next <ArrowRight className="h-4 w-4" /></Button>}
+              ? <Button onClick={onDone}>Get started</Button>
+              : <Button onClick={() => move(1)}>Next</Button>}
           </div>
         </div>
       </div>

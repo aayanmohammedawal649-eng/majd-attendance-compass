@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { MessageCircle, Pencil, Plus, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { formatDate, normalizePhone, SCHOOL_NAME } from "@/lib/contact";
@@ -89,11 +88,11 @@ function ParentsPage() {
           <h1 className="text-3xl font-bold">Parents</h1>
           <p className="text-muted-foreground">Attach parents to their children and message them on WhatsApp or email.</p>
         </div>
-        {isAdmin && <Button onClick={() => setEditing("new")}><Plus className="h-4 w-4" /> Add parent</Button>}
+        {isAdmin && <Button onClick={() => setEditing("new")}>Add parent</Button>}
       </div>
 
       <div className="rounded-xl border border-success/40 bg-success/10 p-4 text-sm">
-        <p className="flex items-center gap-2 font-semibold"><MessageCircle className="h-4 w-4 text-success" /> WhatsApp</p>
+        <p className="font-semibold">WhatsApp</p>
         <p className="mt-1 text-muted-foreground">
           “Open WhatsApp” opens WhatsApp on this phone or computer with the message ready. Check it, then press send in WhatsApp.
           Make sure you are signed in to the school's WhatsApp there.
@@ -124,8 +123,8 @@ function ParentsPage() {
               </div>
               {isAdmin && (
                 <div className="flex shrink-0">
-                  <Button variant="ghost" size="icon" aria-label={`Edit ${g.full_name}`} onClick={() => setEditing(g)}><Pencil className="h-4 w-4" /></Button>
-                  <Button variant="ghost" size="icon" aria-label={`Delete ${g.full_name}`} onClick={() => remove(g)}><Trash2 className="h-4 w-4" /></Button>
+                  <Button variant="ghost" size="sm" onClick={() => setEditing(g)}>Edit</Button>
+                  <Button variant="ghost" size="sm" onClick={() => remove(g)}>Delete</Button>
                 </div>
               )}
             </div>
@@ -136,10 +135,10 @@ function ParentsPage() {
                   <p className="text-sm"><span className="font-medium">{studentName(l.student_id)}</span> <span className="text-muted-foreground">· {l.relationship}</span></p>
                   <div className="flex items-center">
                     <Button size="sm" variant="ghost" className="text-success hover:text-success" onClick={() => message(g, l.student_id)}>
-                      <MessageCircle className="h-4 w-4" /> Message
+                      Message
                     </Button>
                     {isAdmin && (
-                      <Button size="icon" variant="ghost" aria-label={`Remove ${studentName(l.student_id)}`} onClick={() => detach(g, l.student_id)}><X className="h-4 w-4" /></Button>
+                      <Button size="sm" variant="ghost" onClick={() => detach(g, l.student_id)}>Remove</Button>
                     )}
                   </div>
                 </div>

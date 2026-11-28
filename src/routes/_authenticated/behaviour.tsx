@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { todayISO } from "@/lib/attendance";
 import { MAX_DEDUCTION, MAX_POINTS, SESSIONS_PER_DAY, netTotal, parseDeduction, parsePoints } from "@/lib/behaviour";
-import { MinusCircle, Trash2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -167,7 +166,7 @@ function BehaviourPage() {
                     </td>
                     <td className="px-2 py-2 text-right">
                       <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => setDeductFor(st)}>
-                        <MinusCircle className="h-4 w-4" /> Deduct
+                        Deduct
                       </Button>
                     </td>
                   </tr>
@@ -195,8 +194,8 @@ function BehaviourPage() {
                       <p className="text-sm text-muted-foreground">{d.reason}</p>
                       <p className="text-xs text-muted-foreground">{d.parent_notified_at ? "Parent emailed" : "Parent not emailed yet"}</p>
                     </div>
-                    <Button variant="ghost" size="icon" aria-label="Remove deduction" onClick={() => removeDeduction(d.id)}>
-                      <Trash2 className="h-4 w-4" />
+                    <Button variant="ghost" size="sm" onClick={() => removeDeduction(d.id)}>
+                      Remove
                     </Button>
                   </div>
                 ))}

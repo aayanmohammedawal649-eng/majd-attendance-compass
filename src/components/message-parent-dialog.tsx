@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Mail, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { emailLink, SCHOOL_NAME, whatsappLink } from "@/lib/contact";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -126,14 +125,14 @@ export function MessageParentDialog({ request, onClose }: { request: MessageRequ
           {g?.email && (
             <Button asChild variant="outline" disabled={blocked} className={blocked ? "pointer-events-none opacity-50" : ""}>
               <a href={emailLink(g.email, `${request?.subject} — ${SCHOOL_NAME}`, body)} onClick={() => record("email", g.email!)}>
-                <Mail className="h-4 w-4" /> Open email
+                Open email
               </a>
             </Button>
           )}
           {g?.whatsapp && (
             <Button asChild disabled={blocked} className={`bg-success text-success-foreground hover:bg-success/90 ${blocked ? "pointer-events-none opacity-50" : ""}`}>
               <a href={whatsappLink(g.whatsapp, body)} target="_blank" rel="noreferrer" onClick={() => record("whatsapp", g.whatsapp!)}>
-                <MessageCircle className="h-4 w-4" /> Open WhatsApp
+                Open WhatsApp
               </a>
             </Button>
           )}

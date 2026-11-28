@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe, type Role } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
@@ -101,11 +100,11 @@ function ClassesTab() {
                   {teachers.map((t) => <SelectItem key={t.id} value={t.id}>{t.full_name || t.email}</SelectItem>)}
                 </SelectContent>
               </Select>
-              <Button variant="ghost" size="icon" aria-label="Delete class" onClick={async () => {
+              <Button variant="ghost" size="sm" onClick={async () => {
                 if (!confirm(`Delete ${c.name} and all its students?`)) return;
                 await supabase.from("classes").delete().eq("id", c.id);
                 refresh();
-              }}><Trash2 className="h-4 w-4" /></Button>
+              }}>Delete</Button>
             </div>
           </div>
         ))}
@@ -172,11 +171,11 @@ function StudentsTab() {
             </div>
             <div className="flex items-center gap-2">
               <ParentEmail studentId={s.id} name={s.full_name} value={s.parent_email} onSaved={refresh} />
-              <Button variant="ghost" size="icon" aria-label="Remove student" onClick={async () => {
+              <Button variant="ghost" size="sm" onClick={async () => {
                 if (!confirm(`Remove ${s.full_name}?`)) return;
                 await supabase.from("students").delete().eq("id", s.id);
                 refresh();
-              }}><Trash2 className="h-4 w-4" /></Button>
+              }}>Remove</Button>
             </div>
           </div>
         ))}
@@ -280,8 +279,8 @@ function UsersTab() {
                   </SelectContent>
                 </Select>
                 {canEdit && !isMe && (
-                  <Button variant="ghost" size="icon" aria-label={`Remove ${a.email}`} onClick={() => remove(a.email)}>
-                    <Trash2 className="h-4 w-4" />
+                  <Button variant="ghost" size="sm" onClick={() => remove(a.email)}>
+                    Remove
                   </Button>
                 )}
               </div>

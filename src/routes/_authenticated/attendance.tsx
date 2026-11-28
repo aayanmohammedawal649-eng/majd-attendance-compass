@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { todayISO, type Status } from "@/lib/attendance";
 import { absenceMessage } from "@/lib/contact";
@@ -162,7 +161,7 @@ function AttendancePage() {
                   ))}
                   {savedAbsent.has(st.id) && (
                     <Button size="sm" variant="ghost" className="text-success hover:text-success" onClick={() => messageAbsent(st)}>
-                      <MessageCircle className="h-4 w-4" /> Tell parent
+                      Tell parent
                     </Button>
                   )}
                 </div>

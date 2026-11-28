@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { downloadCsv, summarize, toCsv, todayISO, type Status } from "@/lib/attendance";
 import { Button } from "@/components/ui/button";
@@ -51,7 +50,7 @@ function Reports() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-3xl font-bold">Reports</h1>
-        <Button onClick={exportCsv} disabled={!rows.length}><Download className="h-4 w-4" /> Export spreadsheet</Button>
+        <Button onClick={exportCsv} disabled={!rows.length}>Export spreadsheet</Button>
       </div>
       <div className="flex flex-wrap gap-3">
         <Select value={classId} onValueChange={setClassId}>

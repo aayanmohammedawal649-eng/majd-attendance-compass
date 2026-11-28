@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ClipboardCheck, Star, MessageCircle, BarChart3, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { siteQuery } from "@/hooks/use-site";
@@ -22,10 +21,10 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: ClipboardCheck, title: "Lesson attendance", text: "Present, late or absent for each of the six daily lessons, in a tap." },
-  { icon: Star, title: "Behaviour & student of the week", text: "Points every lesson, deductions with reasons, class and school leaderboards." },
-  { icon: MessageCircle, title: "Parent communication", text: "Prepared WhatsApp and email messages that staff review before sending." },
-  { icon: BarChart3, title: "Reports", text: "Attendance rates per student and class, ready to download." },
+  { title: "Lesson attendance", text: "Present, late or absent for each of the six daily lessons, in a tap." },
+  { title: "Behaviour & student of the week", text: "Points every lesson, deductions with reasons, class and school leaderboards." },
+  { title: "Parent communication", text: "Prepared WhatsApp and email messages that staff review before sending." },
+  { title: "Reports", text: "Attendance rates per student and class, ready to download." },
 ];
 
 function Index() {
@@ -56,8 +55,7 @@ function Index() {
         <section className="mt-16 grid gap-x-10 gap-y-8 border-t pt-12 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
             <div key={f.title}>
-              <f.icon className="h-6 w-6 text-accent" />
-              <h2 className="mt-4 text-base font-semibold">{f.title}</h2>
+              <h2 className="text-base font-semibold">{f.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </div>
           ))}
@@ -66,8 +64,8 @@ function Index() {
         <footer className="mt-16 flex flex-col gap-3 border-t pt-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {site.schoolName} · For staff only</p>
           <div className="flex flex-wrap gap-5">
-            {site.contactPhone && <a href={`tel:${site.contactPhone}`} className="inline-flex items-center gap-1.5 hover:text-foreground"><Phone className="h-4 w-4" />{site.contactPhone}</a>}
-            {site.contactEmail && <a href={`mailto:${site.contactEmail}`} className="inline-flex items-center gap-1.5 hover:text-foreground"><Mail className="h-4 w-4" />{site.contactEmail}</a>}
+            {site.contactPhone && <a href={`tel:${site.contactPhone}`} className="hover:text-foreground">{site.contactPhone}</a>}
+            {site.contactEmail && <a href={`mailto:${site.contactEmail}`} className="hover:text-foreground">{site.contactEmail}</a>}
           </div>
         </footer>
       </main>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface Slide { id: string; title: string; description: string; imageUrl: string | null }
@@ -51,11 +50,11 @@ export function HeroSlideshow({ slides, interval = 6000, className, children }: 
         )}
         {n > 1 && (
           <div className="mt-6 flex items-center gap-3">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous slide" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/40 transition hover:bg-primary-foreground/15">
-              <ChevronLeft className="h-5 w-5" />
+            <button type="button" onClick={() => go(-1)} className="rounded-full border border-primary-foreground/40 px-4 py-2 text-sm transition hover:bg-primary-foreground/15">
+              Previous
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full border border-primary-foreground/40 transition hover:bg-primary-foreground/15">
-              <ChevronRight className="h-5 w-5" />
+            <button type="button" onClick={() => go(1)} className="rounded-full border border-primary-foreground/40 px-4 py-2 text-sm transition hover:bg-primary-foreground/15">
+              Next
             </button>
             <div className="ml-2 flex gap-2">
               {slides.map((s, k) => (

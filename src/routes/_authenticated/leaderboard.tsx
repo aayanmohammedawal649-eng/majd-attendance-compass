@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Trophy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { todayISO } from "@/lib/attendance";
@@ -65,14 +64,14 @@ function LeaderboardPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="icon" aria-label="Previous week" onClick={() => setAnchor(addDays(start, -7))}>
-          <ChevronLeft className="h-4 w-4" />
+        <Button variant="outline" size="sm" onClick={() => setAnchor(addDays(start, -7))}>
+          Previous week
         </Button>
         <p className="min-w-52 text-center font-semibold">
           {formatDay(start, { day: "numeric", month: "short" })} – {formatDay(end, { day: "numeric", month: "short", year: "numeric" })}
         </p>
-        <Button variant="outline" size="icon" aria-label="Next week" disabled={isCurrent} onClick={() => setAnchor(addDays(start, 7))}>
-          <ChevronRight className="h-4 w-4" />
+        <Button variant="outline" size="sm" disabled={isCurrent} onClick={() => setAnchor(addDays(start, 7))}>
+          Next week
         </Button>
         {!isCurrent && <Button variant="ghost" size="sm" onClick={() => setAnchor(todayISO())}>This week</Button>}
       </div>
@@ -118,10 +117,7 @@ function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number }
   return (
     <div className="space-y-4">
       {winners.length > 0 ? (
-        <div className="flex items-center gap-4 rounded-xl border border-primary bg-primary p-5 text-primary-foreground">
-          <div className="rounded-lg bg-primary-foreground/10 p-3">
-            <Trophy className="h-7 w-7 shrink-0" />
-          </div>
+        <div className="rounded-xl border border-primary bg-primary p-5 text-primary-foreground">
           <div>
             <p className="text-sm opacity-80">{winners.length > 1 ? "Students of the week" : "Student of the week"}</p>
             <p className="mt-0.5 text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>

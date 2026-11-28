@@ -1,6 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, ClipboardCheck, BarChart3, Settings2, LogOut, Star, Trophy, Users, Globe } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
@@ -25,14 +24,14 @@ function Layout() {
   const { logoUrl, schoolName } = useBranding();
 
   const links = [
-    { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard, show: true },
-    { to: "/attendance" as const, label: "Take attendance", icon: ClipboardCheck, show: role === "admin" || role === "teacher" },
-    { to: "/behaviour" as const, label: "Behaviour marks", icon: Star, show: role === "admin" || role === "teacher" },
-    { to: "/leaderboard" as const, label: "Student of the week", icon: Trophy, show: true },
-    { to: "/parents" as const, label: "Parent communication", icon: Users, show: role === "admin" || role === "teacher" },
-    { to: "/reports" as const, label: "Reports", icon: BarChart3, show: true },
-    { to: "/manage" as const, label: "Manage school", icon: Settings2, show: role === "admin" },
-    { to: "/site" as const, label: "Website & branding", icon: Globe, show: !!me?.isSuperAdmin },
+    { to: "/dashboard" as const, label: "Dashboard", show: true },
+    { to: "/attendance" as const, label: "Take attendance", show: role === "admin" || role === "teacher" },
+    { to: "/behaviour" as const, label: "Behaviour marks", show: role === "admin" || role === "teacher" },
+    { to: "/leaderboard" as const, label: "Student of the week", show: true },
+    { to: "/parents" as const, label: "Parent communication", show: role === "admin" || role === "teacher" },
+    { to: "/reports" as const, label: "Reports", show: true },
+    { to: "/manage" as const, label: "Manage school", show: role === "admin" },
+    { to: "/site" as const, label: "Website & branding", show: !!me?.isSuperAdmin },
   ];
 
   async function signOut() {
@@ -54,7 +53,7 @@ function Layout() {
             <span className="font-medium text-foreground">{me.user.email}</span> is not on the school's approved staff list yet.
             Please ask the school's super admin to add your email, then sign in again.
           </p>
-          <Button variant="outline" onClick={signOut}><LogOut className="h-4 w-4" /> Sign out</Button>
+          <Button variant="outline" onClick={signOut}>Sign out</Button>
         </div>
       </div>
     );
@@ -75,7 +74,7 @@ function Layout() {
               className="flex items-center gap-3 whitespace-nowrap rounded-md border border-transparent px-3 py-2.5 text-sm font-medium opacity-85 transition-colors hover:bg-sidebar-accent hover:opacity-100"
               activeProps={{ className: "border-sidebar-border bg-sidebar-accent opacity-100" }}
             >
-              <l.icon className="h-4 w-4" /> {l.label}
+              {l.label}
             </Link>
           ))}
         </nav>
@@ -83,7 +82,7 @@ function Layout() {
           <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
           <p className="text-xs capitalize opacity-70">{me?.isSuperAdmin ? "Super admin" : role}</p>
           <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
-            <LogOut className="h-4 w-4" /> Sign out
+            Sign out
           </Button>
         </div>
       </aside>
@@ -91,7 +90,7 @@ function Layout() {
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="mb-4 flex justify-end md:hidden">
             <Button variant="outline" size="sm" onClick={signOut}>
-              <LogOut className="h-4 w-4" /> Sign out
+              Sign out
             </Button>
           </div>
           <Outlet />
