@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Camera, ShieldCheck, Bell, ClipboardList, LockKeyhole, CircleAlert } from "lucide-react";
+import { Camera, ShieldCheck, Bell, ClipboardList, LockKeyhole, CircleAlert, Cable, X } from "lucide-react";
 import { useMe } from "@/hooks/use-me";
 
 export const Route = createFileRoute("/_authenticated/cctv")({
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/_authenticated/cctv")({
 
 function CctvPage() {
   const { data: me } = useMe();
+  const [showConnectSetup, setShowConnectSetup] = useState(false);
 
   if (!me?.isSuperAdmin && me?.role !== "admin") {
     return <div className="mx-auto max-w-xl rounded-xl border bg-card p-6"><h1 className="text-xl font-semibold">Restricted area</h1><p className="mt-2 text-sm text-muted-foreground">Only authorised school administrators can access CCTV integration settings.</p></div>;
@@ -31,6 +33,40 @@ function CctvPage() {
         </div>
         <span className="sm:ml-auto rounded-full border px-3 py-1 text-xs font-semibold">Not connected</span>
       </div>
+
+      <div className="flex flex-col gap-3 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-semibold">Connect your school’s Hikvision system</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Start the secure setup with the school’s authorised CCTV/IT administrator.</p>
+        </div>
+        <button type="button" onClick={() => setShowConnectSetup(true)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">
+          <Cable className="h-4 w-4" /> Connect Hikvision
+        </button>
+      </div>
+
+      {showConnectSetup && (
+        <section role="dialog" aria-modal="true" aria-labelledby="connect-dialog-title" className="rounded-xl border-2 border-primary/30 bg-card p-5 shadow-lg sm:p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-lg bg-primary/10 p-2"><Cable className="h-5 w-5 text-primary" /></div>
+              <div><h2 id="connect-dialog-title" className="text-lg font-semibold">Hikvision connection setup</h2><p className="text-sm text-muted-foreground">Administrator setup required</p></div>
+            </div>
+            <button type="button" onClick={() => setShowConnectSetup(false)} aria-label="Close setup" className="rounded-md p-2 text-muted-foreground hover:bg-muted"><X className="h-4 w-4" /></button>
+          </div>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">This starts the setup process, but it cannot connect until the school’s authorised CCTV administrator provides a secure, school-managed integration endpoint. The exact Hikvision method depends on the recorder model and its enabled features.</p>
+          <div className="mt-4 rounded-lg border bg-muted/40 p-4 text-sm">
+            <p className="font-semibold">What the CCTV administrator needs to do</p>
+            <ol className="mt-2 list-decimal space-y-2 pl-5 text-muted-foreground">
+              <li>Approve the integration with school leadership.</li>
+              <li>Configure a supported Hikvision event connection through the school network or an approved secure gateway.</li>
+              <li>Have the school’s developer connect that gateway to this app using server-side secrets.</li>
+              <li>Test a harmless sample event and confirm that only approved staff receive a review alert.</li>
+            </ol>
+          </div>
+          <p className="mt-4 text-sm font-medium text-amber-700 dark:text-amber-400">Not connected yet. Do not enter camera passwords, recorder addresses or live-stream links into this page. No footage is being accessed and no alerts are being sent.</p>
+          <div className="mt-5 flex justify-end"><button type="button" onClick={() => setShowConnectSetup(false)} className="rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted">Close</button></div>
+        </section>
+      )}
 
       <section className="grid gap-4 md:grid-cols-2">
         <Info icon={<Camera className="h-5 w-5" />} title="Recorder connection" body="The school’s authorised CCTV administrator must configure a supported, secured integration. Recorder passwords and camera streams must never be placed in browser code." />
