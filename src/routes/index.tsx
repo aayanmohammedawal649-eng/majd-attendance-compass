@@ -30,6 +30,15 @@ const features = [
 function Index() {
   const { data: site } = useSuspenseQuery(siteQuery);
   const logoUrl = site.logoUrl ?? logo.url;
+  const homepageSlides = [
+    ...site.slides,
+    {
+      id: "majd-school-entrance",
+      title: "Welcome to Majd International School",
+      description: "East Legon, Accra, Ghana",
+      imageUrl: "/majd-school-entrance.jpg",
+    },
+  ];
 
   return (
     <div className="min-h-screen">
@@ -44,7 +53,7 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-6">
-        <HeroSlideshow slides={site.slides} className="h-[520px] rounded-xl border md:h-[580px]">
+        <HeroSlideshow slides={homepageSlides} className="h-[520px] rounded-xl border md:h-[580px]">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-80">{site.schoolName}</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] md:text-6xl">{site.tagline || "Every student, every day, accounted for."}</h1>
           <div className="mt-6">
