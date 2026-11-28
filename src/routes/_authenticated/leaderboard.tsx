@@ -117,15 +117,35 @@ function Board({ rows, error, mine, showClass }: { rows: (Row & { rank: number }
   return (
     <div className="space-y-4">
       {winners.length > 0 ? (
-        <div className="rounded-xl border border-primary bg-primary p-5 text-primary-foreground">
-          <div>
-            <p className="text-sm opacity-80">{winners.length > 1 ? "Students of the week" : "Student of the week"}</p>
-            <p className="mt-0.5 text-2xl font-bold">{winners.map((w) => w.full_name).join(" & ")}</p>
-            <p className="mt-0.5 text-sm opacity-80">
-              {winners[0]?.total} points{showClass ? ` · ${winners.map((w) => w.class_name).join(", ")}` : ""}
+        <section className="relative overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950 shadow-sm dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100 sm:p-8">
+          <div className="pointer-events-none absolute -right-8 -top-10 select-none text-[150px] leading-none opacity-[0.07]" aria-hidden="true">✦</div>
+          <div className="relative">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-300">
+              <span aria-hidden="true">🏅</span>
+              <span>Weekly recognition</span>
+            </div>
+            <p className="mt-3 text-sm text-amber-800/80 dark:text-amber-200/80">
+              {winners.length > 1 ? "A big well done to this week's students." : "A big well done to this week's standout student."}
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {winners.map((winner) => (
+                <div key={winner.student_id} className="flex items-center gap-3 rounded-xl border border-amber-200/80 bg-white/70 p-4 dark:border-amber-800 dark:bg-black/10">
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-amber-300 bg-amber-100 text-lg font-bold text-amber-900 dark:border-amber-700 dark:bg-amber-900/60 dark:text-amber-100">
+                    {winner.full_name.split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>
+                    {showClass && <p className="mt-1 text-sm text-amber-800/75 dark:text-amber-200/75">{winner.class_name}</p>}
+                    <p className="mt-1 text-sm font-medium">{winner.total} points earned this week</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-xs text-amber-800/70 dark:text-amber-200/70">
+              Thank you for your effort, positive choices and contribution to our school community.
             </p>
           </div>
-        </div>
+        </section>
       ) : (
         <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No behaviour marks entered for this week yet.</p>
       )}
