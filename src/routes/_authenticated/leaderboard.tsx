@@ -203,11 +203,12 @@ function Board({ rows, error, mine, showClass, start, end, schoolName, logoUrl }
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-amber-300 bg-amber-100 text-lg font-bold text-amber-900 dark:border-amber-700 dark:bg-amber-900/60 dark:text-amber-100">
                     {winner.full_name.split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>
                     {showClass && <p className="mt-1 text-sm text-amber-800/75 dark:text-amber-200/75">{winner.class_name}</p>}
                     <p className="mt-1 text-sm font-medium">{winner.total} points earned this week</p>
                   </div>
+                  <Button size="sm" variant="outline" className="shrink-0 border-amber-300 bg-white/80 text-amber-950 hover:bg-amber-100" onClick={() => printStudentCertificate(winner, { start, end, schoolName, logoUrl, className: winner.class_name })}>Certificate</Button>
                 </div>
               ))}
             </div>
