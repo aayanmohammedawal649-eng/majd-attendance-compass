@@ -7,6 +7,7 @@ import { useBranding } from "@/hooks/use-site";
 import { todayISO } from "@/lib/attendance";
 import { MAX_WEEKLY, SESSIONS_PER_DAY, addDays, formatDay, rankLeaderboard, studentsOfWeek, weekDays, weekRange } from "@/lib/behaviour";
 import { Button } from "@/components/ui/button";
+import { CertificateEditor } from "@/components/certificate-editor";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -95,13 +96,13 @@ function LeaderboardPage() {
                   {classes.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
                 </SelectContent>
               </Select>
-              <Board rows={classBoard.data} error={classBoard.error} mine={mine} start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
+              <Board rows={classBoard.data} error={classBoard.error} mine={mine} isSuperAdmin={!!me?.isSuperAdmin} start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
             </>
           )}
         </TabsContent>
 
         <TabsContent value="school" className="space-y-4">
-          <Board rows={schoolBoard.data} error={schoolBoard.error} mine={mine} showClass start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
+          <Board rows={schoolBoard.data} error={schoolBoard.error} mine={mine} isSuperAdmin={!!me?.isSuperAdmin} showClass start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} />
         </TabsContent>
       </Tabs>
 
@@ -178,7 +179,7 @@ function printStudentCertificate(
   printWindow.document.close();
 }
 
-function Board({ rows, error, mine, showClass, start, end, schoolName, logoUrl }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; showClass?: boolean; start: string; end: string; schoolName: string; logoUrl: string }) {
+function Board({ rows, error, mine, isSuperAdmin, showClass, start, end, schoolName, logoUrl }: { rows: (Row & { rank: number })[] | undefined; error: Error | null; mine: Set<string>; isSuperAdmin: boolean; showClass?: boolean; start: string; end: string; schoolName: string; logoUrl: string }) {
   if (error) return <p className="text-sm text-muted-foreground">You don't have access to this leaderboard.</p>;
   if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (rows.length === 0) return <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
@@ -208,7 +209,7 @@ function Board({ rows, error, mine, showClass, start, end, schoolName, logoUrl }
                     {showClass && <p className="mt-1 text-sm text-amber-800/75 dark:text-amber-200/75">{winner.class_name}</p>}
                     <p className="mt-1 text-sm font-medium">{winner.total} points earned this week</p>
                   </div>
-                  <Button size="sm" variant="outline" className="shrink-0 border-amber-300 bg-white/80 text-amber-950 hover:bg-amber-100" onClick={() => printStudentCertificate(winner, { start, end, schoolName, logoUrl, className: winner.class_name })}>Certificate</Button>
+                  {isSuperAdmin ? <CertificateEditor winner={winner} start={start} end={end} schoolName={schoolName} logoUrl={logoUrl} className={winner.class_name} /> : <Button size="sm" variant="outline" className="shrink-0 border-amber-300 bg-white/80 text-amber-950 hover:bg-amber-100" onClick={() => printStudentCertificate(winner, { start, end, schoolName, logoUrl, className: winner.class_name })}>Certificate</Button>}
                 </div>
               ))}
             </div>
