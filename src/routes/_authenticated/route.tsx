@@ -69,6 +69,7 @@ function Layout() {
     { to: "/reports" as const, label: "Reports", show: true },
     { to: "/manage" as const, label: "Manage school", show: role === "admin" },
     { to: "/site" as const, label: "Website & branding", show: !!me?.isSuperAdmin },
+    { to: "/cctv" as const, label: "CCTV incident alerts", show: role === "admin" },
   ];
 
   async function continueSession() {
