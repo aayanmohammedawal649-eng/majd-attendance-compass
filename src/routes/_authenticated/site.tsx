@@ -59,10 +59,65 @@ function SitePage() {
         <TabsList>
           <TabsTrigger value="slides">Homepage slideshow</TabsTrigger>
           <TabsTrigger value="branding">Logo & school details</TabsTrigger>
+          <TabsTrigger value="email">Email delivery</TabsTrigger>
         </TabsList>
         <TabsContent value="slides"><SlidesEditor /></TabsContent>
         <TabsContent value="branding"><BrandingEditor /></TabsContent>
+        <TabsContent value="email"><EmailDeliverySettings /></TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+/* ---------------- Email delivery ---------------- */
+
+function EmailDeliverySettings() {
+  return (
+    <div className="mt-6 max-w-3xl space-y-6">
+      <div className="rounded-xl border bg-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">School email sender</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Manage the address used for account confirmations, password resets and other Supabase Auth emails.
+            </p>
+          </div>
+          <Badge variant="outline">Supabase setup required</Badge>
+        </div>
+        <div className="mt-5 rounded-lg border border-primary/20 bg-primary/5 p-4">
+          <p className="text-sm font-medium">Why isn't the sender changed here?</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Supabase Auth sends account-confirmation emails. Its SMTP sender and credentials are managed in the Supabase project settings, not in the browser app. This page does not collect or store Gmail passwords or App Passwords.
+          </p>
+        </div>
+        <div className="mt-6 space-y-4">
+          <h3 className="font-semibold">Change the sender whenever the school needs to</h3>
+          <ol className="list-decimal space-y-3 pl-5 text-sm text-muted-foreground">
+            <li>Open the Supabase dashboard and select the project used by Majd Teachers Web.</li>
+            <li>Go to <span className="font-medium text-foreground">Project Settings → Authentication → SMTP Settings</span> (the menu wording may vary).</li>
+            <li>Enable custom SMTP and enter the current school's sender name, Gmail address, SMTP host, port and username.</li>
+            <li>Generate a Google App Password for that Gmail account and enter it only in Supabase's secure SMTP password field.</li>
+            <li>Save the settings and send a test signup confirmation to verify delivery. When the school changes Gmail accounts, update the SMTP username, sender address and App Password together.</li>
+          </ol>
+          <a
+            href="https://supabase.com/dashboard"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Open Supabase dashboard
+          </a>
+        </div>
+      </div>
+      <div className="rounded-xl border bg-card p-6">
+        <h3 className="font-semibold">Security notes</h3>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+          <li>Only a Super Admin can view this setup guide inside the school app.</li>
+          <li>Never put Gmail passwords, Google App Passwords or SMTP credentials in website fields, GitHub, or frontend environment variables.</li>
+          <li>Changing the sender in Supabase applies to future Auth emails; it does not change users' login addresses or account roles.</li>
+          <li>Use a dedicated school mailbox and enable Google's 2-Step Verification.</li>
+        </ul>
+      </div>
     </div>
   );
 }
