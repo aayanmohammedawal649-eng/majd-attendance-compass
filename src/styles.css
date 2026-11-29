@@ -82,14 +82,14 @@
   --chart-3: #23866A;
   --chart-4: #64748B;
   --chart-5: #8BA7C1;
-  --sidebar: #123B63;
-  --sidebar-foreground: #F5F7FA;
-  --sidebar-primary: #D5A63C;
-  --sidebar-primary-foreground: #123B63;
-  --sidebar-accent: #244F76;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #315F87;
-  --sidebar-ring: #D5A63C;
+  --sidebar: #E8F2E9;
+  --sidebar-foreground: #234333;
+  --sidebar-primary: #23866A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #D7E9DA;
+  --sidebar-accent-foreground: #234333;
+  --sidebar-border: #D2E3D5;
+  --sidebar-ring: #23866A;
 }
 
 @layer base {
