@@ -1,0 +1,29 @@
+.certificate-sheet, .certificate-sheet * { box-sizing: border-box; }
+.certificate-sheet {
+  width: 1000px; height: 707px; position: relative; overflow: hidden;
+  padding: 44px 70px 36px; background: var(--certificate-paper);
+  color: var(--certificate-ink); text-align: center; border: 3px solid var(--certificate-green);
+  font-family: Georgia, "Times New Roman", serif; letter-spacing: 0;
+}
+.certificate-sheet::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--certificate-rule); pointer-events: none; }
+.certificate-sheet p, .certificate-sheet h1 { margin: 0; }
+.certificate-brand { display: flex; align-items: center; justify-content: center; gap: 22px; height: 65px; }
+.certificate-logo { width: 130px; height: 65px; object-fit: contain; }
+.certificate-school { max-width: 500px; text-align: left; font: 600 19px/1.4 Arial, sans-serif; color: var(--certificate-green); overflow-wrap: anywhere; }
+.certificate-brand-rule { width: 1px; height: 40px; background: var(--certificate-rule); }
+.certificate-title { margin-top: 26px !important; font: 400 58px/1.05 Georgia, serif; letter-spacing: 0; color: var(--certificate-ink); }
+.certificate-title small { display: block; margin-top: 9px; font: 400 21px/1.2 Georgia, serif; }
+.certificate-award { margin-top: 21px !important; color: var(--certificate-green); font: 600 15px/1.4 Arial, sans-serif; text-transform: uppercase; }
+.certificate-divider { width: 90px; height: 1px; background: var(--certificate-gold); margin: 14px auto 19px; }
+.certificate-intro { font: 400 15px/1.4 Arial, sans-serif; color: var(--certificate-secondary); }
+.certificate-name { display: flex; align-items: center; justify-content: center; min-height: 79px; max-width: 800px; margin: 7px auto 0; padding: 3px 10px 13px; border-bottom: 1px solid var(--certificate-rule); font: 400 49px/1.13 Georgia, serif; color: var(--certificate-green); overflow-wrap: anywhere; }
+.certificate-reason { max-width: 720px; margin: 19px auto 0 !important; font: 400 18px/1.6 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.certificate-period { margin-top: 18px !important; font: 400 12px/1.5 Arial, sans-serif; color: var(--certificate-secondary); }
+.certificate-footer { position: absolute; bottom: 49px; left: 90px; right: 90px; display: flex; justify-content: space-between; gap: 45px; }
+.certificate-signature { width: 220px; padding-top: 10px; border-top: 1px solid var(--certificate-gold); font: 400 12px/1.4 Arial, sans-serif; color: var(--certificate-ink); }
+.certificate-portrait { position: absolute; z-index: 2; object-fit: cover; border: 2px solid var(--certificate-rule); transform: translate(-50%, -50%); cursor: move; touch-action: none; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body { margin: 0; padding: 0; }
+  .certificate-sheet { width: 277mm; height: 195.8mm; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

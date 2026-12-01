@@ -53,6 +53,12 @@
 
 :root {
   --radius: 0.625rem;
+  --certificate-paper: oklch(1 0 0);
+  --certificate-ink: oklch(0.29 0.015 150);
+  --certificate-secondary: oklch(0.47 0.012 150);
+  --certificate-green: oklch(0.39 0.055 155);
+  --certificate-gold: oklch(0.60 0.075 85);
+  --certificate-rule: oklch(0.82 0.035 85);
   --background: #F5F7FA;
   --foreground: #263445;
   --card: #FFFFFF;

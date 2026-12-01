@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- [ ] Professional certificate design: matching preview and A4 print layout for weekly and monthly awards
 - [x] Student of the month: calendar-month class and school rankings, monthly certificates, previous-month navigation
 
 - [x] Behaviour marks: teachers enter 0–20 points per student for each of 6 daily class sessions
