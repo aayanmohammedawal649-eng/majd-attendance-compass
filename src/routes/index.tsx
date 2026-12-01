@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { siteQuery } from "@/hooks/use-site";
 import logo from "@/assets/majd-logo.png.asset.json";
+import { Trophy } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery),
@@ -60,6 +61,33 @@ function Index() {
             <Button asChild size="lg" variant="secondary"><Link to="/auth">Get started</Link></Button>
           </div>
         </HeroSlideshow>
+
+        <section aria-labelledby="student-of-the-month-title" className="mt-16 overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <div className="grid items-center gap-8 p-7 md:grid-cols-[1fr_auto] md:p-10">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                <Trophy className="h-4 w-4" aria-hidden="true" />
+                Celebrating achievement
+              </div>
+              <h2 id="student-of-the-month-title" className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+                Student of the Month
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base">
+                Recognising students who show dedication, kindness, good character and a love of learning.
+              </p>
+              <p className="mt-5 text-sm font-medium text-muted-foreground">
+                Our next outstanding student will be featured here.
+              </p>
+            </div>
+            <div className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-8 border-primary/10 bg-muted text-center md:mx-0 md:h-44 md:w-44">
+              <Trophy className="h-12 w-12 text-primary" aria-hidden="true" />
+              <span className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Award spotlight</span>
+            </div>
+          </div>
+          <div className="border-t bg-muted/40 px-7 py-4 text-xs text-muted-foreground md:px-10">
+            Majd International School · Inspiring excellence, one student at a time
+          </div>
+        </section>
 
         <section className="mt-16 grid gap-x-10 gap-y-8 border-t pt-12 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
