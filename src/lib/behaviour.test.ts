@@ -1,7 +1,25 @@
 import { describe, it, expect } from "vitest";
-import { MAX_WEEKLY, netTotal, parseDeduction, parsePoints, rankLeaderboard, studentsOfWeek, weekRange } from "./behaviour";
+import { MAX_WEEKLY, addMonths, maximumPointsForRange, monthRange, netTotal, parseDeduction, parsePoints, rankLeaderboard, studentsOfWeek, weekRange } from "./behaviour";
 
 describe("behaviour rules", () => {
+  it("uses complete calendar months for monthly awards, including leap years", () => {
+    expect(monthRange("2026-12-15")).toEqual({ start: "2026-12-01", end: "2026-12-31" });
+    expect(monthRange("2028-02-10")).toEqual({ start: "2028-02-01", end: "2028-02-29" });
+    expect(addMonths("2026-12-31", 1)).toBe("2027-01-01");
+    expect(addMonths("2027-01-01", -1)).toBe("2026-12-01");
+  });
+  it("limits monthly maximums to 20 points across 6 sessions on Monday–Friday", () => {
+    expect(maximumPointsForRange("2026-12-01", "2026-12-31")).toBe(2760);
+    expect(maximumPointsForRange("2026-02-01", "2026-02-28")).toBe(2400);
+  });
+  it("shares the monthly award among positive highest net totals", () => {
+    const ranked = rankLeaderboard([
+      { full_name: "Amina", total: netTotal(2000, 20) },
+      { full_name: "Bilal", total: netTotal(1980, 0) },
+      { full_name: "Zaid", total: netTotal(1990, 20) },
+    ]);
+    expect(studentsOfWeek(ranked).map(r => r.full_name)).toEqual(["Amina", "Bilal"]);
+  });
   it("allows a maximum of 20 points per session", () => {
     expect(parsePoints("20")).toBe(20);
     expect(parsePoints("21")).toBeUndefined();

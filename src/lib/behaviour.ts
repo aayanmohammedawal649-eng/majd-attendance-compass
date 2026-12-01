@@ -38,6 +38,30 @@ export function weekDays(start: string) {
   return Array.from({ length: SCHOOL_DAYS }, (_, i) => addDays(start, i));
 }
 
+/** Calendar month, including its first and last day. */
+export function monthRange(iso: string) {
+  const d = toDate(iso);
+  return {
+    start: toISO(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1))),
+    end: toISO(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))),
+  };
+}
+
+export function addMonths(iso: string, count: number) {
+  const d = toDate(iso);
+  return toISO(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + count, 1)));
+}
+
+/** Maximum points across Monday–Friday sessions in a date range. */
+export function maximumPointsForRange(start: string, end: string) {
+  let schoolDays = 0;
+  for (let day = start; day <= end; day = addDays(day, 1)) {
+    const weekday = toDate(day).getUTCDay();
+    if (weekday >= 1 && weekday <= SCHOOL_DAYS) schoolDays++;
+  }
+  return schoolDays * MAX_POINTS * SESSIONS_PER_DAY;
+}
+
 export function formatDay(iso: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" }) {
   return toDate(iso).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
 }

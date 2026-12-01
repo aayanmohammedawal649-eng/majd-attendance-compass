@@ -1,5 +1,8 @@
 # Roadmap
 
+## Current request
+- [x] Student of the month: calendar-month class and school rankings, monthly certificates, previous-month navigation
+
 - [x] Behaviour marks: teachers enter 0–20 points per student for each of 6 daily class sessions
 - [x] Weekly (Mon–Fri) class leaderboard with student of the week per class
 - [x] Whole-school leaderboard too

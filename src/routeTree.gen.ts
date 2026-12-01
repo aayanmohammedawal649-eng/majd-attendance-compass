@@ -14,12 +14,14 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated/attendance'
 import { Route as AuthenticatedBehaviourRouteImport } from './routes/_authenticated/behaviour'
+import { Route as AuthenticatedCctvRouteImport } from './routes/_authenticated/cctv'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
 import { Route as AuthenticatedParentsRouteImport } from './routes/_authenticated/parents'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSiteRouteImport } from './routes/_authenticated/site'
+import { Route as AuthenticatedStudentOfTheMonthRouteImport } from './routes/_authenticated/student-of-the-month'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +45,11 @@ const AuthenticatedAttendanceRoute = AuthenticatedAttendanceRouteImport.update({
 const AuthenticatedBehaviourRoute = AuthenticatedBehaviourRouteImport.update({
   id: '/behaviour',
   path: '/behaviour',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCctvRoute = AuthenticatedCctvRouteImport.update({
+  id: '/cctv',
+  path: '/cctv',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -76,30 +83,40 @@ const AuthenticatedSiteRoute = AuthenticatedSiteRouteImport.update({
   path: '/site',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStudentOfTheMonthRoute =
+  AuthenticatedStudentOfTheMonthRouteImport.update({
+    id: '/student-of-the-month',
+    path: '/student-of-the-month',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/behaviour': typeof AuthenticatedBehaviourRoute
+  '/cctv': typeof AuthenticatedCctvRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/manage': typeof AuthenticatedManageRoute
   '/parents': typeof AuthenticatedParentsRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/site': typeof AuthenticatedSiteRoute
+  '/student-of-the-month': typeof AuthenticatedStudentOfTheMonthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/attendance': typeof AuthenticatedAttendanceRoute
   '/behaviour': typeof AuthenticatedBehaviourRoute
+  '/cctv': typeof AuthenticatedCctvRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/manage': typeof AuthenticatedManageRoute
   '/parents': typeof AuthenticatedParentsRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/site': typeof AuthenticatedSiteRoute
+  '/student-of-the-month': typeof AuthenticatedStudentOfTheMonthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -108,12 +125,14 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/attendance': typeof AuthenticatedAttendanceRoute
   '/_authenticated/behaviour': typeof AuthenticatedBehaviourRoute
+  '/_authenticated/cctv': typeof AuthenticatedCctvRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/parents': typeof AuthenticatedParentsRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/site': typeof AuthenticatedSiteRoute
+  '/_authenticated/student-of-the-month': typeof AuthenticatedStudentOfTheMonthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -122,24 +141,28 @@ export interface FileRouteTypes {
     | '/auth'
     | '/attendance'
     | '/behaviour'
+    | '/cctv'
     | '/dashboard'
     | '/leaderboard'
     | '/manage'
     | '/parents'
     | '/reports'
     | '/site'
+    | '/student-of-the-month'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/attendance'
     | '/behaviour'
+    | '/cctv'
     | '/dashboard'
     | '/leaderboard'
     | '/manage'
     | '/parents'
     | '/reports'
     | '/site'
+    | '/student-of-the-month'
   id:
     | '__root__'
     | '/'
@@ -147,12 +170,14 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/attendance'
     | '/_authenticated/behaviour'
+    | '/_authenticated/cctv'
     | '/_authenticated/dashboard'
     | '/_authenticated/leaderboard'
     | '/_authenticated/manage'
     | '/_authenticated/parents'
     | '/_authenticated/reports'
     | '/_authenticated/site'
+    | '/_authenticated/student-of-the-month'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -198,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBehaviourRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/cctv': {
+      id: '/_authenticated/cctv'
+      path: '/cctv'
+      fullPath: '/cctv'
+      preLoaderRoute: typeof AuthenticatedCctvRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -240,29 +272,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSiteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/student-of-the-month': {
+      id: '/_authenticated/student-of-the-month'
+      path: '/student-of-the-month'
+      fullPath: '/student-of-the-month'
+      preLoaderRoute: typeof AuthenticatedStudentOfTheMonthRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAttendanceRoute: typeof AuthenticatedAttendanceRoute
   AuthenticatedBehaviourRoute: typeof AuthenticatedBehaviourRoute
+  AuthenticatedCctvRoute: typeof AuthenticatedCctvRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedParentsRoute: typeof AuthenticatedParentsRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSiteRoute: typeof AuthenticatedSiteRoute
+  AuthenticatedStudentOfTheMonthRoute: typeof AuthenticatedStudentOfTheMonthRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAttendanceRoute: AuthenticatedAttendanceRoute,
   AuthenticatedBehaviourRoute: AuthenticatedBehaviourRoute,
+  AuthenticatedCctvRoute: AuthenticatedCctvRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedParentsRoute: AuthenticatedParentsRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSiteRoute: AuthenticatedSiteRoute,
+  AuthenticatedStudentOfTheMonthRoute: AuthenticatedStudentOfTheMonthRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
