@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Current request
-- [ ] Enforce the super-admin-approved email list for email and Google sign-in, including revoked access
+- [x] Enforce the super-admin-approved email list for email and Google sign-in, including revoked access
 - [ ] Professional certificate design: matching preview and A4 print layout for weekly and monthly awards
 - [x] Student of the month: calendar-month class and school rankings, monthly certificates, previous-month navigation
 
