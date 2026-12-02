@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Mail, RefreshCw, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Onboarding, ONBOARDING_KEY } from "@/components/onboarding";
 import { useBranding } from "@/hooks/use-site";
+import { useMe } from "@/hooks/use-me";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -17,6 +19,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Sign in to the Majd International School attendance system." },
       { property: "og:title", content: "Sign in — Majd Attendance Compass" },
       { property: "og:description", content: "Sign in to the Majd International School attendance system." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
@@ -24,6 +28,9 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { data: me, error: accessError } = useMe();
+  const [accessDenied, setAccessDenied] = useState(false);
   const [mode, setMode] = useState<"in" | "up">("in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -43,14 +50,20 @@ function AuthPage() {
   }
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/dashboard" });
-    });
-    const { data } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (session) navigate({ to: "/dashboard" });
-    });
-    return () => data.subscription.unsubscribe();
-  }, [navigate]);
+    if (!me) return;
+    if (me.role) {
+      navigate({ to: "/dashboard", replace: true });
+      return;
+    }
+    setAccessDenied(true);
+    setConfirmationEmail(null);
+    setPassword("");
+    void (async () => {
+      await queryClient.cancelQueries();
+      queryClient.clear();
+      await supabase.auth.signOut();
+    })();
+  }, [me, navigate, queryClient]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -81,7 +94,7 @@ function AuthPage() {
           throw error;
         }
       }
-      navigate({ to: "/dashboard" });
+      await queryClient.invalidateQueries({ queryKey: ["me"] });
     } catch (err) {
       toast.error((err as Error).message);
     } finally {
@@ -111,7 +124,7 @@ function AuthPage() {
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
     if (result.error) { toast.error(result.error.message ?? "Google sign-in failed"); return; }
     if (result.redirected) return;
-    navigate({ to: "/dashboard" });
+    await queryClient.invalidateQueries({ queryKey: ["me"] });
   }
 
   return (
@@ -119,6 +132,15 @@ function AuthPage() {
       {tour && <Onboarding onDone={finishTour} />}
       <div className="w-full max-w-md rounded-xl border bg-card p-6 sm:p-8">
         <img src={logoUrl} alt={schoolName} className="mx-auto h-14 w-auto" />
+
+        {accessDenied && (
+          <p role="alert" className="mt-5 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            Access denied. Ask the school’s super admin to approve your exact email under Staff access, then sign in with that same email. This also applies to Google sign-in.
+          </p>
+        )}
+        {accessError && (
+          <p role="alert" className="mt-5 text-sm text-destructive">Could not verify staff approval. Please try again; access remains blocked.</p>
+        )}
 
         {confirmationEmail ? (
           <div className="pt-6 text-center">
@@ -151,6 +173,7 @@ function AuthPage() {
           <>
             <h1 className="mt-6 text-center text-2xl font-bold">{mode === "in" ? "Welcome back" : "Create your account"}</h1>
             <p className="mt-1 text-center text-sm text-muted-foreground">Majd Attendance Compass · staff only</p>
+            <p className="mt-3 text-center text-sm text-muted-foreground">Use the exact email approved by the school’s super admin, including for Google sign-in.</p>
 
             <button
               type="button"

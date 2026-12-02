@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Roles live in `user_roles`; the first signup becomes admin + super_admin. Other accounts get a role only from the `staff_access` email list (super-admin managed), applied by DB triggers once the email is confirmed; no role = no access. Data access is enforced by RLS helper functions, so pages query the browser client directly.
+- Roles live in `user_roles`; existing super admins retain access, while all other accounts require a confirmed current email and matching `staff_access` approval. Auth lifecycle triggers synchronize roles; restrictive RLS and leaderboard checks enforce approval even after revocation or email changes, so Google cannot bypass the staff list. New signups never bootstrap another super admin.
 - Attendance-rate math lives in `src/lib/attendance.ts` (tested) so reports and dashboards stay consistent.
 - Behaviour limits, deduction limits, week range and ranking live in `src/lib/behaviour.ts` (tested); leaderboards come from security-definer RPCs (`class_leaderboard`, `school_leaderboard`) that return marks minus `behaviour_deductions`, so totals stay consistent everywhere without broad table read access.
 - Weekly and monthly award routes share `StudentAwardsPage`; calendar-month bounds and school-day maximums live in the tested behaviour helpers and reuse the same date-bounded leaderboard RPCs to preserve access rules and deduction totals.

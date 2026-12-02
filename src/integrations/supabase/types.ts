@@ -26,6 +26,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           class_id?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           date: string
           id?: string
@@ -111,6 +113,7 @@ export type Database = {
           session: number | null
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           comment?: string | null
@@ -159,6 +162,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           date: string
           id?: string
@@ -194,6 +198,7 @@ export type Database = {
           name: string
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -215,6 +220,7 @@ export type Database = {
           relationship: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           guardian_id: string
@@ -256,6 +262,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_phone?: string | null
           consent?: boolean
@@ -290,6 +297,7 @@ export type Database = {
           start_time: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           end_time?: string | null
@@ -337,6 +345,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           channel: Database["public"]["Enums"]["notification_channel"]
@@ -411,6 +420,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_phone?: string | null
           consent?: boolean
@@ -454,6 +464,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -479,6 +490,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_phone?: string | null
@@ -518,6 +530,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -559,6 +572,7 @@ export type Database = {
           email: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -582,6 +596,7 @@ export type Database = {
           parent_email: string | null
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -614,6 +629,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -672,6 +688,7 @@ export type Database = {
           total: number
         }[]
       }
+      staff_has_access: { Args: { _user_id: string }; Returns: boolean }
       teaches_student: {
         Args: { _student_id: string; _user_id: string }
         Returns: boolean

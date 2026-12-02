@@ -10,7 +10,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/manage")({
-  head: () => ({ meta: [{ title: "Manage school — Majd Attendance Compass" }] }),
+  head: () => ({ meta: [
+    { title: "Manage school — Majd Attendance Compass" },
+    { name: "description", content: "Manage classes, students and approved staff emails for Majd International School." },
+    { property: "og:title", content: "Manage school — Majd Attendance Compass" },
+    { property: "og:description", content: "School administration and super-admin-managed staff email approval." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Manage,
 });
 
@@ -267,7 +274,7 @@ function UsersTab() {
   return (
     <div className="mt-4 space-y-4">
       <p className="text-sm text-muted-foreground">
-        Only emails on this list can use the website. Staff sign up with the same email; email sign-ups get access once they confirm their address.
+        Only the super admin and staff with an exact approved email can use the website. The same list applies to email sign-in and Continue with Google. Email sign-ups must confirm their address first; removing approval also blocks existing sessions.
         {!canEdit && " Only the super admin can change this list."}
       </p>
       {canEdit && (
