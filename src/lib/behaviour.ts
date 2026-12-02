@@ -78,9 +78,10 @@ export function rankLeaderboard<T extends { total: number; full_name: string }>(
   });
 }
 
-/** Student(s) of the week: everyone tied for first, only if they earned points. */
+/** One Student of the Week: highest net total wins. Ties are resolved by the existing alphabetical sort in rankLeaderboard. */
 export function studentsOfWeek<T extends { total: number; rank: number }>(ranked: T[]) {
-  return ranked.filter((r) => r.rank === 1 && r.total > 0);
+  const winner = ranked.find((r) => r.total > 0);
+  return winner ? [winner] : [];
 }
 
 /** Misbehaviour deductions: whole points, 1 to MAX_POINTS each, always with a reason. */
