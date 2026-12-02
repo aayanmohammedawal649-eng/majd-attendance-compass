@@ -12,13 +12,13 @@ describe("behaviour rules", () => {
     expect(maximumPointsForRange("2026-12-01", "2026-12-31")).toBe(2760);
     expect(maximumPointsForRange("2026-02-01", "2026-02-28")).toBe(2400);
   });
-  it("shares the monthly award among positive highest net totals", () => {
+  it("awards the monthly recognition to one highest net total", () => {
     const ranked = rankLeaderboard([
       { full_name: "Amina", total: netTotal(2000, 20) },
       { full_name: "Bilal", total: netTotal(1980, 0) },
       { full_name: "Zaid", total: netTotal(1990, 20) },
     ]);
-    expect(studentsOfWeek(ranked).map(r => r.full_name)).toEqual(["Amina", "Bilal"]);
+    expect(studentsOfWeek(ranked).map(r => r.full_name)).toEqual(["Amina"]);
   });
   it("allows a maximum of 20 points per session", () => {
     expect(parsePoints("20")).toBe(20);
@@ -40,7 +40,7 @@ describe("behaviour rules", () => {
       { full_name: "Zaid", total: 120 },
     ]);
     expect(ranked.map((r) => [r.full_name, r.rank])).toEqual([["Amina", 1], ["Zaid", 1], ["Bilal", 3]]);
-    expect(studentsOfWeek(ranked).map((r) => r.full_name)).toEqual(["Amina", "Zaid"]);
+    expect(studentsOfWeek(ranked).map((r) => r.full_name)).toEqual(["Amina"]);
   });
   it("has no student of the week when nobody has points", () => {
     expect(studentsOfWeek(rankLeaderboard([{ full_name: "A", total: 0 }]))).toEqual([]);
