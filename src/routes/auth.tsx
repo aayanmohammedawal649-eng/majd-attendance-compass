@@ -8,7 +8,6 @@ import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Onboarding, ONBOARDING_KEY } from "@/components/onboarding";
 import { useBranding } from "@/hooks/use-site";
 import { useMe } from "@/hooks/use-me";
 
@@ -38,16 +37,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
-  const [tour, setTour] = useState(false);
   const { logoUrl, schoolName } = useBranding();
-
-  useEffect(() => {
-    if (!localStorage.getItem(ONBOARDING_KEY)) setTour(true);
-  }, []);
-  function finishTour() {
-    localStorage.setItem(ONBOARDING_KEY, "1");
-    setTour(false);
-  }
 
   useEffect(() => {
     if (!me) return;
@@ -129,7 +119,6 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      {tour && <Onboarding onDone={finishTour} />}
       <div className="w-full max-w-md rounded-xl border bg-card p-6 sm:p-8">
         <img src={logoUrl} alt={schoolName} className="mx-auto h-14 w-auto" />
 
@@ -215,9 +204,6 @@ function AuthPage() {
             </p>
           </>
         )}
-        <p className="mt-3 text-center">
-          <button type="button" onClick={() => setTour(true)} className="text-xs text-muted-foreground underline-offset-4 hover:underline">Take the welcome tour</button>
-        </p>
       </div>
     </div>
   );

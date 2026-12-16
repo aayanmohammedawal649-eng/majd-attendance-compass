@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- [x] Remove the 3-step welcome tour from the sign-in page
 - [ ] Deploy to Vercel — Node 22 configured; waiting on Vercel account connection, environment values and auth redirects
 - [x] Enforce the super-admin-approved email list for email and Google sign-in, including revoked access
 - [ ] Professional certificate design: matching preview and A4 print layout for weekly and monthly awards
@@ -29,7 +30,7 @@
 - [ ] Email sending to parents — waiting on majdschool.net email setup
 - [ ] WhatsApp sending (Meta WhatsApp Business) — waiting on the school's Meta account details
 - [ ] User Access Management page: invite teachers by email, suspend/restore, pending invites, search, login history, audit log
-- [ ] Onboarding slides before sign-in (3–4 slides, skip, remember done)
+- [x] Onboarding slides before sign-in — removed at the school's request
 - [ ] Settings and Profile pages
 - [ ] Reports: PDF and CSV downloads, individual student + behaviour reports
 - [ ] Ghana defaults: DD/MM/YYYY dates, Africa/Accra time
@@ -40,7 +41,7 @@
 - [ ] Branding editor: school name + logo, changed by super admin without code
 - [x] Homepage teacher photo slideshow (auto + arrows + dots)
 - [ ] Super admin slideshow editor: upload/replace photo, title, description, reorder, delete, draft/publish/unpublish, preview
-- [x] Onboarding: 3 animated slides (Next/Back/Skip/Get started)
+- [x] Onboarding: 3 animated slides — removed; sign-in now opens straight to the form
 - [ ] Announcements: create/edit/publish/delete, target class or all, history
 - [ ] Teacher management: suspend/restore, assign classes
 - [ ] Student profiles: student ID, attendance + behaviour history
