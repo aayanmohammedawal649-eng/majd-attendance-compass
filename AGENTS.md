@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Parent message deletion uses `deleteHistoryMessage` to verify the exact deleted row; notifications RLS permits only super admins, preventing false success or broader history access.
 - Roles live in `user_roles`; existing super admins retain access, while all other accounts require a confirmed current email and matching `staff_access` approval. Auth lifecycle triggers synchronize roles; restrictive RLS and leaderboard checks enforce approval even after revocation or email changes, so Google cannot bypass the staff list. New signups never bootstrap another super admin.
 - Attendance-rate math lives in `src/lib/attendance.ts` (tested) so reports and dashboards stay consistent.
 - Behaviour limits, deduction limits, week range and ranking live in `src/lib/behaviour.ts` (tested); leaderboards come from security-definer RPCs (`class_leaderboard`, `school_leaderboard`) that return marks minus `behaviour_deductions`, so totals stay consistent everywhere without broad table read access.

@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- [ ] Fix super-admin parent-message deletion and verify confirmation, cancellation, and persistence.
 - [x] Remove the 3-step welcome tour from the sign-in page
 - [ ] Deploy to Vercel — Node 22 configured; waiting on Vercel account connection, environment values and auth redirects
 - [x] Enforce the super-admin-approved email list for email and Google sign-in, including revoked access

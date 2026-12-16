@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { formatDate, normalizePhone, SCHOOL_NAME } from "@/lib/contact";
+import { deleteHistoryMessage } from "@/lib/notification-history";
 import { MessageParentDialog, type MessageRequest } from "@/components/message-parent-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +15,14 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/parents")({
-  head: () => ({ meta: [{ title: "Parents — Majd Attendance Compass" }] }),
+  head: () => ({ meta: [
+    { title: "Parents — Majd Attendance Compass" },
+    { name: "description", content: "Manage parent contacts and review school message history." },
+    { property: "og:title", content: "Parents — Majd Attendance Compass" },
+    { property: "og:description", content: "Manage parent contacts and review school message history." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ParentsPage,
 });
 
@@ -280,12 +288,21 @@ function GuardianDialog({ editing, students, onClose }: { editing: Guardian | "n
 
 function History({ studentName, guardianName, isSuperAdmin }: { studentName: (id: string) => string; guardianName: (id: string) => string; isSuperAdmin: boolean }) {
   const qc = useQueryClient();
-  async function deleteMessage(id: string) {
-    if (!isSuperAdmin || !confirm("Permanently delete this message from history?")) return;
-    const { error } = await supabase.from("notifications").delete().eq("id", id);
-    if (error) { toast.error(`Could not delete message: ${error.message}`); return; }
-    toast.success("Message deleted from history.");
-    qc.invalidateQueries({ queryKey: ["notifications"] });
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  async function deleteMessage() {
+    if (!isSuperAdmin || !deleteId || deleting) return;
+    setDeleting(true);
+    try {
+      await deleteHistoryMessage(deleteId);
+      setDeleteId(null);
+      await qc.invalidateQueries({ queryKey: ["notifications"] });
+      toast.success("Message deleted from history.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "The message could not be deleted. Please try again.");
+    } finally {
+      setDeleting(false);
+    }
   }
   const { data: rows = [] } = useQuery({
     queryKey: ["notifications"],
@@ -306,10 +323,22 @@ function History({ studentName, guardianName, isSuperAdmin }: { studentName: (id
               <span className="text-xs text-muted-foreground">{formatDate(r.created_at)} · {statusLabel[r.status] ?? r.status}</span>
             </summary>
             <p className="mt-2 whitespace-pre-wrap rounded-lg bg-muted p-3 text-sm">{r.body}</p>
-            {isSuperAdmin && <div className="mt-2 flex justify-end"><Button size="sm" variant="destructive" onClick={() => deleteMessage(r.id)}>Delete message</Button></div>}
+            {isSuperAdmin && <div className="mt-2 flex justify-end"><Button size="sm" variant="destructive" onClick={() => setDeleteId(r.id)}>Delete message</Button></div>}
           </details>
         ))}
       </div>
+      <Dialog open={deleteId !== null} onOpenChange={(open) => { if (!open && !deleting) setDeleteId(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete parent message?</DialogTitle>
+            <DialogDescription>This permanently removes this message from the school's history. It does not unsend a WhatsApp message or email already received by the parent.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" disabled={deleting} onClick={() => setDeleteId(null)}>Cancel</Button>
+            <Button variant="destructive" disabled={deleting} onClick={deleteMessage}>{deleting ? "Deleting…" : "Confirm delete"}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
