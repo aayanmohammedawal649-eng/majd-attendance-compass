@@ -6,6 +6,7 @@ import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
 import { useBranding } from "@/hooks/use-site";
 import { BrandLoader } from "@/components/brand-loader";
+import { QuickStudentSearch } from "@/components/quick-student-search";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -156,8 +157,9 @@ function Layout() {
       )}
       <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="mb-4 flex justify-end md:hidden">
-            <Button variant="outline" size="sm" onClick={signOut}>
+          <div className="mb-6 flex items-center justify-between gap-3">
+            <QuickStudentSearch />
+            <Button variant="outline" size="sm" className="md:hidden" onClick={signOut}>
               Sign out
             </Button>
           </div>

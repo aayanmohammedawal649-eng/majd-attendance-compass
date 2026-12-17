@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- [x] Quick student search: find accessible students by name and open their class attendance or behaviour page; desktop, mobile, keyboard, empty results, and retry verified.
 - [ ] Fix super-admin parent-message deletion and verify confirmation, cancellation, and persistence.
 - [x] Remove the 3-step welcome tour from the sign-in page
 - [ ] Deploy to Vercel — Node 22 configured; waiting on Vercel account connection, environment values and auth redirects
