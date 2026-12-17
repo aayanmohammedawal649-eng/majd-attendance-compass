@@ -55,11 +55,57 @@ function Manage() {
           <TabsTrigger value="classes">Classes</TabsTrigger>
           <TabsTrigger value="students">Students</TabsTrigger>
           <TabsTrigger value="users">Staff access</TabsTrigger>
+          {me?.isSuperAdmin && <TabsTrigger value="audit">Activity log</TabsTrigger>}
         </TabsList>
         <TabsContent value="classes"><ClassesTab /></TabsContent>
         <TabsContent value="students"><StudentsTab /></TabsContent>
         <TabsContent value="users"><UsersTab /></TabsContent>
+        {me?.isSuperAdmin && <TabsContent value="audit"><AuditLogTab /></TabsContent>}
       </Tabs>
+    </div>
+  );
+}
+
+
+function AuditLogTab() {
+  const { data: rows = [], isLoading, error } = useQuery({
+    queryKey: ["activity-audit-logs"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("activity_audit_logs")
+        .select("id,actor_id,action,table_name,record_id,changed_columns,occurred_at")
+        .order("occurred_at", { ascending: false }).limit(100);
+      if (error) throw error;
+      const actorIds = [...new Set((data ?? []).map((r) => r.actor_id).filter((id): id is string => !!id))];
+      const profileById = new Map<string, string>();
+      if (actorIds.length) {
+        const { data: profiles } = await supabase.from("profiles").select("id,full_name,email").in("id", actorIds);
+        for (const profile of profiles ?? []) profileById.set(profile.id, profile.full_name || profile.email);
+      }
+      return (data ?? []).map((r) => ({ ...r, actorLabel: r.actor_id ? profileById.get(r.actor_id) : undefined }));
+    },
+  });
+
+  return (
+    <div className="mt-4 space-y-4">
+      <div>
+        <h2 className="text-lg font-semibold">Recent activity</h2>
+        <p className="text-sm text-muted-foreground">Latest 100 changes across school records. This log stores action metadata and changed field names, not private field values.</p>
+      </div>
+      {isLoading && <p className="text-sm text-muted-foreground">Loading activity…</p>}
+      {error && <p role="alert" className="text-sm text-destructive">Could not load the audit log: {(error as Error).message}</p>}
+      {!isLoading && rows.length === 0 && <p className="rounded-xl border bg-card p-5 text-sm text-muted-foreground">No activity has been recorded yet.</p>}
+      <div className="space-y-2">
+        {rows.map((row) => (
+          <article key={row.id} className="rounded-lg border bg-card p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-medium"><span className="capitalize">{row.action.toLowerCase()}</span> · {row.table_name.replaceAll("_", " ")}</p>
+              <time className="text-xs text-muted-foreground">{new Date(row.occurred_at).toLocaleString()}</time>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{row.actorLabel || "System / unavailable actor"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Record: {row.record_id ?? "—"} · Fields: {row.changed_columns.join(", ") || "record created/deleted"}</p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

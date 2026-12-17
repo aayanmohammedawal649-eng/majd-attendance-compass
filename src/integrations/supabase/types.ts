@@ -10,10 +10,41 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.2"
   }
   public: {
     Tables: {
+      activity_audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          changed_columns: string[]
+          id: number
+          occurred_at: string
+          record_id: string | null
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          changed_columns?: string[]
+          id?: never
+          occurred_at?: string
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          changed_columns?: string[]
+          id?: never
+          occurred_at?: string
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
       announcements: {
         Row: {
           body: string
@@ -486,9 +517,12 @@ export type Database = {
           id: boolean
           logo_path: string | null
           school_name: string
+          session_idle_minutes: number
           tagline: string | null
           updated_at: string
           updated_by: string | null
+          welcome_tour_enabled: boolean
+          welcome_tour_version: number
         }
         ComputedFields: never
         Insert: {
@@ -497,9 +531,12 @@ export type Database = {
           id?: boolean
           logo_path?: string | null
           school_name?: string
+          session_idle_minutes?: number
           tagline?: string | null
           updated_at?: string
           updated_by?: string | null
+          welcome_tour_enabled?: boolean
+          welcome_tour_version?: number
         }
         Update: {
           contact_email?: string | null
@@ -507,9 +544,12 @@ export type Database = {
           id?: boolean
           logo_path?: string | null
           school_name?: string
+          session_idle_minutes?: number
           tagline?: string | null
           updated_at?: string
           updated_by?: string | null
+          welcome_tour_enabled?: boolean
+          welcome_tour_version?: number
         }
         Relationships: []
       }

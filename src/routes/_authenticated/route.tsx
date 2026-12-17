@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { Button } from "@/components/ui/button";
@@ -25,11 +25,36 @@ function Layout() {
   const role = me?.role;
   const { logoUrl, schoolName } = useBranding();
   const [showSessionWarning, setShowSessionWarning] = useState(false);
+  const [showWelcomeTour, setShowWelcomeTour] = useState(false);
+  const { data: experienceSettings } = useQuery({
+    queryKey: ["school-experience-settings"],
+    enabled: !!me?.role,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("school_settings")
+        .select("welcome_tour_enabled,welcome_tour_version,session_idle_minutes")
+        .eq("id", true).single();
+      if (error) throw error;
+      return data;
+    },
+  });
+  const idleMinutes = experienceSettings?.session_idle_minutes ?? 15;
+
+  useEffect(() => {
+    if (!me?.role || !experienceSettings?.welcome_tour_enabled) return;
+    const key = "majd-welcome-tour-v" + experienceSettings.welcome_tour_version;
+    if (localStorage.getItem(key) !== "completed") setShowWelcomeTour(true);
+  }, [me?.role, experienceSettings?.welcome_tour_enabled, experienceSettings?.welcome_tour_version]);
+
+  useEffect(() => {
+    const show = () => setShowWelcomeTour(true);
+    window.addEventListener("majd:show-welcome-tour", show);
+    return () => window.removeEventListener("majd:show-welcome-tour", show);
+  }, []);
 
   // Automatically end an unattended staff session after 15 minutes.
   useEffect(() => {
-    const WARNING_AFTER_MS = 14 * 60 * 1000;
-    const IDLE_LIMIT_MS = 15 * 60 * 1000;
+    const IDLE_LIMIT_MS = idleMinutes * 60 * 1000;
+    const WARNING_AFTER_MS = Math.max(1, idleMinutes - 1) * 60 * 1000;
     let warningTimeout: ReturnType<typeof setTimeout>;
     let logoutTimeout: ReturnType<typeof setTimeout>;
 
@@ -59,7 +84,7 @@ function Layout() {
       clearTimeout(logoutTimeout);
       activityEvents.forEach((event) => window.removeEventListener(event, resetIdleTimer));
     };
-  }, [qc, navigate]);
+  }, [qc, navigate, idleMinutes]);
 
   const links = [
     { to: "/dashboard" as const, label: "Dashboard", show: true },
@@ -135,6 +160,28 @@ function Layout() {
           </Button>
         </div>
       </aside>
+      {showWelcomeTour && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4" role="presentation">
+          <section role="dialog" aria-modal="true" aria-labelledby="welcome-tour-title" className="w-full max-w-lg rounded-2xl border bg-card p-7 shadow-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Majd International School</p>
+            <h2 id="welcome-tour-title" className="mt-2 text-2xl font-bold">Welcome to Majd Teachers Web</h2>
+            <p className="mt-2 text-sm text-muted-foreground">A quick guide to the main areas of your school workspace.</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li><strong>Dashboard</strong> — check today's attendance and your classes.</li>
+              <li><strong>Attendance & behaviour</strong> — record daily attendance and behaviour marks.</li>
+              <li><strong>Student awards</strong> — view weekly and monthly recognition.</li>
+              <li><strong>Parent communication</strong> — manage guardian details and prepare messages.</li>
+              <li><strong>Manage school</strong> — available to authorised admins for classes, students and staff approval.</li>
+            </ul>
+            <div className="mt-6 flex justify-end">
+              <Button onClick={() => {
+                if (experienceSettings) localStorage.setItem("majd-welcome-tour-v" + experienceSettings.welcome_tour_version, "completed");
+                setShowWelcomeTour(false);
+              }}>Start using Majd</Button>
+            </div>
+          </section>
+        </div>
+      )}
       {showSessionWarning && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation">
           <section
@@ -146,7 +193,7 @@ function Layout() {
           >
             <h2 id="session-warning-title" className="text-lg font-semibold">Are you still there?</h2>
             <p id="session-warning-description" className="mt-2 text-sm text-muted-foreground">
-              You have been inactive for 14 minutes. For security, you will be signed out in 1 minute unless you continue your session.
+              You have been inactive for {Math.max(1, idleMinutes - 1)} minutes. For security, you will be signed out after {idleMinutes} minutes unless you continue your session.
             </p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <Button variant="outline" onClick={signOut}>Sign out now</Button>

@@ -60,16 +60,85 @@ function SitePage() {
           <TabsTrigger value="slides">Homepage slideshow</TabsTrigger>
           <TabsTrigger value="branding">Logo & school details</TabsTrigger>
           <TabsTrigger value="email">Email delivery</TabsTrigger>
+          <TabsTrigger value="experience">Experience & security</TabsTrigger>
         </TabsList>
         <TabsContent value="slides"><SlidesEditor /></TabsContent>
         <TabsContent value="branding"><BrandingEditor /></TabsContent>
         <TabsContent value="email"><EmailDeliverySettings /></TabsContent>
+        <TabsContent value="experience"><ExperienceSettings /></TabsContent>
       </Tabs>
     </div>
   );
 }
 
+
+function ExperienceSettings() {
+  const qc = useQueryClient();
+  const { data: settings } = useQuery({
+    queryKey: ["school-experience-settings"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("school_settings")
+        .select("welcome_tour_enabled,welcome_tour_version,session_idle_minutes")
+        .eq("id", true).single();
+      if (error) throw error;
+      return data;
+    },
+  });
+  const [tourEnabled, setTourEnabled] = useState(true);
+  const [idleMinutes, setIdleMinutes] = useState(15);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (settings) {
+      setTourEnabled(settings.welcome_tour_enabled);
+      setIdleMinutes(settings.session_idle_minutes);
+    }
+  }, [settings]);
+
+  async function save() {
+    setBusy(true);
+    const wasEnabled = settings?.welcome_tour_enabled ?? true;
+    const nextVersion = (settings?.welcome_tour_version ?? 1) + (!wasEnabled && tourEnabled ? 1 : 0);
+    const { error } = await supabase.from("school_settings").update({
+      welcome_tour_enabled: tourEnabled,
+      welcome_tour_version: nextVersion,
+      session_idle_minutes: idleMinutes,
+      updated_at: new Date().toISOString(),
+    }).eq("id", true);
+    setBusy(false);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Experience and security settings saved.");
+    await qc.invalidateQueries({ queryKey: ["school-experience-settings"] });
+  }
+
+  return (
+    <div className="mt-6 max-w-3xl space-y-5">
+      <section className="rounded-xl border bg-card p-6">
+        <h2 className="text-lg font-semibold">Welcome Tour</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Choose whether staff see the guided introduction. Turning it back on creates a fresh tour for the next sign-in.</p>
+        <label className="mt-5 flex items-center justify-between gap-4">
+          <span className="text-sm font-medium">Enable welcome tour</span>
+          <input aria-label="Enable welcome tour" type="checkbox" checked={tourEnabled} onChange={(e) => setTourEnabled(e.target.checked)} className="h-5 w-5 accent-primary" />
+        </label>
+        <Button type="button" variant="outline" className="mt-4" onClick={() => window.dispatchEvent(new Event("majd:show-welcome-tour"))}>Preview tour now</Button>
+      </section>
+      <section className="rounded-xl border bg-card p-6">
+        <h2 className="text-lg font-semibold">Automatic session timeout</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Staff are warned one minute before an inactive session ends. Choose an idle limit between 5 and 120 minutes.</p>
+        <div className="mt-4 flex items-center gap-3">
+          <label htmlFor="idle-timeout" className="text-sm font-medium">Idle timeout</label>
+          <select id="idle-timeout" value={idleMinutes} onChange={(e) => setIdleMinutes(Number(e.target.value))} className="h-10 rounded-md border bg-background px-3 text-sm">
+            {[5,10,15,20,30,45,60,90,120].map((n) => <option key={n} value={n}>{n} minutes</option>)}
+          </select>
+        </div>
+      </section>
+      <Button onClick={save} disabled={busy}>{busy ? "Saving…" : "Save settings"}</Button>
+    </div>
+  );
+}
+
 /* ---------------- Email delivery ---------------- */
+
 
 function EmailDeliverySettings() {
   return (
