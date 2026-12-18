@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- [x] Remove decorative icons and emojis throughout the website; text controls, key staff pages, and mobile dialog verified. School logo and required Google branding retained.
 - [x] Remove trophy decorations from the front page while keeping the award information; desktop and mobile verified.
 - [x] Quick student search: find accessible students by name and open their class attendance or behaviour page; desktop, mobile, keyboard, empty results, and retry verified.
 - [ ] Fix super-admin parent-message deletion and verify confirmation, cancellation, and persistence.

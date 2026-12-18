@@ -32,7 +32,7 @@ export function QuickStudentSearch() {
   return (
     <>
       <Button variant="outline" onClick={() => changeOpen(true)} aria-keyshortcuts="Control+k Meta+k">
-        Find student <span className="ml-3 hidden text-xs text-muted-foreground sm:inline" aria-hidden="true">Ctrl / ⌘ K</span>
+        Find student <span className="ml-3 hidden text-xs text-muted-foreground sm:inline" aria-hidden="true">Ctrl / Cmd K</span>
       </Button>
       <Dialog open={open} onOpenChange={changeOpen}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-xl">

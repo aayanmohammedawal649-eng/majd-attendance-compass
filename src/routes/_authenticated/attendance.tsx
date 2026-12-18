@@ -133,7 +133,7 @@ function AttendancePage() {
                 className={`rounded-xl border px-3 py-2 text-left transition ${n === s ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
               >
                 <p className="truncate text-sm font-semibold">{lessonName(n, lessons)}</p>
-                <p className="text-xs opacity-80">{lessonTime(n, lessons) || `Lesson ${n}`}{doneSessions.has(n) ? " · ✓" : ""}</p>
+                <p className="text-xs opacity-80">{lessonTime(n, lessons) || `Lesson ${n}`}{doneSessions.has(n) ? " · Saved" : ""}</p>
               </button>
             ))}
           </div>

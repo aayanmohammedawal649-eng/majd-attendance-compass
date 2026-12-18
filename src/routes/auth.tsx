@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Mail, RefreshCw, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -133,9 +132,6 @@ function AuthPage() {
 
         {confirmationEmail ? (
           <div className="pt-6 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Mail className="h-7 w-7" aria-hidden="true" />
-            </div>
             <h1 className="mt-5 text-2xl font-bold">Check your email</h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               We sent a confirmation link to <span className="font-semibold text-foreground">{confirmationEmail}</span>.
@@ -145,7 +141,6 @@ function AuthPage() {
               If you don't see it, check your spam or junk folder.
             </p>
             <Button type="button" className="mt-6 w-full" onClick={resendConfirmation} disabled={resending}>
-              <RefreshCw className={`mr-2 h-4 w-4 ${resending ? "animate-spin" : ""}`} />
               {resending ? "Sending..." : "Resend confirmation email"}
             </Button>
             <Button
@@ -154,7 +149,6 @@ function AuthPage() {
               className="mt-2 w-full"
               onClick={() => { setConfirmationEmail(null); setMode("in"); setPassword(""); }}
             >
-              <ArrowLeft className="mr-2 h-4 w-4" />
               Back to sign in
             </Button>
           </div>

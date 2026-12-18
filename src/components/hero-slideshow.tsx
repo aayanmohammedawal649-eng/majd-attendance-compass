@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export interface Slide { id: string; title: string; description: string; imageUrl: string | null }
 
-/** Auto-advancing photo slideshow with arrows and dots. */
+/** Auto-advancing photo slideshow with text controls. */
 export function HeroSlideshow({ slides, interval = 6000, className, children }: { slides: Slide[]; interval?: number; className?: string; children?: React.ReactNode }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -64,8 +64,10 @@ export function HeroSlideshow({ slides, interval = 6000, className, children }: 
                   onClick={() => setI(k)}
                   aria-label={`Go to slide ${k + 1}`}
                   aria-current={k === at}
-                  className={cn("h-1.5 rounded-full bg-primary-foreground transition-all", k === at ? "w-8 opacity-100" : "w-3 opacity-50 hover:opacity-80")}
-                />
+                  className={cn("rounded-md border border-primary-foreground/40 px-2 py-1 text-xs", k === at ? "bg-primary-foreground text-primary" : "text-primary-foreground hover:bg-primary-foreground/15")}
+                >
+                  {k + 1}
+                </button>
               ))}
             </div>
           </div>
