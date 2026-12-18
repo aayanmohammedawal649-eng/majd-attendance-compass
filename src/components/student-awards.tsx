@@ -133,22 +133,24 @@ function printStudentCertificate(
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Student Achievement Certificate — ${student}</title>
 <style>
-  @page { size: A4 landscape; margin: 12mm; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #f4f1e9; color: #182b38; font-family: Georgia, "Times New Roman", serif; }
-  .sheet { min-height: 186mm; border: 8px double #b08a45; outline: 1px solid #b08a45; outline-offset: -17px; background: #fffefa; padding: 17mm 22mm; text-align: center; position: relative; }
-  .topline { color: #9a763b; font: 600 10px Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
-  img { width: 86px; height: 72px; object-fit: contain; margin: 0 auto 8px; }
-  h1 { margin: 8px 0 4px; color: #17384a; font-size: 34px; letter-spacing: .08em; text-transform: uppercase; }
-  .subtitle { color: #9a763b; font: 600 12px Arial, sans-serif; letter-spacing: .24em; text-transform: uppercase; }
-  .intro { margin: 19px 0 8px; font-size: 17px; }
-  .student { margin: 8px auto; color: #17384a; font-size: 38px; font-weight: bold; border-bottom: 1px solid #c8ad78; padding: 0 12px 8px; max-width: 80%; }
-  .statement { margin: 12px auto; max-width: 680px; font-size: 17px; line-height: 1.6; }
-  .points { display: inline-block; margin: 4px auto 0; padding: 8px 22px; border: 1px solid #d7c39b; color: #725626; font: 700 13px Arial, sans-serif; letter-spacing: .08em; }
-  .meta { margin-top: 9px; color: #5c6970; font: 12px Arial, sans-serif; }
-  .footer { display: flex; justify-content: space-between; gap: 50px; margin: 27px 24px 0; font: 12px Arial, sans-serif; }
-  .sign { width: 220px; border-top: 1px solid #8c969a; padding-top: 8px; }
-  @media print { body { background: white; } .sheet { break-inside: avoid; } }
+  @page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#20382f;font-family:Georgia,"Times New Roman",serif}
+  .sheet{min-height:194mm;position:relative;overflow:hidden;border:3px solid #174536;outline:2px solid #c7a45f;outline-offset:-8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.98),rgba(250,247,237,.96) 68%,#f2ead8 100%);padding:10mm 22mm;text-align:center}
+  .sheet:before{content:"";position:absolute;inset:7mm;border:1px solid #c7a45f;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(199,164,95,.035) 13px 14px);pointer-events:none}
+  .sheet:after{content:"MAJD";position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-18deg);font:700 110px Georgia,serif;letter-spacing:.12em;color:rgba(23,69,54,.035);pointer-events:none}
+  .topline{position:relative;z-index:1;color:#98733b;font:700 8px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+  img{position:relative;z-index:1;width:62px;height:46px;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
+  .subtitle{position:relative;z-index:1;color:#98733b;font:700 9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+  h1{position:relative;z-index:1;margin:6px 0 5px;color:#174536;font-size:34px;letter-spacing:.055em;text-transform:uppercase}
+  .intro{position:relative;z-index:1;margin:12px 0 4px;color:#69746a;font-size:14px;font-style:italic}
+  .student{position:relative;z-index:1;margin:5px auto;color:#173f32;font-size:36px;font-weight:bold;border-bottom:2px solid #b18a45;padding:2px 24px 7px;max-width:80%}
+  .statement{position:relative;z-index:1;margin:10px auto;max-width:650px;color:#46564c;font-size:14px;line-height:1.5}
+  .meta{position:relative;z-index:1;margin-top:7px;color:#748076;font:9px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+  .footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:40px;margin:22px 42px 0;color:#344b40;font:9px Arial,sans-serif}
+  .sign{width:205px;border-top:1px solid #a98548;padding-top:6px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+  .seal{position:absolute;right:18mm;bottom:13mm;width:29mm;height:29mm;border:3px double #b18a45;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#98733b;font:700 7px Arial,sans-serif;letter-spacing:.14em;text-align:center;transform:rotate(-12deg);background:radial-gradient(circle,#fffdf7 45%,#efe4ca 100%);box-shadow:0 2px 8px rgba(64,48,20,.12);z-index:3}
+  .number{position:absolute;left:18mm;bottom:17mm;color:#8b8067;font:8px Arial,sans-serif;letter-spacing:.15em;z-index:2}
+  @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -163,7 +165,7 @@ function printStudentCertificate(
   <p class="statement">In recognition of outstanding effort, positive behaviour and a valuable contribution to the school community.</p>
   <p class="statement">This student has been recognised for demonstrating commitment to learning, positive behaviour, respect for others and a thoughtful contribution to our school community throughout the ${details.period}.</p>
   <p class="meta">Recognition period: ${week}${className ? ` &nbsp; • &nbsp; Class: ${className}` : ""}</p>
-  <div class="footer">
+  <div class="number">CERTIFICATE MJD-${"${"}winner.student_id.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase().padStart(6, "0")}</div>\n  <div class="seal">MAJD<br>HONOURS</div>\n  <div class="footer">
     <div class="sign">Class Teacher</div>
     <div class="sign">Head of School</div>
   </div>
