@@ -51,19 +51,29 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
     const cls = className ? " • " + esc(className) : "";
     const issued = new Date().toLocaleDateString();
     w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(awardTitle)} — ${esc(winner.full_name)}</title><style>
-      @page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#20382f;font-family:Georgia,'Times New Roman',serif}
-      .sheet{height:190mm;position:relative;overflow:hidden;border:2px solid #b18a45;outline:8px double #174536;outline-offset:-13px;background:linear-gradient(135deg,#fffef9 0%,#f8f5e9 48%,#fffdf7 100%);padding:13mm 22mm;text-align:center}
-      .sheet:before{content:"";position:absolute;inset:10mm;border:1px solid #d8c69c;pointer-events:none}
-      .sheet:after{content:"";position:absolute;width:180mm;height:180mm;border:1px solid rgba(177,138,69,.10);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
-      .corner{position:absolute;width:34mm;height:34mm;border-color:#b18a45;border-style:solid;opacity:.85}.tl{top:5mm;left:5mm;border-width:2px 0 0 2px}.tr{top:5mm;right:5mm;border-width:2px 2px 0 0}.bl{bottom:5mm;left:5mm;border-width:0 0 2px 2px}.br{bottom:5mm;right:5mm;border-width:0 2px 2px 0}
-      .topline{font:700 9px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#9a7438;margin:0 0 5px}.logo{width:68px;height:52px;object-fit:contain;margin:0 auto 4px}.school{font:700 10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#174536}
-      .rule{width:76px;height:2px;background:#b18a45;margin:10px auto 11px}.eyebrow{font:700 9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#9a7438}
-      h1{font-size:32px;line-height:1.08;letter-spacing:.045em;text-transform:uppercase;color:#174536;margin:8px 0 7px}.award{font:700 11px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#a17a3d;margin:0 0 12px}
-      .present{font:italic 15px Georgia,serif;color:#5b655c;margin:0 0 6px}.student{font-size:35px;font-weight:bold;color:#183e32;display:inline-block;min-width:55%;padding:4px 18px 9px;border-bottom:1px solid #b18a45;letter-spacing:.02em}
-      .reason{font-size:14px;line-height:1.55;max-width:650px;margin:15px auto 10px;color:#45554b}.meta{font:10px Arial,sans-serif;letter-spacing:.04em;color:#66746a;margin-top:9px}
-      .footer{display:flex;justify-content:space-between;gap:40px;margin:23px 25px 0;font:10px Arial,sans-serif;color:#344b40}.sign{width:205px;border-top:1px solid #9a7438;padding-top:7px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-      .seal{position:absolute;right:17mm;bottom:16mm;width:27mm;height:27mm;border:2px solid #b18a45;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#9a7438;font:700 7px Arial,sans-serif;letter-spacing:.12em;text-align:center;transform:rotate(-12deg);background:rgba(255,253,247,.82)}
-      .number{position:absolute;left:17mm;bottom:18mm;font:8px Arial,sans-serif;letter-spacing:.12em;color:#8b8067}.portrait{position:absolute;object-fit:cover;border:3px solid #b18a45;box-shadow:0 2px 8px #183e3230;z-index:2}
+      @page{size:A4 landscape;margin:8mm}
+      *{box-sizing:border-box}
+      body{margin:0;background:#fff;color:#20382f;font-family:Georgia,'Times New Roman',serif}
+      .sheet{height:194mm;position:relative;overflow:hidden;border:3px solid #174536;outline:2px solid #c7a45f;outline-offset:-8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.98),rgba(250,247,237,.96) 68%,#f2ead8 100%);padding:10mm 22mm;text-align:center}
+      .sheet:before{content:"";position:absolute;inset:7mm;border:1px solid #c7a45f;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(199,164,95,.035) 13px 14px)}
+      .sheet:after{content:"MAJD";position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-18deg);font:700 110px Georgia,serif;letter-spacing:.12em;color:rgba(23,69,54,.035);pointer-events:none}
+      .corner{position:absolute;width:37mm;height:37mm;border-color:#b18a45;border-style:double;border-width:3px;opacity:.95;z-index:1}.tl{top:4mm;left:4mm;border-right:0;border-bottom:0}.tr{top:4mm;right:4mm;border-left:0;border-bottom:0}.bl{bottom:4mm;left:4mm;border-right:0;border-top:0}.br{bottom:4mm;right:4mm;border-left:0;border-top:0}
+      .topline{position:relative;z-index:1;font:700 8px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#98733b;margin:0 0 2px}
+      .logo{position:relative;z-index:1;width:62px;height:46px;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
+      .school{position:relative;z-index:1;font:700 9px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#174536}
+      .rule{position:relative;z-index:1;width:110px;height:2px;background:linear-gradient(90deg,transparent,#b18a45,transparent);margin:7px auto 8px}
+      .eyebrow{position:relative;z-index:1;font:700 8px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#98733b}
+      h1{position:relative;z-index:1;font-size:34px;line-height:1.05;letter-spacing:.055em;text-transform:uppercase;color:#174536;margin:6px 0 5px;text-shadow:0 1px #fff}
+      .award{position:relative;z-index:1;display:inline-block;border-top:1px solid #c7a45f;border-bottom:1px solid #c7a45f;padding:5px 24px;font:700 9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#98733b;margin:0 0 8px}
+      .present{position:relative;z-index:1;font:italic 14px Georgia,serif;color:#69746a;margin:0 0 4px}
+      .student{position:relative;z-index:1;font-size:36px;font-weight:bold;color:#173f32;display:inline-block;min-width:55%;padding:2px 24px 7px;border-bottom:2px solid #b18a45;letter-spacing:.025em}
+      .reason{position:relative;z-index:1;font-size:13px;line-height:1.5;max-width:650px;margin:10px auto 7px;color:#46564c}
+      .meta{position:relative;z-index:1;font:9px Arial,sans-serif;letter-spacing:.09em;color:#748076;margin-top:6px;text-transform:uppercase}
+      .footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:40px;margin:18px 42px 0;font:9px Arial,sans-serif;color:#344b40}
+      .sign{width:205px;border-top:1px solid #a98548;padding-top:6px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+      .seal{position:absolute;right:18mm;bottom:13mm;width:29mm;height:29mm;border:3px double #b18a45;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#98733b;font:700 7px Arial,sans-serif;letter-spacing:.14em;text-align:center;transform:rotate(-12deg);background:radial-gradient(circle,#fffdf7 45%,#efe4ca 100%);box-shadow:0 2px 8px rgba(64,48,20,.12);z-index:3}
+      .number{position:absolute;left:18mm;bottom:17mm;font:8px Arial,sans-serif;letter-spacing:.15em;color:#8b8067;z-index:2}
+      .portrait{position:absolute;object-fit:cover;border:4px double #b18a45;box-shadow:0 4px 14px rgba(23,63,50,.2);z-index:4}
       @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     </style></head><body><main class="sheet"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div class="topline">A tradition of excellence</div><img class="logo" src="${esc(logoUrl)}"><div class="school">${esc(schoolName)}</div><div class="rule"></div>
@@ -82,22 +92,22 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
       <DialogHeader><DialogTitle>Certificate studio — {winner.full_name}</DialogTitle><DialogDescription>Prepare a print-ready school award. Upload and position the student photo, then personalise the recognition message.</DialogDescription></DialogHeader>
       <div className="grid gap-5 xl:grid-cols-[1fr_270px]">
         <div>
-          <div ref={stage} onPointerMove={move} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} className="relative mx-auto aspect-[1.414/1] w-full max-w-[820px] touch-none overflow-hidden border-2 border-[#b18a45] bg-[linear-gradient(135deg,#fffef9_0%,#f8f5e9_48%,#fffdf7_100%)] p-5 text-center text-[#20382f] shadow-xl outline outline-4 outline-offset-[-9px] outline-[#174536]">
-            <div className="pointer-events-none absolute inset-3 border border-[#d8c69c]" />
+          <div ref={stage} onPointerMove={move} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} className="relative mx-auto aspect-[1.414/1] w-full max-w-[820px] touch-none overflow-hidden border-[3px] border-[#174536] bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,.98),rgba(250,247,237,.96)_68%,#f2ead8_100%)] p-5 text-center text-[#20382f] shadow-2xl outline outline-2 outline-offset-[-8px] outline-[#c7a45f]">
+            <div className="pointer-events-none absolute inset-3 border border-[#c7a45f] bg-[repeating-linear-gradient(135deg,transparent_0_13px,rgba(199,164,95,.035)_13px_14px)]" /><div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-18deg] font-serif text-[100px] font-bold tracking-widest text-[#174536]/[0.035]">MAJD</div>
             <div className="text-[8px] font-bold uppercase tracking-[0.34em] text-[#9a7438]">A tradition of excellence</div>
-            <img src={logoUrl} alt="School logo" className="mx-auto mt-1 h-11 max-w-16 object-contain" />
+            <img src={logoUrl} alt="School logo" className="relative z-[1] mx-auto mt-1 h-11 max-w-16 object-contain drop-shadow-sm" />
             <div className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#174536]">{schoolName}</div>
             <div className="mx-auto my-2 h-[2px] w-16 bg-[#b18a45]" />
             <div className="text-[8px] font-bold uppercase tracking-[0.25em] text-[#9a7438]">Honouring outstanding achievement</div>
-            <h2 className="mt-2 font-serif text-2xl font-bold uppercase tracking-wider text-[#174536]">Certificate of Achievement</h2>
-            <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a17a3d]">{awardTitle}</div>
+            <h2 className="relative z-[1] mt-2 font-serif text-2xl font-bold uppercase tracking-widest text-[#174536]">Certificate of Achievement</h2>
+            <div className="relative z-[1] mx-auto mt-1 inline-block border-y border-[#c7a45f] px-6 py-1 text-[9px] font-bold uppercase tracking-[0.25em] text-[#98733b]">{awardTitle}</div>
             <p className="mt-3 font-serif text-xs italic text-[#5b655c]">This distinction is proudly presented to</p>
-            <div className="mx-auto mt-1 max-w-[76%] border-b border-[#b18a45] px-3 pb-2 font-serif text-2xl font-bold text-[#183e32]">{winner.full_name}</div>
-            <p className="mx-auto mt-3 max-w-[72%] whitespace-pre-wrap font-serif text-xs leading-relaxed text-[#45554b]">{layout.reason}</p>
+            <div className="relative z-[1] mx-auto mt-1 max-w-[76%] border-b-2 border-[#b18a45] px-3 pb-2 font-serif text-2xl font-bold tracking-wide text-[#173f32]">{winner.full_name}</div>
+            <p className="relative z-[1] mx-auto mt-3 max-w-[72%] whitespace-pre-wrap font-serif text-xs leading-relaxed text-[#46564c]">{layout.reason}</p>
             <div className="mt-2 text-[8px] text-[#66746a]">{start} – {end}{className ? " • " + className : ""}</div>
             <div className="absolute bottom-5 left-8 right-8 flex justify-between text-[8px] font-semibold uppercase tracking-wider text-[#344b40]"><span className="border-t border-[#9a7438] px-5 pt-1">Class Teacher</span><span className="border-t border-[#9a7438] px-5 pt-1">Head of School</span></div>
             <div className="absolute bottom-2 left-4 text-[7px] tracking-widest text-[#8b8067]">CERTIFICATE {certificateNo}</div>
-            <div className="absolute bottom-4 right-5 flex h-12 w-12 rotate-[-12deg] items-center justify-center rounded-full border-2 border-[#b18a45] bg-[#fffdf7]/80 text-[6px] font-bold tracking-widest text-[#9a7438]">MAJD<br/>HONOURS</div>
+            <div className="absolute bottom-4 right-5 z-20 flex h-14 w-14 rotate-[-12deg] items-center justify-center rounded-full border-[3px] border-double border-[#b18a45] bg-[radial-gradient(circle,#fffdf7_45%,#efe4ca_100%)] text-[6px] font-bold tracking-widest text-[#98733b] shadow-md">MAJD<br/>HONOURS</div>
             {photo && <img src={photo} alt="Student photo; drag to move" onPointerDown={e => { e.preventDefault(); setDrag(true); e.currentTarget.parentElement?.setPointerCapture(e.pointerId); }} style={{ left: layout.x + "%", top: layout.y + "%", width: layout.size/7.8 + "%", height: layout.size/7.8 + "%", borderRadius: layout.shape === "circle" ? "50%" : "8px" }} className="absolute z-10 cursor-move touch-none border-[3px] border-[#b18a45] object-cover shadow-lg" />}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Live A4 landscape preview. Drag the photo to reposition it.</p>
