@@ -2,23 +2,28 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-type Props = { winner: { student_id: string; full_name: string }; start: string; end: string; schoolName: string; logoUrl: string; className?: string; period?: "week" | "month" };
+type Props = { winner: { student_id: string; full_name: string; gender?: string }; start: string; end: string; schoolName: string; logoUrl: string; className?: string; period?: "week" | "month" };
 type Layout = { x: number; y: number; size: number; shape: "circle" | "square"; reason: string };
 const recognitionMessages = [
-  "For showing excellent commitment to learning, treating others with respect and making a positive contribution to the school community.",
-  "In recognition of consistent effort, thoughtful choices and the determination to do their very best.",
-  "For demonstrating kindness, responsibility and a positive attitude that inspires those around them.",
-  "In celebration of curiosity, perseverance and a genuine enthusiasm for learning.",
-  "For setting a wonderful example through respect, helpfulness and a willingness to participate.",
-  "In recognition of a positive spirit, growing confidence and consistent dedication to school life.",
-  "For showing initiative, cooperating thoughtfully with others and approaching each day with enthusiasm.",
-  "In honour of the effort, resilience and consideration shown in the classroom and beyond.",
-  "For making meaningful progress, embracing new challenges and contributing positively to the class.",
-  "In recognition of outstanding sportsmanship, respectful behaviour and encouragement of fellow students.",
-  "For being dependable, considerate and committed to making the school community a better place.",
-  "In celebration of a strong work ethic, a helpful attitude and a determination to keep improving."
+  `For demonstrating focus, respect, and determination throughout the term, while encouraging classmates and contributing positively to learning and school life every single day.`,
+  `For showing responsibility, curiosity, and steady effort in lessons, and approaching new challenges with confidence, patience, and a genuine desire to improve continually.`,
+  `For being a thoughtful classmate who listens carefully, works hard, follows school values, and helps create a welcoming classroom for everyone at school.`,
+  `For displaying perseverance in learning, respect towards others, and a positive attitude that makes a meaningful difference within the whole school community today.`,
+  `For taking pride in {{possessive}} work, participating enthusiastically, and showing consistent commitment to personal progress and the success of {{possessive}} classmates each day.`,
+  `For demonstrating honesty, teamwork, and excellent effort, while treating teachers and fellow students with courtesy, fairness, and consideration each and every day daily.`,
+  `For approaching each lesson with enthusiasm, asking thoughtful questions, and showing the determination needed to make steady and meaningful progress throughout the term.`,
+  `For setting a positive example through responsible choices, helpful actions, respectful communication, and a willingness to learn from every new experience at school.`,
+  `For showing impressive growth, staying committed to learning goals, and contributing thoughtful ideas that make classroom activities richer and more engaging for everyone.`,
+  `For demonstrating kindness, self-discipline, and perseverance, while encouraging others and helping maintain a respectful and supportive learning environment at school each school day.`,
+  `For consistently giving {{possessive}} best effort, welcoming feedback, and showing maturity, responsibility, and enthusiasm across classroom and school activities throughout the term daily.`,
+  `For celebrating progress through dedication, cooperation, and respectful behaviour, while inspiring classmates to participate, improve, and achieve their very best each day daily.`
 ];
-const generateRecognitionMessage = () => recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
+const generateRecognitionMessage = (gender?: string) => {
+  const value = (gender ?? "").trim().toLowerCase();
+  const possessive = value === "boy" || value === "male" ? "his" : value === "girl" || value === "female" ? "her" : "their";
+  const message = recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
+  return message.replace(/{{possessive}}/g, possessive);
+};
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c] ?? c));
 
 export function CertificateEditor({ winner, start, end, schoolName, logoUrl, className, period = "week" }: Props) {
@@ -27,7 +32,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
   const [open, setOpen] = useState(false);
   const [photo, setPhoto] = useState("");
   const [layout, setLayout] = useState<Layout>(() => {
-    const fallback: Layout = { x: 80, y: 48, size: 120, shape: "circle", reason: generateRecognitionMessage() };
+    const fallback: Layout = { x: 80, y: 48, size: 120, shape: "circle", reason: generateRecognitionMessage(winner.gender) };
     if (typeof window === "undefined") return fallback;
     try { return { ...fallback, ...JSON.parse(localStorage.getItem("majd-cert-layout:" + winner.student_id) || "{}") }; } catch { return fallback; }
   });
@@ -100,7 +105,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
   };
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <Button size="sm" variant="outline" onClick={() => { change({ reason: generateRecognitionMessage() }); setOpen(true); }}>Edit certificate</Button>
+    <Button size="sm" variant="outline" onClick={() => { change({ reason: generateRecognitionMessage(winner.gender) }); setOpen(true); }}>Edit certificate</Button>
     <DialogContent className="max-h-[92vh] max-w-6xl overflow-y-auto">
       <DialogHeader><DialogTitle>Certificate studio — {winner.full_name}</DialogTitle><DialogDescription>Prepare a print-ready school award. Upload and position the student photo, then personalise the recognition message.</DialogDescription></DialogHeader>
       <div className="grid gap-5 xl:grid-cols-[1fr_270px]">
@@ -134,7 +139,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
           <label className="text-sm font-medium" htmlFor={"size-" + winner.student_id}>Photo size</label>
           <input id={"size-" + winner.student_id} type="range" min="72" max="210" value={layout.size} onChange={e => change({ size: Number(e.target.value) })} className="w-full accent-[#b18a45]" />
           <div className="flex gap-2"><Button type="button" size="sm" variant={layout.shape === "circle" ? "default" : "outline"} onClick={() => change({ shape: "circle" })}>Circle</Button><Button type="button" size="sm" variant={layout.shape === "square" ? "default" : "outline"} onClick={() => change({ shape: "square" })}>Square</Button></div>
-          <div className="flex items-center justify-between gap-2"><label className="text-sm font-medium" htmlFor={"reason-" + winner.student_id}>Recognition message</label><Button type="button" size="sm" variant="outline" onClick={() => change({ reason: generateRecognitionMessage() })}>Generate new</Button></div>
+          <div className="flex items-center justify-between gap-2"><label className="text-sm font-medium" htmlFor={"reason-" + winner.student_id}>Recognition message</label><Button type="button" size="sm" variant="outline" onClick={() => change({ reason: generateRecognitionMessage(winner.gender) })}>Generate new</Button></div>
           <textarea id={"reason-" + winner.student_id} value={layout.reason} onChange={e => change({ reason: e.target.value })} maxLength={450} rows={5} className="w-full rounded-md border bg-background p-2 text-sm" />
           <div className="rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">Certificate number: <strong className="text-foreground">{certificateNo}</strong><br/>Issue date is added automatically when printed.</div>
           <Button type="button" variant="outline" className="w-full" onClick={save}>Save layout on this device</Button>
