@@ -27,7 +27,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
   const [open, setOpen] = useState(false);
   const [photo, setPhoto] = useState("");
   const [layout, setLayout] = useState<Layout>(() => {
-    const fallback: Layout = { x: 80, y: 48, size: 120, shape: "circle", reason: defaultReason };
+    const fallback: Layout = { x: 80, y: 48, size: 120, shape: "circle", reason: generateRecognitionMessage() };
     if (typeof window === "undefined") return fallback;
     try { return { ...fallback, ...JSON.parse(localStorage.getItem("majd-cert-layout:" + winner.student_id) || "{}") }; } catch { return fallback; }
   });
