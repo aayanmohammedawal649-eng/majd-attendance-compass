@@ -117,9 +117,25 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 sm:p-8">
-        <img src={logoUrl} alt={schoolName} className="mx-auto h-14 w-auto" />
+    <div className="min-h-screen bg-[#F4F6F1] lg:grid lg:grid-cols-[1fr_0.9fr]">
+      <aside className="relative hidden min-h-screen overflow-hidden bg-[#203B2C] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <img src={logoUrl} alt={schoolName} className="relative z-10 h-14 w-fit object-contain brightness-0 invert" />
+        <div className="relative z-10 max-w-xl pb-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C49A]">Staff portal</p>
+          <h1 className="mt-5 font-display text-5xl font-semibold leading-tight">The work behind every school day.</h1>
+          <p className="mt-6 max-w-md text-base leading-7 text-white/75">Attendance, student progress and family communication for the team at {schoolName}.</p>
+        </div>
+        <img src="/majd-school-entrance.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <div className="absolute inset-0 bg-[#203B2C]/65" />
+        <p className="relative z-10 text-xs text-white/65">East Legon · Accra, Ghana</p>
+      </aside>
+      <div className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-8">
+      <div className="w-full max-w-md rounded-xl border border-[#E0E6DC] bg-white p-6 shadow-[0_8px_30px_rgba(32,59,44,0.06)] sm:p-9">
+        <div className="mb-6 flex items-center gap-3 lg:hidden">
+          <img src={logoUrl} alt={schoolName} className="h-12 w-auto" />
+          <span className="border-l pl-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Staff portal</span>
+        </div>
+        <img src={logoUrl} alt={schoolName} className="mx-auto hidden h-14 w-auto lg:block" />
 
         {accessDenied && (
           <p role="alert" className="mt-5 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
@@ -198,6 +214,7 @@ function AuthPage() {
             </p>
           </>
         )}
+      </div>
       </div>
     </div>
   );
