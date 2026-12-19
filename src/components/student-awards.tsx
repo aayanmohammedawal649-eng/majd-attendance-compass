@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { BadgeCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-me";
 import { useBranding } from "@/hooks/use-site";
@@ -211,6 +212,7 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
   if (!rows) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (rows.length === 0) return <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">No students yet.</p>;
   const winners = studentsOfWeek(rows);
+  const monthlyWinnerIds = new Set(period === "month" ? winners.map((winner) => winner.student_id) : []);
 
   return (
     <div className="space-y-4">
@@ -230,7 +232,7 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
                     {winner.full_name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>
+                    <div className="flex flex-wrap items-center gap-2">\n                      <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>\n                      {period === "month" && <span title="Verified Student of the Month" className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800"><BadgeCheck className="h-3.5 w-3.5" /> Verified</span>}\n                    </div>
                     {showClass && <p className="mt-1 text-sm text-muted-foreground">{winner.class_name}</p>}
                     <p className="mt-1 text-sm font-medium">{winner.total} points earned this {period}</p>
                   </div>
