@@ -10,7 +10,7 @@ import { CertificateEditor } from "@/components/certificate-editor";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-type Row = { student_id: string; full_name: string; total: number; sessions: number; deducted: number; class_name?: string };
+type Row = { student_id: string; full_name: string; total: number; sessions: number; deducted: number; class_name?: string; gender?: string };
 
 export function StudentAwardsPage({ period = "week" }: { period?: "week" | "month" }) {
   const monthly = period === "month";
@@ -45,7 +45,13 @@ export function StudentAwardsPage({ period = "week" }: { period?: "week" | "mont
       if (!selected) return [];
       const { data, error } = await supabase.rpc("class_leaderboard", { _class_id: selected, _from: start, _to: end });
       if (error) throw error;
-      return rankLeaderboard((data ?? []) as Row[]);
+      const leaderboard = (data ?? []) as Row[];
+      const studentIds = leaderboard.map((student) => student.student_id);
+      const { data: studentDetails } = studentIds.length
+        ? await supabase.from("students").select("id,gender").in("id", studentIds)
+        : { data: [] as { id: string; gender: string | null }[] };
+      const genderById = new Map((studentDetails ?? []).map((student) => [student.id, student.gender ?? undefined]));
+      return rankLeaderboard(leaderboard.map((student) => ({ ...student, gender: genderById.get(student.student_id) })));
     },
   });
 
@@ -116,20 +122,25 @@ function escapeCertificateText(value: string) {
 }
 
 const recognitionMessages = [
-  "For showing excellent commitment to learning, treating others with respect and making a positive contribution to the school community.",
-  "In recognition of consistent effort, thoughtful choices and the determination to do their very best.",
-  "For demonstrating kindness, responsibility and a positive attitude that inspires those around them.",
-  "In celebration of curiosity, perseverance and a genuine enthusiasm for learning.",
-  "For setting a wonderful example through respect, helpfulness and a willingness to participate.",
-  "In recognition of a positive spirit, growing confidence and consistent dedication to school life.",
-  "For showing initiative, cooperating thoughtfully with others and approaching each day with enthusiasm.",
-  "In honour of the effort, resilience and consideration shown in the classroom and beyond.",
-  "For making meaningful progress, embracing new challenges and contributing positively to the class.",
-  "In recognition of outstanding sportsmanship, respectful behaviour and encouragement of fellow students.",
-  "For being dependable, considerate and committed to making the school community a better place.",
-  "In celebration of a strong work ethic, a helpful attitude and a determination to keep improving."
+  `For demonstrating focus, respect, and determination throughout the term, while encouraging classmates and contributing positively to learning and school life every single day.`,
+  `For showing responsibility, curiosity, and steady effort in lessons, and approaching new challenges with confidence, patience, and a genuine desire to improve continually.`,
+  `For being a thoughtful classmate who listens carefully, works hard, follows school values, and helps create a welcoming classroom for everyone at school.`,
+  `For displaying perseverance in learning, respect towards others, and a positive attitude that makes a meaningful difference within the whole school community today.`,
+  `For taking pride in {{possessive}} work, participating enthusiastically, and showing consistent commitment to personal progress and the success of {{possessive}} classmates each day.`,
+  `For demonstrating honesty, teamwork, and excellent effort, while treating teachers and fellow students with courtesy, fairness, and consideration each and every day daily.`,
+  `For approaching each lesson with enthusiasm, asking thoughtful questions, and showing the determination needed to make steady and meaningful progress throughout the term.`,
+  `For setting a positive example through responsible choices, helpful actions, respectful communication, and a willingness to learn from every new experience at school.`,
+  `For showing impressive growth, staying committed to learning goals, and contributing thoughtful ideas that make classroom activities richer and more engaging for everyone.`,
+  `For demonstrating kindness, self-discipline, and perseverance, while encouraging others and helping maintain a respectful and supportive learning environment at school each school day.`,
+  `For consistently giving {{possessive}} best effort, welcoming feedback, and showing maturity, responsibility, and enthusiasm across classroom and school activities throughout the term daily.`,
+  `For celebrating progress through dedication, cooperation, and respectful behaviour, while inspiring classmates to participate, improve, and achieve their very best each day daily.`
 ];
-const generateRecognitionMessage = () => recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
+const generateRecognitionMessage = (gender?: string) => {
+  const value = (gender ?? "").trim().toLowerCase();
+  const possessive = value === "boy" || value === "male" ? "his" : value === "girl" || value === "female" ? "her" : "their";
+  const message = recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
+  return message.replace(/{{possessive}}/g, possessive);
+};
 
 function printStudentCertificate(
   winner: Row,
@@ -141,7 +152,7 @@ function printStudentCertificate(
   const student = escapeCertificateText(winner.full_name);
   const className = details.className ? escapeCertificateText(details.className) : "";
   const logo = escapeCertificateText(details.logoUrl);
-  const recognitionMessage = escapeCertificateText(generateRecognitionMessage());
+  const recognitionMessage = escapeCertificateText(generateRecognitionMessage(winner.gender));
   const week = `${formatDay(details.start, { day: "numeric", month: "long", year: "numeric" })} – ${formatDay(details.end, { day: "numeric", month: "long", year: "numeric" })}`;
   printWindow.document.write(`<!doctype html>
 <html lang="en">
