@@ -129,12 +129,11 @@ function Layout() {
           ))}
         </nav>
         <div className="mt-auto hidden border-t border-sidebar-border p-4 md:block">
-          <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
-          {me?.isSuperAdmin ? (
-            <span title="Exclusive Super Admin verification" className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-amber-900"><ShieldCheck className="h-3.5 w-3.5" /> Ultra Verified</span>
-          ) : (
-            <p className="text-xs capitalize opacity-70">{role}</p>
-          )}
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
+            {me?.isSuperAdmin && <ShieldCheck aria-label="Ultra Verified Super Admin" title="Ultra Verified Super Admin" className="h-4 w-4 shrink-0 fill-amber-400 text-amber-500" />}
+          </div>
+          {!me?.isSuperAdmin && <p className="text-xs capitalize opacity-70">{role}</p>}
           <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
             Sign out
           </Button>
