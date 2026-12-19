@@ -37,9 +37,10 @@ function Dashboard() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-sm text-muted-foreground">{new Date().toDateString()}</p>
-        <h1 className="text-3xl font-bold">Hello, {name}</h1>
+      <div className="border-b border-border pb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Good day, {name}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Here is the latest overview of your school workspace.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -50,7 +51,7 @@ function Dashboard() {
       </div>
 
       {me?.role !== "parent" && (
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-lg border border-border bg-card p-6 shadow-[0_1px_2px_rgba(32,48,36,0.04)]">
           <h2 className="text-lg font-semibold">Your classes</h2>
           {data?.classes.length === 0 && (
             <p className="mt-2 text-sm text-muted-foreground">
@@ -62,7 +63,7 @@ function Dashboard() {
               const ids = new Set(data.students.filter((st) => st.class_id === c.id).map((st) => st.id));
               const marked = todays.filter((a) => ids.has(a.student_id)).length;
               return (
-                <div key={c.id} className="rounded-xl border p-4">
+                <div key={c.id} className="rounded-lg border border-border bg-[#FAFBF8] p-4">
                   <p className="font-semibold">{c.name}</p>
                   <p className="text-sm text-muted-foreground">{marked}/{ids.size} marked today</p>
                   <Button asChild size="sm" className="mt-3">
@@ -76,7 +77,7 @@ function Dashboard() {
       )}
 
       {me?.role === "parent" && (
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-lg border border-border bg-card p-6 shadow-[0_1px_2px_rgba(32,48,36,0.04)]">
           <h2 className="text-lg font-semibold">My children</h2>
           {data?.students.length === 0 && (
             <p className="mt-2 text-sm text-muted-foreground">No children linked to your account yet. Please ask the school office to link them.</p>
@@ -87,7 +88,7 @@ function Dashboard() {
               const sum = summarize(recs.map((r) => r.status as Status));
               const last = recs[0];
               return (
-                <div key={st.id} className="rounded-xl border p-4">
+                <div key={st.id} className="rounded-lg border border-border bg-[#FAFBF8] p-4">
                   <p className="font-semibold">{st.full_name}</p>
                   <p className="text-sm text-muted-foreground">{data.classes.find((c) => c.id === st.class_id)?.name}</p>
                   <p className="mt-3 text-3xl font-bold text-primary">{sum.rate}%</p>
@@ -109,7 +110,7 @@ function Dashboard() {
 
 function Stat({ label, value, accent }: { label: string; value: string | number; accent?: boolean }) {
   return (
-    <div className={`rounded-xl border bg-card p-5 ${accent ? "border-primary/30" : ""}`}>
+    <div className={`rounded-lg border border-border bg-card p-5 shadow-[0_1px_2px_rgba(32,48,36,0.04)] ${accent ? "border-l-[3px] border-l-primary" : ""}`}>
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className={`mt-2 text-3xl font-bold tracking-tight ${accent ? "text-primary" : ""}`}>{value}</p>
     </div>
