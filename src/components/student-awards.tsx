@@ -192,7 +192,9 @@ function printStudentCertificate(
   <div class="student">${student}</div>
   <p class="statement">${recognitionMessage}</p>
   <p class="meta">Recognition period: ${week}${className ? ` &nbsp; • &nbsp; Class: ${className}` : ""}</p>
-  <div class="number">CERTIFICATE MJD-${"${"}winner.student_id.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase().padStart(6, "0")}</div>\n  <div class="seal">MAJD<br>HONOURS</div>\n  <div class="footer">
+  <div class="number">CERTIFICATE MJD-${"${"}winner.student_id.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase().padStart(6, "0")}</div>
+  <div class="seal">MAJD<br>HONOURS</div>
+  <div class="footer">
     <div class="sign">Class Teacher</div>
     <div class="sign">Head of School</div>
   </div>
@@ -232,7 +234,10 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
                     {winner.full_name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">\n                      <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>\n                      {period === "month" && <span title="Verified Student of the Month" className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800"><BadgeCheck className="h-3.5 w-3.5" /> Verified</span>}\n                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>
+                      {period === "month" && <span title="Verified Student of the Month" className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800"><BadgeCheck className="h-3.5 w-3.5" /> Verified</span>}
+                    </div>
                     {showClass && <p className="mt-1 text-sm text-muted-foreground">{winner.class_name}</p>}
                     <p className="mt-1 text-sm font-medium">{winner.total} points earned this {period}</p>
                   </div>
@@ -256,9 +261,10 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
               {r.rank}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">
-                {r.full_name}
-                {mine.has(r.student_id) && <span className="ml-2 text-xs font-semibold text-primary">Your child</span>}
+              <p className="flex min-w-0 flex-wrap items-center gap-2 font-medium">
+                <span className="truncate">{r.full_name}</span>
+                {monthlyWinnerIds.has(r.student_id) && <span title="Verified Student of the Month" className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800"><BadgeCheck className="h-3 w-3" /> Verified</span>}
+                {mine.has(r.student_id) && <span className="text-xs font-semibold text-primary">Your child</span>}
               </p>
               {showClass && <p className="text-xs text-muted-foreground">{r.class_name}</p>}
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
