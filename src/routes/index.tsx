@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { HeroSlideshow } from "@/components/hero-slideshow";
+import { SchoolBackgroundVideo } from "@/components/school-background-video";
 import { siteQuery } from "@/hooks/use-site";
 import logo from "@/assets/majd-logo.png.asset.json";
+import schoolVideo from "@/assets/majd-school-loop.mp4.asset.json";
+import schoolPoster from "@/assets/majd-school-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery),
@@ -30,15 +32,6 @@ const features = [
 function Index() {
   const { data: site } = useSuspenseQuery(siteQuery);
   const logoUrl = site.logoUrl ?? logo.url;
-  const homepageSlides = [
-    ...site.slides,
-    {
-      id: "majd-school-entrance",
-      title: "Welcome to Majd International School",
-      description: "East Legon, Accra, Ghana",
-      imageUrl: "/majd-school-entrance.jpg",
-    },
-  ];
 
   return (
     <div className="min-h-screen">
@@ -53,13 +46,13 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-6">
-        <HeroSlideshow slides={homepageSlides} className="h-[520px] rounded-xl border md:h-[580px]">
+        <SchoolBackgroundVideo src={schoolVideo.url} poster={schoolPoster.url}>
           <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-80">{site.schoolName}</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] md:text-6xl">{site.tagline || "Every student, every day, accounted for."}</h1>
           <div className="mt-6">
             <Button asChild size="lg" variant="secondary"><Link to="/auth">Get started</Link></Button>
           </div>
-        </HeroSlideshow>
+        </SchoolBackgroundVideo>
 
         <section aria-labelledby="student-of-the-month-title" className="mt-16 overflow-hidden rounded-2xl border bg-card shadow-sm">
           <div className="p-7 md:p-10">
