@@ -111,17 +111,17 @@ function Layout() {
   return (
     <div className="min-h-screen md:flex">
       <aside className="bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col">
-        <div className="m-4 rounded-lg bg-card p-3">
-          <img src={logoUrl} alt={schoolName} className="h-10 w-auto" />
+        <div className="m-4 rounded-lg border border-sidebar-border bg-white px-4 py-4">
+          <img src={logoUrl} alt={schoolName} className="h-11 w-auto object-contain" />
+          <p className="mt-3 border-t border-[#E5EBE1] pt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6A796C]">Staff workspace</p>
         </div>
-        <p className="-mt-2 mb-3 hidden px-5 text-xs font-medium uppercase tracking-[0.16em] opacity-60 md:block">Attendance Compass</p>
         <nav aria-label="Main navigation" className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
           {links.filter((l) => l.show).map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="flex items-center gap-3 whitespace-nowrap rounded-md border border-transparent px-3 py-2.5 text-sm font-medium opacity-85 transition-colors hover:bg-sidebar-accent hover:opacity-100"
-              activeProps={{ className: "border-sidebar-border bg-sidebar-accent opacity-100" }}
+              className="flex items-center gap-3 whitespace-nowrap rounded-md border border-transparent px-3 py-2.5 text-[13px] font-medium text-sidebar-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground hover:opacity-100"
+              activeProps={{ className: "border-sidebar-border bg-white font-semibold text-[#254A34] shadow-sm opacity-100" }}
             >
               {l.label}
             </Link>
@@ -157,11 +157,15 @@ function Layout() {
       )}
       <main className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="mb-6 flex items-center justify-between gap-3">
-            <QuickStudentSearch />
-            <Button variant="outline" size="sm" className="md:hidden" onClick={signOut}>
-              Sign out
-            </Button>
+          <div className="mb-7 flex min-h-12 items-center justify-between gap-3 border-b border-border pb-4">
+            <div className="hidden sm:block">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-muted-foreground">{schoolName}</p>
+              <p className="mt-1 text-sm font-medium text-foreground">School management</p>
+            </div>
+            <div className="ml-auto flex items-center gap-3">
+              <QuickStudentSearch />
+              <Button variant="outline" size="sm" className="md:hidden" onClick={signOut}>Sign out</Button>
+            </div>
           </div>
           <Outlet />
         </div>
