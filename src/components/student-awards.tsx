@@ -115,6 +115,22 @@ function escapeCertificateText(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
 }
 
+const recognitionMessages = [
+  "For showing excellent commitment to learning, treating others with respect and making a positive contribution to the school community.",
+  "In recognition of consistent effort, thoughtful choices and the determination to do their very best.",
+  "For demonstrating kindness, responsibility and a positive attitude that inspires those around them.",
+  "In celebration of curiosity, perseverance and a genuine enthusiasm for learning.",
+  "For setting a wonderful example through respect, helpfulness and a willingness to participate.",
+  "In recognition of a positive spirit, growing confidence and consistent dedication to school life.",
+  "For showing initiative, cooperating thoughtfully with others and approaching each day with enthusiasm.",
+  "In honour of the effort, resilience and consideration shown in the classroom and beyond.",
+  "For making meaningful progress, embracing new challenges and contributing positively to the class.",
+  "In recognition of outstanding sportsmanship, respectful behaviour and encouragement of fellow students.",
+  "For being dependable, considerate and committed to making the school community a better place.",
+  "In celebration of a strong work ethic, a helpful attitude and a determination to keep improving."
+];
+const generateRecognitionMessage = () => recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
+
 function printStudentCertificate(
   winner: Row,
   details: { start: string; end: string; schoolName: string; logoUrl: string; period: "week" | "month"; className?: string },
@@ -125,6 +141,7 @@ function printStudentCertificate(
   const student = escapeCertificateText(winner.full_name);
   const className = details.className ? escapeCertificateText(details.className) : "";
   const logo = escapeCertificateText(details.logoUrl);
+  const recognitionMessage = escapeCertificateText(generateRecognitionMessage());
   const week = `${formatDay(details.start, { day: "numeric", month: "long", year: "numeric" })} – ${formatDay(details.end, { day: "numeric", month: "long", year: "numeric" })}`;
   printWindow.document.write(`<!doctype html>
 <html lang="en">
@@ -161,8 +178,7 @@ function printStudentCertificate(
   <div class="subtitle">Student of the ${details.period === "month" ? "Month" : "Week"}</div>
   <p class="intro">This certificate is proudly awarded to</p>
   <div class="student">${student}</div>
-  <p class="statement">In recognition of outstanding effort, positive behaviour and a valuable contribution to the school community.</p>
-  <p class="statement">This student has been recognised for demonstrating commitment to learning, positive behaviour, respect for others and a thoughtful contribution to our school community throughout the ${details.period}.</p>
+  <p class="statement">${recognitionMessage}</p>
   <p class="meta">Recognition period: ${week}${className ? ` &nbsp; • &nbsp; Class: ${className}` : ""}</p>
   <div class="number">CERTIFICATE MJD-${"${"}winner.student_id.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase().padStart(6, "0")}</div>\n  <div class="seal">MAJD<br>HONOURS</div>\n  <div class="footer">
     <div class="sign">Class Teacher</div>
