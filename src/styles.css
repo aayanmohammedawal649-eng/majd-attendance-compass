@@ -61,43 +61,43 @@
   --certificate-green: oklch(0.39 0.055 155);
   --certificate-gold: oklch(0.60 0.075 85);
   --certificate-rule: oklch(0.82 0.035 85);
-  --background: #F5F7FA;
-  --foreground: #263445;
+  --background: #F6F7F3;
+  --foreground: #26382F;
   --card: #FFFFFF;
   --card-foreground: #263445;
   --popover: #FFFFFF;
   --popover-foreground: #263445;
-  --primary: #123B63;
+  --primary: #24543E;
   --primary-foreground: #FFFFFF;
-  --secondary: #E8EEF5;
-  --secondary-foreground: #123B63;
-  --muted: #EEF1F5;
-  --muted-foreground: #64748B;
-  --accent: #D5A63C;
-  --accent-foreground: #123B63;
+  --secondary: #E8EEE7;
+  --secondary-foreground: #24543E;
+  --muted: #EEF1EA;
+  --muted-foreground: #68766C;
+  --accent: #B88B43;
+  --accent-foreground: #26382F;
   --destructive: #C94C4C;
   --destructive-foreground: #FFFFFF;
-  --success: #23866A;
+  --success: #3D7958;
   --success-foreground: #FFFFFF;
-  --warning: #D5A63C;
+  --warning: #C2933E;
   --warning-foreground: #263445;
-  --gold: #D5A63C;
-  --border: #E1E7EF;
-  --input: #D7DFE9;
-  --ring: #315F87;
-  --chart-1: #123B63;
-  --chart-2: #D5A63C;
-  --chart-3: #23866A;
-  --chart-4: #64748B;
-  --chart-5: #8BA7C1;
-  --sidebar: #E8F2E9;
-  --sidebar-foreground: #234333;
-  --sidebar-primary: #23866A;
+  --gold: #B88B43;
+  --border: #DFE5DB;
+  --input: #D4DDD1;
+  --ring: #52745D;
+  --chart-1: #24543E;
+  --chart-2: #B88B43;
+  --chart-3: #62876B;
+  --chart-4: #7C887D;
+  --chart-5: #A6B49F;
+  --sidebar: #E7EEE4;
+  --sidebar-foreground: #263F30;
+  --sidebar-primary: #315F43;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #D7E9DA;
-  --sidebar-accent-foreground: #234333;
-  --sidebar-border: #D2E3D5;
-  --sidebar-ring: #23866A;
+  --sidebar-accent: #D7E3D3;
+  --sidebar-accent-foreground: #263F30;
+  --sidebar-border: #D1DDCD;
+  --sidebar-ring: #52745D;
 }
 
 @layer base {
@@ -117,7 +117,7 @@
 }
 
 @utility bg-hero-overlay {
-  background-color: oklch(0.19 0.04 150 / 0.62);
+  background-color: rgba(24, 48, 34, 0.48);
 }
 @utility animate-loader-bar {
   animation: loader-bar 1.2s ease-in-out infinite;
@@ -150,4 +150,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .school-video-frame::before { animation: none; }
+}
+
+
+/* Quiet, consistent surfaces for the school workspace. */
+@layer base {
+  button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #52745D; outline-offset: 2px; }
+  ::selection { background: #D7E3D3; color: #20382A; }
+}
+.school-surface {
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px rgb(32 48 36 / 4%);
 }
