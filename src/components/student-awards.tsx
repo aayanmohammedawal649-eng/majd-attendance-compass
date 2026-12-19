@@ -137,7 +137,6 @@ function printStudentCertificate(
   body{margin:0;background:#fff;color:#20382f;font-family:Georgia,"Times New Roman",serif}
   .sheet{min-height:194mm;position:relative;overflow:hidden;border:3px solid #174536;outline:2px solid #c7a45f;outline-offset:-8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.98),rgba(250,247,237,.96) 68%,#f2ead8 100%);padding:10mm 22mm;text-align:center}
   .sheet:before{content:"";position:absolute;inset:7mm;border:1px solid #c7a45f;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(199,164,95,.035) 13px 14px);pointer-events:none}
-  .sheet:after{content:"MAJD";position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-18deg);font:700 110px Georgia,serif;letter-spacing:.12em;color:rgba(23,69,54,.035);pointer-events:none}
   .topline{position:relative;z-index:1;color:#98733b;font:700 8px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
   img{position:relative;z-index:1;width:62px;height:46px;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
   .subtitle{position:relative;z-index:1;color:#98733b;font:700 9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
