@@ -62,8 +62,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Majd Attendance Compass" },
-      { name: "description", content: "Attendance tracking for Majd International School." },
+      { title: "Majd International School | Staff Portal" },
+      { name: "description", content: "The staff portal for attendance, student achievement and school communication at Majd International School, East Legon, Accra." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
