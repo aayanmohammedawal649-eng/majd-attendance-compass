@@ -56,7 +56,6 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
       body{margin:0;background:#fff;color:#20382f;font-family:Georgia,'Times New Roman',serif}
       .sheet{height:194mm;position:relative;overflow:hidden;border:3px solid #174536;outline:2px solid #c7a45f;outline-offset:-8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.98),rgba(250,247,237,.96) 68%,#f2ead8 100%);padding:10mm 22mm;text-align:center}
       .sheet:before{content:"";position:absolute;inset:7mm;border:1px solid #c7a45f;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(199,164,95,.035) 13px 14px)}
-      .sheet:after{content:"MAJD";position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-18deg);font:700 110px Georgia,serif;letter-spacing:.12em;color:rgba(23,69,54,.035);pointer-events:none}
       .corner{position:absolute;width:37mm;height:37mm;border-color:#b18a45;border-style:double;border-width:3px;opacity:.95;z-index:1}.tl{top:4mm;left:4mm;border-right:0;border-bottom:0}.tr{top:4mm;right:4mm;border-left:0;border-bottom:0}.bl{bottom:4mm;left:4mm;border-right:0;border-top:0}.br{bottom:4mm;right:4mm;border-left:0;border-top:0}
       .topline{position:relative;z-index:1;font:700 8px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#98733b;margin:0 0 2px}
       .logo{position:relative;z-index:1;width:62px;height:46px;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
@@ -93,7 +92,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
       <div className="grid gap-5 xl:grid-cols-[1fr_270px]">
         <div>
           <div ref={stage} onPointerMove={move} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} className="relative mx-auto aspect-[1.414/1] w-full max-w-[820px] touch-none overflow-hidden border-[3px] border-[#174536] bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,.98),rgba(250,247,237,.96)_68%,#f2ead8_100%)] p-5 text-center text-[#20382f] shadow-2xl outline outline-2 outline-offset-[-8px] outline-[#c7a45f]">
-            <div className="pointer-events-none absolute inset-3 border border-[#c7a45f] bg-[repeating-linear-gradient(135deg,transparent_0_13px,rgba(199,164,95,.035)_13px_14px)]" /><div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-18deg] font-serif text-[100px] font-bold tracking-widest text-[#174536]/[0.035]">MAJD</div>
+            <div className="pointer-events-none absolute inset-3 border border-[#c7a45f] bg-[repeating-linear-gradient(135deg,transparent_0_13px,rgba(199,164,95,.035)_13px_14px)]" />
             <div className="text-[8px] font-bold uppercase tracking-[0.34em] text-[#9a7438]">A tradition of excellence</div>
             <img src={logoUrl} alt="School logo" className="relative z-[1] mx-auto mt-1 h-11 max-w-16 object-contain drop-shadow-sm" />
             <div className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#174536]">{schoolName}</div>
