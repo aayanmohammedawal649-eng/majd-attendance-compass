@@ -4,7 +4,21 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 
 type Props = { winner: { student_id: string; full_name: string }; start: string; end: string; schoolName: string; logoUrl: string; className?: string; period?: "week" | "month" };
 type Layout = { x: number; y: number; size: number; shape: "circle" | "square"; reason: string };
-const defaultReason = "This student has demonstrated consistent effort, curiosity, kindness and a positive contribution to our school community.";
+const recognitionMessages = [
+  "For showing excellent commitment to learning, treating others with respect and making a positive contribution to the school community.",
+  "In recognition of consistent effort, thoughtful choices and the determination to do their very best.",
+  "For demonstrating kindness, responsibility and a positive attitude that inspires those around them.",
+  "In celebration of curiosity, perseverance and a genuine enthusiasm for learning.",
+  "For setting a wonderful example through respect, helpfulness and a willingness to participate.",
+  "In recognition of a positive spirit, growing confidence and consistent dedication to school life.",
+  "For showing initiative, cooperating thoughtfully with others and approaching each day with enthusiasm.",
+  "In honour of the effort, resilience and consideration shown in the classroom and beyond.",
+  "For making meaningful progress, embracing new challenges and contributing positively to the class.",
+  "In recognition of outstanding sportsmanship, respectful behaviour and encouragement of fellow students.",
+  "For being dependable, considerate and committed to making the school community a better place.",
+  "In celebration of a strong work ethic, a helpful attitude and a determination to keep improving."
+];
+const generateRecognitionMessage = () => recognitionMessages[Math.floor(Math.random() * recognitionMessages.length)];
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c] ?? c));
 
 export function CertificateEditor({ winner, start, end, schoolName, logoUrl, className, period = "week" }: Props) {
@@ -86,7 +100,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
   };
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <Button size="sm" variant="outline" onClick={() => setOpen(true)}>Edit certificate</Button>
+    <Button size="sm" variant="outline" onClick={() => { change({ reason: generateRecognitionMessage() }); setOpen(true); }}>Edit certificate</Button>
     <DialogContent className="max-h-[92vh] max-w-6xl overflow-y-auto">
       <DialogHeader><DialogTitle>Certificate studio — {winner.full_name}</DialogTitle><DialogDescription>Prepare a print-ready school award. Upload and position the student photo, then personalise the recognition message.</DialogDescription></DialogHeader>
       <div className="grid gap-5 xl:grid-cols-[1fr_270px]">
@@ -120,7 +134,7 @@ export function CertificateEditor({ winner, start, end, schoolName, logoUrl, cla
           <label className="text-sm font-medium" htmlFor={"size-" + winner.student_id}>Photo size</label>
           <input id={"size-" + winner.student_id} type="range" min="72" max="210" value={layout.size} onChange={e => change({ size: Number(e.target.value) })} className="w-full accent-[#b18a45]" />
           <div className="flex gap-2"><Button type="button" size="sm" variant={layout.shape === "circle" ? "default" : "outline"} onClick={() => change({ shape: "circle" })}>Circle</Button><Button type="button" size="sm" variant={layout.shape === "square" ? "default" : "outline"} onClick={() => change({ shape: "square" })}>Square</Button></div>
-          <label className="text-sm font-medium" htmlFor={"reason-" + winner.student_id}>Reason for recognition</label>
+          <div className="flex items-center justify-between gap-2"><label className="text-sm font-medium" htmlFor={"reason-" + winner.student_id}>Recognition message</label><Button type="button" size="sm" variant="outline" onClick={() => change({ reason: generateRecognitionMessage() })}>Generate new</Button></div>
           <textarea id={"reason-" + winner.student_id} value={layout.reason} onChange={e => change({ reason: e.target.value })} maxLength={450} rows={5} className="w-full rounded-md border bg-background p-2 text-sm" />
           <div className="rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">Certificate number: <strong className="text-foreground">{certificateNo}</strong><br/>Issue date is added automatically when printed.</div>
           <Button type="button" variant="outline" className="w-full" onClick={save}>Save layout on this device</Button>
