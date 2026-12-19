@@ -10,13 +10,13 @@ const recognitionMessages = [
   `For being a thoughtful classmate who listens carefully, works hard, follows school values, and helps create a welcoming classroom for everyone at school.`,
   `For displaying perseverance in learning, respect towards others, and a positive attitude that makes a meaningful difference within the whole school community today.`,
   `For taking pride in {{possessive}} work, participating enthusiastically, and showing consistent commitment to personal progress and the success of {{possessive}} classmates each day.`,
-  `For demonstrating honesty, teamwork, and excellent effort, while treating teachers and fellow students with courtesy, fairness, and consideration each and every day daily.`,
+  `For demonstrating honesty, teamwork, and excellent effort, while treating teachers and fellow students with courtesy, fairness, and consideration in class and beyond, always.`,
   `For approaching each lesson with enthusiasm, asking thoughtful questions, and showing the determination needed to make steady and meaningful progress throughout the term.`,
   `For setting a positive example through responsible choices, helpful actions, respectful communication, and a willingness to learn from every new experience at school.`,
   `For showing impressive growth, staying committed to learning goals, and contributing thoughtful ideas that make classroom activities richer and more engaging for everyone.`,
   `For demonstrating kindness, self-discipline, and perseverance, while encouraging others and helping maintain a respectful and supportive learning environment at school each school day.`,
   `For consistently giving {{possessive}} best effort, welcoming feedback, and showing maturity, responsibility, and enthusiasm across classroom and school activities throughout the term daily.`,
-  `For celebrating progress through dedication, cooperation, and respectful behaviour, while inspiring classmates to participate, improve, and achieve their very best each day daily.`
+  `For celebrating progress through dedication, cooperation, and respectful behaviour, while inspiring classmates to participate, improve, and achieve their best throughout the school year.`
 ];
 const generateRecognitionMessage = (gender?: string) => {
   const value = (gender ?? "").trim().toLowerCase();
