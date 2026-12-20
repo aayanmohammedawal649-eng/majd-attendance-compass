@@ -66,6 +66,7 @@ function Layout() {
     { to: "/dashboard" as const, label: "Dashboard", show: true },
     { to: "/attendance" as const, label: "Take attendance", show: role === "admin" || role === "teacher" },
     { to: "/behaviour" as const, label: "Behaviour marks", show: role === "admin" || role === "teacher" },
+    { to: "/marks" as const, label: "Marks & grades", show: role === "admin" || role === "teacher" || !!me?.isSuperAdmin },
     { to: "/leaderboard" as const, label: "Student of the week", show: true },
     { to: "/student-of-the-month" as const, label: "Student of the month", show: true },
     { to: "/parents" as const, label: "Parent communication", show: role === "admin" || role === "teacher" },
