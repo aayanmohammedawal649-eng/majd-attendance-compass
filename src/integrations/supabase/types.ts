@@ -565,6 +565,12 @@ export type Database = {
         }
         Relationships: []
       }
+      student_marks: {
+        Row: { academic_year: string; classwork_score: number; created_at: string; created_by: string | null; exam_score: number; id: string; remarks: string; student_id: string; subject: string; term: string; total_score: number; updated_at: string }
+        Insert: { academic_year: string; classwork_score?: number; created_at?: string; created_by?: string | null; exam_score?: number; id?: string; remarks?: string; student_id: string; subject: string; term: string; updated_at?: string }
+        Update: { academic_year?: string; classwork_score?: number; created_at?: string; created_by?: string | null; exam_score?: number; id?: string; remarks?: string; student_id?: string; subject?: string; term?: string; updated_at?: string }
+        Relationships: [{ foreignKeyName: "student_marks_student_id_fkey"; columns: ["student_id"]; isOneToOne: false; referencedRelation: "students"; referencedColumns: ["id"] }]
+      }
       staff_access: {
         Row: {
           added_by: string | null
