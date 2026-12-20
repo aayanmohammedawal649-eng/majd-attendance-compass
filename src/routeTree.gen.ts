@@ -18,6 +18,7 @@ import { Route as AuthenticatedCctvRouteImport } from './routes/_authenticated/c
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedManageRouteImport } from './routes/_authenticated/manage'
+import { Route as AuthenticatedMarksRouteImport } from './routes/_authenticated/marks'
 import { Route as AuthenticatedParentsRouteImport } from './routes/_authenticated/parents'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSiteRouteImport } from './routes/_authenticated/site'
@@ -63,6 +64,9 @@ const AuthenticatedLeaderboardRoute =
     path: '/leaderboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMarksRoute = AuthenticatedMarksRouteImport.update({
+  id: '/marks', path: '/marks', getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedManageRoute = AuthenticatedManageRouteImport.update({
   id: '/manage',
   path: '/manage',
@@ -98,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/cctv': typeof AuthenticatedCctvRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/marks': typeof AuthenticatedMarksRoute
   '/manage': typeof AuthenticatedManageRoute
   '/parents': typeof AuthenticatedParentsRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -128,6 +133,7 @@ export interface FileRoutesById {
   '/_authenticated/cctv': typeof AuthenticatedCctvRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/_authenticated/marks': typeof AuthenticatedMarksRoute
   '/_authenticated/manage': typeof AuthenticatedManageRoute
   '/_authenticated/parents': typeof AuthenticatedParentsRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
@@ -144,6 +150,7 @@ export interface FileRouteTypes {
     | '/cctv'
     | '/dashboard'
     | '/leaderboard'
+    | '/marks'
     | '/manage'
     | '/parents'
     | '/reports'
@@ -244,6 +251,7 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLeaderboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/marks': { id: '/_authenticated/marks'; path: '/marks'; fullPath: '/marks'; preLoaderRoute: typeof AuthenticatedMarksRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
     '/_authenticated/manage': {
       id: '/_authenticated/manage'
       path: '/manage'
@@ -288,6 +296,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCctvRoute: typeof AuthenticatedCctvRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
+  AuthenticatedMarksRoute: typeof AuthenticatedMarksRoute
   AuthenticatedManageRoute: typeof AuthenticatedManageRoute
   AuthenticatedParentsRoute: typeof AuthenticatedParentsRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
@@ -301,6 +310,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCctvRoute: AuthenticatedCctvRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
+  AuthenticatedMarksRoute: AuthenticatedMarksRoute,
   AuthenticatedManageRoute: AuthenticatedManageRoute,
   AuthenticatedParentsRoute: AuthenticatedParentsRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
