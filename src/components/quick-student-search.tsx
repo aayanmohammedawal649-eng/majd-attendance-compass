@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { VerificationTick, useStudentOfMonthWinnerId } from "@/components/verification-tick";
 
 export function QuickStudentSearch() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const term = name.trim();
+  const winnerId = useStudentOfMonthWinnerId();
   const { data, isFetching, error, refetch } = useQuery({ ...studentSearchOptions(name), enabled: open && term.length >= 2 });
 
   function changeOpen(next: boolean) {
@@ -54,7 +56,7 @@ export function QuickStudentSearch() {
                 <ul aria-label="Matching students" className="max-h-[45vh] overflow-y-auto rounded-md border divide-y">
                   {data.students.map((student) => (
                     <li key={student.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
-                      <div className="min-w-0 flex-1"><p className="break-words font-medium">{student.full_name}</p><p className="text-sm text-muted-foreground">{student.classes?.name ?? "Class"}</p></div>
+                      <div className="min-w-0 flex-1"><p className="break-words font-medium">{student.full_name}{winnerId === student.id && <VerificationTick kind="student" />}</p><p className="text-sm text-muted-foreground">{student.classes?.name ?? "Class"}</p></div>
                       <div className="flex shrink-0 gap-3 text-sm">
                         <Link to="/attendance" search={{ classId: student.class_id }} onClick={() => changeOpen(false)} aria-label={`Attendance for ${student.full_name}, ${student.classes?.name ?? "class"}`} className="font-medium underline underline-offset-4">Attendance</Link>
                         <Link to="/behaviour" search={{ classId: student.class_id }} onClick={() => changeOpen(false)} aria-label={`Behaviour for ${student.full_name}, ${student.classes?.name ?? "class"}`} className="font-medium underline underline-offset-4">Behaviour</Link>
