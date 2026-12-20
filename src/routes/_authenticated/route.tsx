@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useBranding } from "@/hooks/use-site";
 import { BrandLoader } from "@/components/brand-loader";
 import { QuickStudentSearch } from "@/components/quick-student-search";
+import { VerificationTick } from "@/components/verification-tick";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -132,7 +133,7 @@ function Layout() {
         <div className="mt-auto hidden border-t border-sidebar-border p-4 md:block">
           <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-semibold">{me?.profile?.full_name || me?.user.email}</p>
-            {me?.isSuperAdmin && <ShieldCheck aria-label="Ultra Verified Super Admin" title="Ultra Verified Super Admin" className="h-4 w-4 shrink-0 fill-amber-400 text-amber-500" />}
+            {me?.isSuperAdmin && <VerificationTick kind="super-admin" />}
           </div>
           {!me?.isSuperAdmin && <p className="text-xs capitalize opacity-70">{role}</p>}
           <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
