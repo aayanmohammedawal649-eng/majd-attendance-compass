@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Check } from "lucide-react";
+import { BadgeCheck, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { todayISO } from "@/lib/attendance";
 import { monthRange, rankLeaderboard } from "@/lib/behaviour";
@@ -27,9 +27,11 @@ export function VerificationTick({ kind }: { kind: "student" | "super-admin" }) 
       role="img"
       aria-label={student ? "Student of the Month verified" : "Ultra Verified Super Admin"}
       title={student ? "Student of the Month" : "Ultra Verified Super Admin"}
-      className={`ml-1 inline-flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full align-middle ${student ? "bg-[#20D5EC]" : "bg-[#D6A43A]"}`}
+      className="ml-1 inline-flex h-[19px] w-[19px] shrink-0 items-center justify-center align-middle"
     >
-      <Check aria-hidden="true" className="h-[12px] w-[12px] stroke-[3] text-white" />
+      {student
+        ? <span className="inline-flex h-[17px] w-[17px] items-center justify-center rounded-full bg-[#20D5EC]"><Check aria-hidden="true" className="h-[12px] w-[12px] stroke-[3] text-white" /></span>
+        : <BadgeCheck aria-hidden="true" className="h-[19px] w-[19px] fill-[#D6A43A] stroke-white stroke-[2.5]" />}
     </span>
   );
 }
