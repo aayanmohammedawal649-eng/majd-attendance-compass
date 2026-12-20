@@ -130,6 +130,7 @@ function ClassesTab() {
 }
 
 function StudentsTab() {
+  const winnerId = useStudentOfMonthWinnerId();
   const { data } = useSchool();
   const qc = useQueryClient();
   const [name, setName] = useState("");
@@ -181,7 +182,7 @@ function StudentsTab() {
         {list.map((s) => (
           <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 last:border-b-0">
             <div>
-              <p className="font-medium">{s.full_name}</p>
+              <p className="font-medium">{s.full_name}{winnerId === s.id && <VerificationTick kind="student" />}</p>
               <p className="text-xs text-muted-foreground">{data?.classes.find((c) => c.id === s.class_id)?.name}</p>
             </div>
             <div className="flex items-center gap-2">
