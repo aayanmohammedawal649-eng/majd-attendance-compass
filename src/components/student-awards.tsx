@@ -236,7 +236,7 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <p className="truncate font-serif text-xl font-semibold leading-tight">{winner.full_name}</p>
-                      {period === "month" && <BadgeCheck aria-label="Verified Student of the Month" title="Verified Student of the Month" className="h-4 w-4 shrink-0 fill-sky-500 text-sky-500" />}
+                      {period === "month" && <BadgeCheck aria-label="Verified Student of the Month" title="Verified Student of the Month" className="h-4 w-4 shrink-0 fill-[#20D5EC] text-white" />}
                     </div>
                     {showClass && <p className="mt-1 text-sm text-muted-foreground">{winner.class_name}</p>}
                     <p className="mt-1 text-sm font-medium">{winner.total} points earned this {period}</p>
@@ -263,7 +263,7 @@ function Board({ period, maximum, rows, error, mine, isSuperAdmin, showClass, st
             <div className="min-w-0 flex-1">
               <p className="flex min-w-0 items-center gap-1.5 font-medium">
                 <span className="truncate">{r.full_name}</span>
-                {monthlyWinnerIds.has(r.student_id) && <BadgeCheck aria-label="Verified Student of the Month" title="Verified Student of the Month" className="h-3.5 w-3.5 shrink-0 fill-sky-500 text-sky-500" />}
+                {monthlyWinnerIds.has(r.student_id) && <BadgeCheck aria-label="Verified Student of the Month" title="Verified Student of the Month" className="h-3.5 w-3.5 shrink-0 fill-[#20D5EC] text-white" />}
                 {mine.has(r.student_id) && <span className="text-xs font-semibold text-primary">Your child</span>}
               </p>
               {showClass && <p className="text-xs text-muted-foreground">{r.class_name}</p>}
