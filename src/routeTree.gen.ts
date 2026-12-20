@@ -117,6 +117,7 @@ export interface FileRoutesByTo {
   '/cctv': typeof AuthenticatedCctvRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/marks': typeof AuthenticatedMarksRoute
   '/manage': typeof AuthenticatedManageRoute
   '/parents': typeof AuthenticatedParentsRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -165,6 +166,7 @@ export interface FileRouteTypes {
     | '/cctv'
     | '/dashboard'
     | '/leaderboard'
+    | '/marks'
     | '/manage'
     | '/parents'
     | '/reports'
