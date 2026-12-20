@@ -6,6 +6,7 @@ import { downloadCsv, summarize, toCsv, todayISO, type Status } from "@/lib/atte
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { VerificationTick, useStudentOfMonthWinnerId } from "@/components/verification-tick";
 
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({ meta: [{ title: "Reports — Majd Attendance Compass" }] }),
@@ -17,6 +18,7 @@ function monthStart() {
 }
 
 function Reports() {
+  const winnerId = useStudentOfMonthWinnerId();
   const [classId, setClassId] = useState("all");
   const [from, setFrom] = useState(monthStart());
   const [to, setTo] = useState(todayISO());
@@ -76,7 +78,7 @@ function Reports() {
             {rows.length === 0 && <tr><td colSpan={6} className="px-4 py-6 text-muted-foreground">No students to show.</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className="border-t">
-                <td className="px-4 py-3 font-medium">{r.full_name}</td>
+                <td className="px-4 py-3 font-medium">{r.full_name}{winnerId === r.id && <VerificationTick kind="student" />}</td>
                 <td className="px-4 py-3">{className(r.class_id)}</td>
                 <td className="px-4 py-3">{r.sum.present}</td>
                 <td className="px-4 py-3">{r.sum.late}</td>
